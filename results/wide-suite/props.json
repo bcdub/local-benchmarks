@@ -1,0 +1,117 @@
+{
+  "default_generation_settings": {
+    "model": "deepseek_v41",
+    "n_ctx": 262144
+  },
+  "total_slots": 16,
+  "model_info": {
+    "vocab_size": 129280,
+    "hidden_size": 5120,
+    "num_hidden_layers": 40,
+    "num_attention_heads": 64,
+    "num_key_value_heads": 1,
+    "head_dim": 512,
+    "quantization_bits": 0,
+    "quantization_group_size": 64,
+    "max_position_embeddings": 1048576
+  },
+  "memory": {
+    "active_bytes": 199216496640,
+    "peak_bytes": 199343582678,
+    "available_bytes": 57472622592,
+    "total_bytes": 274877906944,
+    "max_safe_context": 1000000,
+    "cache_bytes": 0,
+    "kv_cache_bytes": 0,
+    "owned_bytes": 196601659392,
+    "process_active_bytes": 199049593352,
+    "process_peak_bytes": 199203324432,
+    "process_metal_bytes": 199083393024,
+    "ledger": {
+      "lines": {
+        "weights": 10824794112,
+        "slots": 185776865280,
+        "static": 665075712,
+        "pipelines": 31490048,
+        "arena": 1784053760,
+        "margin": 134217728,
+        "state": 0,
+        "parked": 0,
+        "host": 0,
+        "media": 0
+      },
+      "budget": 257698037752,
+      "committed": 199216496640
+    }
+  },
+  "batching": {
+    "supported": true,
+    "reason": "ok",
+    "max_group": 16
+  },
+  "settings": {
+    "version": "1.9.1",
+    "engine": "sushi-cooler",
+    "kv_quant": "off",
+    "kv_cache": {
+      "scheme": "off",
+      "source": "default"
+    },
+    "prefill_chunk": 2048,
+    "mtp": {
+      "loaded": true,
+      "default_on": true,
+      "source": "default",
+      "depth": 6,
+      "depth_source": "default",
+      "adaptive": true,
+      "max_ctx": 0
+    },
+    "drafter": "dspark",
+    "max_concurrent": 16,
+    "max_kv_tokens": 0,
+    "reserved_tokens": 0,
+    "prefill_decode_share": 0.25,
+    "prefix_cache": {
+      "ram_enabled": false,
+      "mem_bytes": 0,
+      "disk_bytes": 0,
+      "disk_used_bytes": 0,
+      "disk_written_bytes": 0,
+      "disk_entries": 0,
+      "volume": {
+        "name": "Data",
+        "path": "<HOME>/.sushi/kv-cache",
+        "free_bytes": 1491247746158,
+        "total_bytes": 1995165736960
+      }
+    },
+    "vision": {
+      "loaded": true,
+      "source": "default",
+      "streamed_tower_bytes": 505528320,
+      "streamed_encode_bytes": 32119456
+    },
+    "loop": {
+      "supported": true,
+      "baked_available": true,
+      "active": true,
+      "depth": 2,
+      "trained_passes": 3,
+      "cd_omega": 0.3,
+      "cd_ref": "prev",
+      "source": "flag"
+    }
+  },
+  "update": {
+    "current": "1.9.1",
+    "latest": "1.9.2",
+    "available": true,
+    "checked_at": 1796467845,
+    "url": "https://github.com/beamivalice/sushi/releases/tag/v1.9.2",
+    "error": null,
+    "command": null
+  },
+  "template_fallbacks": 0,
+  "pack_revision": null
+}

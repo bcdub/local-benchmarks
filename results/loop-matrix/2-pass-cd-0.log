@@ -1,0 +1,211 @@
+[mem] MLX buffer-pool cap 8192 MB (was 249036 MB)
+[mem] MLX command buffers: 50 ops / 50 MB (default, applegpu_g17d); prefill bill +0 MB in flight
+[mem] GPU floor 1547 MB (system GPU in use 1547 MB, MLX active 0 MB + cache 0 MB)
+Logging to <HOME>/.sushi/logs/sushi-53621.log (rotates at 32 MB)
+warning: looped reasoning is an experimental feature
+[update] daily check on (default)
+sushi 1.9.2 is available: run `sushi update`
+Discovered 1 model(s) under <HOME>/.sushi/models:
+  - beamster/DeepSeek-V4.1-Flash-1017-Sushi-STQ-2.7bpw (183.5 GB)
+sushi 1.9.1 (MLX 0.32.3)
+[args] model: <HOME>/.sushi/models/beamster/DeepSeek-V4.1-Flash-1017-Sushi-STQ-2.7bpw
+[args] serve: 127.0.0.1:53621, ctx-size=16384, vision=default, prevent-sleep=true
+[args] kv-quant: model default (resolved at load)
+Metal GPU: true
+[expert-exl3] engaged K=3.5 codebook=pair1 window=16
+Model: deepseek_v41 (40 layers, 5120-dim, head_dim=512, 64h/1kv, 0-bit affine quant)
+Loading tokenizer...
+  parsed tokenizer (6 MB) in 19ms
+  loaded 128000 vocab entries in 3ms
+  loaded 127741 merges in 6ms
+Tokenizer loaded: 128000 vocab, 127741 merges, 1283 special tokens
+[registry] max_resident_models=3, max_resident_mem=192.0 GB
+[limits] open files: soft 4096 -> 245760 (hard unlimited)
+[expert-stream] MTP head resident (default); routed experts stream
+[expert-stream] 182.55 GB available of 184.38 GB needed at the default ssd budget; waiting while memory is still being released
+[expert-stream] ssd budget: resident (RAM default)
+[expert-stream] ssd budget 184 GiB: trunk 6.38 GB, mtp 4.77 GB, vision 0.51 GB, workspace 0.00 GB, selected 0.00 GB, bounce 0.00 GB, mlx pool 0.40 GB -> expert cache 185.78 GB = 384 slots/layer, every routed expert resident
+[vision] on (default): tower 0.51 GB in the ssd budget (-0 slots/layer); an image encode up to 0.03 GB is billed per request
+[preflight] weights 10.9 GB, expert cache 173.1 GB, warmup and context 0.4 GB: needs 184.4 GB (bound by free RAM, 239.9 GB; the GPU memory limit allows 239.9 GB)
+Prometheus metrics: ENABLED — GET http://127.0.0.1:53621/metrics and /metrics.json
+
+Server listening on http://127.0.0.1:53621
+  beamster/DeepSeek-V4.1-Flash-1017-Sushi-STQ-2.7bpw is loading: the page, /health, /v1/models, /props, /v1/settings and the metrics answer now; generation waits for the model
+[dsv41] loaded 2026 resident tensors from 89 shards
+[pipelines] no manifest; the warm forwards run and write 20e05b34bfa51f82-10b392e843a59a8d (key 33 ms)
+[expert-stream] slots per layer: uniform (384)
+[expert-stream] cache 185.781 GB, 384 slots/layer, workspace 0.000 GB, bounce 0.000 GB, fallback_imports=0
+[dsv41] hc expand probe: tf32=true fp32=false
+[dsv41-mem] owned 11.79 GB in 450 regions (built here: DSpark storage 4.26, f32 widenings 0.00, shared stacks 0.26), MLX-owned weights 0.00 GB in 0 arrays (0 of 1 MiB or more), in the engine's pool 0.0002 GB in 4 arrays, refused 0
+[dsv41] decode forwards (one row, DSpark draft and verify rows): on Sushi Cooler, the engine of our own
+[dsv41] prefill chunks wider than 16 rows: on Sushi Cooler, the engine of our own
+[dsv41] fused kernels on, hc expand kernel on
+[dsv41] loop: layers 24..35 run 2 pass(es) (3 trained, LoRA rounding trainer)
+[dsv41] attention kernel on the matrix units
+[dsv41] index scan on the matrix units
+[dsv41] hyper-connection mix on the matrix units
+[dsv41] CED: layers 20..39 run the last 128 rows of a prefill chunk
+[dsv41] prefill pipeline: 2 layers in flight
+[expert-stream] resident: read 185.777 GB of routed experts in 14028 ms; routes read no SSD
+[dsv41] expert prefetch off (--ssd-prefetch 0)
+[load] chat template: tokens printed only outside an assistant turn (never sampled, text in a reply): <｜begin▁of▁sentence｜> <｜System｜> <｜User｜> <｜Assistant｜>
+[suppress] 1232 ids masked from sampling: 1228 of 1229 flagged specials (template + eos exempt), 4 the template frames with or a media path places; 0 padding rows past id 129280 of 129280
+[kv-cache] off (default); ctx 16384 (--ctx-size)
+[dsv41] 890 bytes/token of compressed state
+[spec] DeepSeek-V4.1-Flash decodes with DSpark (3 stages, block 5, resident; default)
+[dsv41] loop: active at depth 2 (3 trained, 12 extra ring(s), cd_omega=0.00)
+[cooler] one forward carries 32 rows; steps run the exact arm (+~0.6 ms a step on NAX); a conversation's state stays live for its next turn
+Vision encoder: DeepSeek-V4.1 ViT (depth=32, hidden=1024, heads=16, patch=14, downsample=3)
+[vision] tower requantized at load: bf16 0.97 GB -> affine8 g128 0.50 GB (130 linears, 48 ms)
+[vision] engine tower warmed: 28 pipelines, 158 ms
+[ledger] budget 245759 MB (the planning ceiling less what MLX and the other models hold); the load holds 188111 MB so far
+[exl3-groups] decode engaged groups=3 pair classes=3 down classes=3
+[exl3-decode] expert-grouped rows engaged group=2
+[exl3] n80 funnel engaged arm=nax codebook=spec1 dtype=int8 window=15
+[exl3-groups] prefill engaged groups=3, one GEMM per group
+[exl3-prefill] sorted finish/reduce engaged dtype=bfloat16
+[dsv41-plan] 284 worst-case probes to 16384: raw narrow scratch 66291 KB (with headroom 99059 KB), host ring 2908 KB x 2; recorded in 3317 ms
+[dsv41-plan] samples: 8 envelopes, verdicts to 32 rows; scratch 86860 KB, host ring 3033 KB in 2136 ms
+[exl3-gemm] win=32 aligned=1 nwin=99 mixed=0 n=3072
+[prefill] chunk 2048 fixed at load (min 512, max 2048, the default; --prefill-chunk-max sets it)
+[dsv41-plan] grouped DSpark warm: 488 pipelines from 3852 dry executions in 19716 ms
+[dsv41] wide kernels warmed in 4813 ms
+[dsv41] lent-route kernels made in 1 ms
+Warmup complete (35312 ms).
+[warm] the chunk is the 2048 rows the load fixed on its ledger
+[warm] stages: narrow=4983ms(6p,126f) wide=463ms(0p,6f) longest=1676ms(0p,35f) narrow_after=3056ms(0p,33f) sampled=569ms(18p,20f) image=1ms(5p) copies=0ms(10p)
+[warm] served requests to 2049 tokens with DSpark: 39 pipelines in 10749 ms (0 ms across the budget, joined and with an image)
+[pipelines] manifest 20e05b34bfa51f82-10b392e843a59a8d written: 2027 recipes
+[pipelines] binary archive 20e05b34bfa51f82-10b392e843a59a8d written: 2024 pipelines in 3310 ms
+[ledger] model bill 190010 MB: weights 10323 MB, slots 177170 MB, static 634 MB, pipelines 30 MB, arena 1724 MB, host 0 MB, margin 128 MB (S6 measured applegpu_g17d); budget 245759 MB (floor 190219 MB, cedable 55540 MB); context 16384 tokens (flag) at 946 B a token beside 27 MB fixed and 93 MB of restore points a request, chunk 2048; Metal holds 189883 MB for the process, its footprint is 190682 MB
+Allocating 2.9 GB SSD for the prefix cache (32 entries x 16384 tokens x 1.8 KB + 2 GB; bound: the formula) at <HOME>/.sushi/kv-cache
+[disk-cache] background writer armed (permit 1024 MB, 2048 MB pieces, whole entries per commit)
+[load] catalog 4 ms, headers 0 ms, read 704 ms (11.5 GB, 16.4 GB/s), build 5155 ms, plan 5857 ms, pipelines 99 ms (compiled 1541), warm forwards 49290 ms, wired 0 ms, expert cache 9808 ms, other 853 ms, total 71774 ms
+Model ready (loaded on inference thread).
+Prefix cache: SSD ONLY (RAM retention off)
+[concurrency] deepseek_v41: max_concurrent 1 (--max-concurrent)
+Concurrency: max_concurrent=1 (--max-concurrent), batched decode on (arch: deepseek_v41)
+Context size: 16384 tokens (--ctx-size)
+Request timeout: 300s
+Model context length: 1048576 tokens
+default max_tokens for omitted requests: 256000 (model default)
+  GET  /, /chat (chat page)
+  GET  /health
+  GET  /props
+  GET  /v1/models
+  POST /v1/chat/completions
+  POST /v1/completions
+  POST /v1/messages (Anthropic)
+  POST /v1/messages/count_tokens (Anthropic)
+  POST /v1/responses (OpenAI Responses)
+  POST /v1/responses/compact
+  GET  /v1/responses/{id}
+  DEL  /v1/responses/{id}
+  POST /v1beta/models/{model}:generateContent | :streamGenerateContent | :countTokens (Gemini)
+  POST /tokenize
+  POST /detokenize
+
+chat in your browser: http://127.0.0.1:53621/chat
+
+RSS: 184.1G  Mem: 86%  CPU: 3%  GPU: 0%
+POST /v1/chat/completions (1 msgs, max_tokens=128, temp=0.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=34b, tools=0b, tool_msgs=0) req=1
+  > "What is 7 times 8? Answer briefly."
+  prompt=41 tokens, max_gen=128, ctx=16384 req=1
+[admission] needed=149 MB committed=190010 MB budget=245759 MB verdict=admit req=1
+[dsv41-prefix] reused 0 of 41 prompt tokens from nothing, prefilling 41; lookup and restore 3 ms req=1
+  [engine] GPU busy 287 ms, idle between passes 21 ms (92% busy) since the last request's line req=1
+  [spec-stats] mode=dspark attempts=4 accepts=11 avg_per_round=2.75 per_draft_pct=91.7% drafted=12 draft_ms=2.2 verify_ms=32.2 round_ms=34.4 tok_s=108.94 plain=0 rows=3:1,4:2,5:1 req=1
+[stop] reason=eos token=1 "<｜end▁of▁sentence｜>" after=3661 "56" completion=14 path=spec req=1
+[ledger] request end: 55 tokens; it reserved 149 MB and the model parks 0 MB; 190010 MB committed at its end of the 245759 MB budget; Metal holds 189900 MB for the process, its footprint is 191052 MB req=1
+[disk-cache] usage 0.00 / 2.9 GB, 0 entries
+  <- 41+14 tokens (2485ms) [prefill: 17.5 tok/s, decode: 99.5 tok/s] [stop] req=1
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=0.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=362b, tools=0b, tool_msgs=0) req=2
+  > "Each tuple is (start, end, profit) for a job: [(2, 8, 7), (3, 7, 6), (4, 12, 11)..."
+  prompt=168 tokens, max_gen=8192, ctx=16384 req=2
+[admission] needed=163 MB committed=190010 MB budget=245759 MB verdict=admit req=2
+[dsv41-prefix] reused 0 of 168 prompt tokens from nothing, prefilling 168; lookup and restore 5 ms req=2
+  [engine] GPU busy 11055 ms, idle between passes 533 ms (95% busy) since the last request's line req=2
+  [spec-stats] mode=dspark attempts=339 accepts=773 avg_per_round=2.28 per_draft_pct=76.3% drafted=1013 draft_ms=2.2 verify_ms=31.2 round_ms=33.4 tok_s=98.23 plain=9 rows=1:9,2:27,3:126,4:74,5:34,6:62,7:1,11:6 req=2
+  [spec-stats] mode=dspark copy_rounds=1 copy_drafted=6 copy_accepted=6 req=2
+[stop] reason=eos token=1 "<｜end▁of▁sentence｜>" after=95 "}" completion=1111 path=spec req=2
+[dsv41-prefix] restore point behind the reply at 1280
+[ledger] request end: 1279 tokens; it reserved 163 MB and the model parks 105 MB; 190116 MB committed at its end of the 245759 MB budget; Metal holds 190013 MB for the process, its footprint is 191097 MB req=2
+  [disk-cache] persisted 1280/1280 tokens (+2 chunks, 1 ssm-cp, 7.9 MB, 1ms, 0ms waiting on the writer); on SSD=7.9 MB (1 entries)
+  [disk-cache] e1 complete on disk: 1280 tokens, 2 chunks, 1 ssm-cp
+[disk-cache] usage 0.01 / 2.9 GB, 1 entries
+  <- 168+1111 tokens (11590ms) [prefill: 668.3 tok/s, decode: 98.4 tok/s] [stop] req=2
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=0.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=362b, tools=0b, tool_msgs=0) req=3
+  > "Grid of cell costs: [[3, 8, 5, 7, 4], [6, 2, 9, 4, 3], [8, 3, 2, 9, 7], [7, 4, 6..."
+  prompt=167 tokens, max_gen=8192, ctx=16384 req=3
+[admission] needed=163 MB committed=190116 MB budget=245759 MB verdict=admit req=3
+[dsv41-prefix] live points to SSD (another conversation takes the seat): 1 points to 1280, 0.01 GB staged, held 0 ms
+[dsv41-prefix] reused 0 of 167 prompt tokens from nothing, prefilling 167; lookup and restore 4 ms req=3
+  [engine] GPU busy 26859 ms, idle between passes 1114 ms (96% busy) since the last request's line req=3
+  [spec-stats] mode=dspark attempts=760 accepts=2247 avg_per_round=2.96 per_draft_pct=74.6% drafted=3012 draft_ms=2.2 verify_ms=34.3 round_ms=36.4 tok_s=108.60 plain=18 rows=1:18,2:43,3:205,4:137,5:72,6:198,11:87 req=3
+[stop] reason=eos token=1 "<｜end▁of▁sentence｜>" after=95 "}" completion=3006 path=spec req=3
+[dsv41-prefix] restore point behind the reply at 3174
+[ledger] request end: 3173 tokens; it reserved 163 MB and the model parks 106 MB; 190117 MB committed at its end of the 245759 MB budget; Metal holds 190015 MB for the process, its footprint is 191102 MB req=3
+  [disk-cache] persisted 3174/3174 tokens (+4 chunks, 1 ssm-cp, 7.9 MB, 0ms, 0ms waiting on the writer); on SSD=24.5 MB (2 entries)
+  [disk-cache] e2 complete on disk: 3174 tokens, 4 chunks, 1 ssm-cp
+[disk-cache] usage 0.02 / 2.9 GB, 2 entries
+  <- 167+3006 tokens (27981ms) [prefill: 652.8 tok/s, decode: 108.7 tok/s] [stop] req=3
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=0.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=253b, tools=0b, tool_msgs=0) req=4
+  > "How many permutations of 1 through 6 have the first three entries summing to mor..."
+  prompt=90 tokens, max_gen=8192, ctx=16384 req=4
+[admission] needed=163 MB committed=190117 MB budget=245759 MB verdict=admit req=4
+[dsv41-prefix] live points to SSD (another conversation takes the seat): 1 points to 3174, 0.01 GB staged, held 1 ms
+[dsv41-prefix] reused 0 of 90 prompt tokens from nothing, prefilling 90; lookup and restore 4 ms req=4
+  [engine] GPU busy 48969 ms, idle between passes 1902 ms (96% busy) since the last request's line req=4
+  [spec-stats] mode=dspark attempts=1520 accepts=3336 avg_per_round=2.19 per_draft_pct=72.1% drafted=4624 draft_ms=2.1 verify_ms=31.2 round_ms=33.3 tok_s=95.98 plain=33 rows=1:33,2:212,3:580,4:287,5:144,6:158,7:6,8:5,10:1,11:93,16:1 req=4
+  [spec-stats] mode=dspark copy_rounds=12 copy_drafted=86 copy_accepted=46 req=4
+[stop] reason=eos token=1 "<｜end▁of▁sentence｜>" after=95 "}" completion=4855 path=spec req=4
+[dsv41-prefix] restore point behind the reply at 4946
+[ledger] request end: 4945 tokens; it reserved 163 MB and the model parks 108 MB; 190119 MB committed at its end of the 245759 MB budget; Metal holds 190016 MB for the process, its footprint is 191105 MB req=4
+  [disk-cache] persisted 4946/4946 tokens (+5 chunks, 1 ssm-cp, 7.8 MB, 1ms, 0ms waiting on the writer); on SSD=42.8 MB (3 entries)
+  [disk-cache] e3 complete on disk: 4946 tokens, 5 chunks, 1 ssm-cp
+[disk-cache] usage 0.04 / 2.9 GB, 3 entries
+  <- 90+4855 tokens (50871ms) [prefill: 400.3 tok/s, decode: 96.0 tok/s] [stop] req=4
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=0.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=245b, tools=0b, tool_msgs=0) req=5
+  > "What does out contain after this Python 3 code?
+```python
+f=[]
+for i in range(4)..."
+  prompt=109 tokens, max_gen=8192, ctx=16384 req=5
+[admission] needed=163 MB committed=190119 MB budget=245759 MB verdict=admit req=5
+[dsv41-prefix] live points to SSD (another conversation takes the seat): 1 points to 4946, 0.01 GB staged, held 1 ms
+[dsv41-prefix] reused 0 of 109 prompt tokens from nothing, prefilling 109; lookup and restore 4 ms req=5
+  [engine] GPU busy 3095 ms, idle between passes 167 ms (94% busy) since the last request's line req=5
+  [spec-stats] mode=dspark attempts=90 accepts=196 avg_per_round=2.18 per_draft_pct=72.1% drafted=272 draft_ms=2.1 verify_ms=31.2 round_ms=33.2 tok_s=95.67 plain=3 rows=1:3,2:16,3:32,4:14,5:9,6:9,8:2,11:4,16:1 req=5
+  [spec-stats] mode=dspark copy_rounds=3 copy_drafted=29 copy_accepted=17 req=5
+[stop] reason=eos token=1 "<｜end▁of▁sentence｜>" after=48663 "]}" completion=285 path=spec req=5
+[dsv41-prefix] restore point behind the reply at 395
+[ledger] request end: 394 tokens; it reserved 163 MB and the model parks 104 MB; 190115 MB committed at its end of the 245759 MB budget; Metal holds 190012 MB for the process, its footprint is 191103 MB req=5
+[disk-cache] usage 0.05 / 2.9 GB, 3 entries
+  <- 109+285 tokens (3248ms) [prefill: 439.9 tok/s, decode: 96.3 tok/s] [stop] req=5
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=0.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=363b, tools=0b, tool_msgs=0) req=6
+  > "Capacity-3 LRU cache starts empty. A hit or put makes its key most recent; inser..."
+  prompt=127 tokens, max_gen=8192, ctx=16384 req=6
+[admission] needed=163 MB committed=190115 MB budget=245759 MB verdict=admit req=6
+[dsv41-prefix] reused 0 of 127 prompt tokens from nothing, prefilling 127; lookup and restore 3 ms req=6
+  [engine] GPU busy 2595 ms, idle between passes 135 ms (95% busy) since the last request's line req=6
+  [spec-stats] mode=dspark attempts=74 accepts=176 avg_per_round=2.38 per_draft_pct=78.6% drafted=224 draft_ms=2.1 verify_ms=31.2 round_ms=33.3 tok_s=101.41 plain=3 rows=1:3,2:2,3:27,4:17,5:13,6:11,11:1 req=6
+[stop] reason=eos token=1 "<｜end▁of▁sentence｜>" after=95 "}" completion=249 path=spec req=6
+[dsv41-prefix] restore point behind the reply at 377
+[ledger] request end: 376 tokens; it reserved 163 MB and the model parks 104 MB; 190115 MB committed at its end of the 245759 MB budget; Metal holds 190012 MB for the process, its footprint is 191103 MB req=6
+[disk-cache] usage 0.05 / 2.9 GB, 3 entries
+  <- 127+249 tokens (2730ms) [prefill: 497.0 tok/s, decode: 102.3 tok/s] [stop] req=6
+POST /v1/chat/completions (1 msgs, max_tokens=8192, temp=0.00, top_p=1.00, top_k=0, stream=false, thinking=true, sys=0b, user=366b, tools=0b, tool_msgs=0) req=7
+  > "Extract unique confirmed IDs, sorted by increasing deadline, omitting superseded..."
+  prompt=145 tokens, max_gen=8192, ctx=16384 req=7
+[admission] needed=163 MB committed=190115 MB budget=245759 MB verdict=admit req=7
+[dsv41-prefix] reused 0 of 145 prompt tokens from nothing, prefilling 145; lookup and restore 4 ms req=7
+  [engine] GPU busy 2126 ms, idle between passes 110 ms (95% busy) since the last request's line req=7
+  [spec-stats] mode=dspark attempts=53 accepts=171 avg_per_round=3.23 per_draft_pct=75.3% drafted=227 draft_ms=1.8 verify_ms=35.3 round_ms=37.1 tok_s=113.84 plain=3 rows=1:3,2:2,3:11,4:14,5:7,6:6,8:4,11:3,16:3 req=7
+  [spec-stats] mode=dspark copy_rounds=7 copy_drafted=73 copy_accepted=53 req=7
+[stop] reason=eos token=1 "<｜end▁of▁sentence｜>" after=95 "}" completion=223 path=spec req=7
+[dsv41-prefix] restore point behind the reply at 369
+[ledger] request end: 368 tokens; it reserved 163 MB and the model parks 104 MB; 190115 MB committed at its end of the 245759 MB budget; Metal holds 190012 MB for the process, its footprint is 191103 MB req=7
+[disk-cache] usage 0.05 / 2.9 GB, 3 entries
+  <- 145+223 tokens (2235ms) [prefill: 561.1 tok/s, decode: 115.0 tok/s] [stop] req=7
+
+Shutting down gracefully...

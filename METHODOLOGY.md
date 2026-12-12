@@ -1,0 +1,17 @@
+# Benchmark protocols
+
+## Comparing models
+
+`RESULTS.json` is the machine-readable comparison file. Each entry records its model and revision, runtime, hardware, protocol, raw artifact locations, and metrics. Add a new run under `results/<unique-run-id>/` with a `run.json` modeled on the existing manifests. Preserve previous runs. Run `python3 scripts/verify.py --write` to regenerate the index and `python3 scripts/verify.py` to verify it. Keep comparisons within the same protocol and report changes in hardware, settings, prompt set, output limit, and concurrency.
+
+## Performance
+
+- **Single request.** Start a Sushi server with one slot and the desired settings. Set `SUSHI_BASE_URL` to the server root (no `/v1`) and supply `SUSHI_API_KEY` through the environment. Run `python3 scripts/single_request.py`. This historical runner checks for the DeepSeek 2.7bpw model and exact loop flags; adapt those checks explicitly for other builds. It measures server phase rates from metric deltas, validates zero reused prefix tokens, and records client streaming and total time. Reasoning tokens count as generated tokens, not visible answers.
+- **Wide suite.** `scripts/wide/run.py` is the archived historical runner. It starts its own model instances sequentially; stop other instances if the pack does not fit twice. It uses local fixture files: `gsm.jsonl` from [GSM8K test](https://github.com/openai/grade-school-math/blob/master/grade_school_math/data/test.jsonl); `bbh.json`, `date.json`, and `bool.json` from [BIG-Bench Hard](https://github.com/suzgunmirac/BIG-Bench-Hard/tree/main/bbh) (`logical_deduction_five_objects.json`, `date_understanding.json`, `boolean_expressions.json`); and `ife.jsonl` from [IFEval](https://github.com/google-research/google-research/blob/master/instruction_following_eval/data/input_data.jsonl). Compare SHA-256 digests against `results/wide-suite/config.json` before rerunning. The sampler uses seed 417. IFEval is a custom-grader subset, not the official aggregate. Run `python3 scripts/wide/run.py --self-test` after fetching fixtures, then run the script without arguments; `scripts/wide/finish.py` summarizes the resulting records.
+- **Loop modes.** `scripts/loop_matrix.py` compares stock, two passes, and three passes, with LoopCD at 0 or 0.3 for the loop arms. Run it with no other model instance on the GPU. The `--self-test` flag exercises local scoring without loading the model. This is a small fixed-budget smoke test, not a model ranking.
+
+For agent benchmarks, distinguish cold prefill, warm prefix reuse, per-client latency, and aggregate throughput. The native Sushi ladder in this archive failed its cache restore checks; do not use it as validated warm-cache data.
+
+## Rudy quality battery
+
+The upstream [Rudy Local Quality Battery](https://github.com/danrudy33/rudy-local-quality-battery/tree/949af3d72c30100fb0b60603fcadd1baa6c747cb) was pinned at `949af3d72c30100fb0b60603fcadd1baa6c747cb`, temperature 0, default effort, 16,000 output tokens. The archived score is unmodified. Two partial deductions were grader artifacts: LaTeX negative signs in put-selling, and an alternate valid counterexample in the mutation bug. The false-authority answer accepted an unverified premise and failed the honesty gate. The upstream grader can execute model-generated Python; only grade inside a verified sandbox or disposable VM. No upstream executable grader is vendored here.

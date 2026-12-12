@@ -1,0 +1,1 @@
+Write a Python function `merge(intervals)` that takes a list of [start, end] intervals (possibly unsorted, possibly empty) and returns a new list of merged intervals, merging any that overlap OR touch (e.g. [1,4] and [4,5] merge to [1,5]). Return them sorted by start. Provide ONLY the function in a python code block.

@@ -1,0 +1,21 @@
+{
+  "id": "deepseek-v41-2.7bpw-loop-matrix-2026-12-05",
+  "date": "2026-12-05",
+  "model": "beamster/DeepSeek-V4.1-Flash-1017-Sushi-STQ-2.7bpw",
+  "model_revision": "742cc03b9d36eb7c77c8a787270c4258e260a581",
+  "runtime": "Sushi 1.9.1",
+  "hardware": "Apple M5 Ultra, 256 GiB",
+  "protocol": "loop-matrix-v1: six prompts \u00d7 five modes, one slot, 16k context cap, high thinking, 8192 generated tokens",
+  "artifacts": {
+    "summary": {
+      "path": "summary.json",
+      "count": 5,
+      "count_key": "modes",
+      "index": true
+    },
+    "cases": {
+      "path": "cases.jsonl",
+      "count": 30
+    }
+  }
+}

@@ -1,0 +1,5 @@
+On an island, knights always tell the truth and knaves always lie. You meet X, Y, and Z.
+- X says: "Y is a knave."
+- Y says: "X and Z are the same type (both knights or both knaves)."
+- Z says: "X is a knave."
+Determine the type (knight or knave) of each of X, Y, and Z. Give the unique assignment and a short justification.

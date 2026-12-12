@@ -1,0 +1,36 @@
+{
+  "id": "deepseek-v41-2.7bpw-wide-suite-2026-12-05",
+  "date": "2026-12-05",
+  "model": "beamster/DeepSeek-V4.1-Flash-1017-Sushi-STQ-2.7bpw",
+  "model_revision": "742cc03b9d36eb7c77c8a787270c4258e260a581",
+  "runtime": "Sushi 1.9.1",
+  "hardware": "Apple M5 Ultra, 256 GiB",
+  "protocol": "wide-v1: two passes, LoopCD 0.3; sampled quality, cold prefill, concurrency; native warm ladder failed validation",
+  "artifacts": {
+    "summary": {
+      "path": "summary.json",
+      "index": true
+    },
+    "quality": {
+      "path": "quality.jsonl",
+      "count": 184
+    },
+    "prefill": {
+      "path": "prefill.jsonl",
+      "count": 16
+    },
+    "concurrency": {
+      "path": "concurrency.jsonl",
+      "count": 124
+    },
+    "native_samples": {
+      "path": "native/bench.json",
+      "count": 58,
+      "count_key": "samples"
+    },
+    "native_exit": {
+      "path": "native-exit.json",
+      "index": true
+    }
+  }
+}

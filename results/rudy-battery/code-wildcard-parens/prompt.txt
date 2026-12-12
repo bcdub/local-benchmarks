@@ -1,0 +1,1 @@
+Write a Python function `check_valid(s)` that returns True if a string of '(', ')', and '*' is valid, where '*' can be treated as '(', ')', or an empty string. Standard parentheses rules apply. Provide ONLY the function in a python code block.

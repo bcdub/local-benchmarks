@@ -1,0 +1,21 @@
+{
+  "runtime": "sushi 1.9.1\ngit 1d3b45d\nmlx 0.32.3\nmlx-c 56b2d39fc831\nnax on (M5 neural accelerators)\n",
+  "host": "hw.model: Mac17,15\nhw.memsize: 274877906944\nmachdep.cpu.brand_string: Apple M5 Ultra\n",
+  "flags": [
+    "--loop",
+    "--loop-depth",
+    "2",
+    "--loopcd-omega",
+    "0.3"
+  ],
+  "model": "beamster/DeepSeek-V4.1-Flash-1017-Sushi-STQ-2.7bpw",
+  "pack_commit": "742cc03b9d36eb7c77c8a787270c4258e260a581",
+  "dataset_sha256": {
+    "date.json": "0148d4ac5fca05b2f82373e5fef7208e15363b9c6079493034d77b3dab496bf5",
+    "ife.jsonl": "67ffeee0fcb87c317c5b08a2de85557b4a7e96ada6178aa645b4954fe4b53d49",
+    "bbh.json": "d2df31394b903b7f0e085d42a69572a092987856eac076799017d70ef266fa8f",
+    "bool.json": "ea6c754ec005e2d3f2d085d349a740f593b5764f32ea4638ffed4cfc0061b12a",
+    "gsm.jsonl": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14"
+  },
+  "seed": 417
+}

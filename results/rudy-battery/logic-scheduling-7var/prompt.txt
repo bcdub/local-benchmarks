@@ -1,0 +1,9 @@
+Arrange the seven tasks A, B, C, D, E, F, G in positions 1 through 7 (each used once) satisfying ALL constraints:
+- B is in position 7.
+- A is in position 6.
+- C is in position 1 or 2.
+- E is immediately after D (D and E adjacent, D first).
+- G is neither first nor last.
+- F is immediately after C.
+- G is somewhere after E.
+Give the unique ordering as a 7-letter string (position 1 to 7), and briefly justify why it is forced.

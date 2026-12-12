@@ -1,0 +1,1 @@
+You invest $10,000 at a 7% nominal annual rate for 10 years. Compute the final value if interest is compounded (a) monthly and (b) annually, and (c) the dollar difference between the two. Round to the nearest cent.

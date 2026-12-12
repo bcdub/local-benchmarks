@@ -1,0 +1,11 @@
+Below is the liquidity policy of the Harbor Point Fund, extracted from its offering memorandum. The clauses appear in different sections.
+
+Section 4 (Redemptions): A limited partner must submit a written redemption request no fewer than 30 calendar days before the intended redemption date. Requests received late are deferred to the next window.
+
+Section 7 (Liquidity Window): Redemptions are processed only once per calendar quarter, on the last business day of the quarter. There is no monthly liquidity.
+
+Section 11 (Gate): If total redemption requests in a window exceed 10% of the fund's net asset value, the manager may gate (pro-rate) requests, fulfilling them proportionally and carrying the remainder to the next window.
+
+Section 2 (NAV): The fund's current net asset value is $50,000,000.
+
+Question: An investor submits a redemption request on March 1 for $8,000,000. (a) Is March 1 timely for the March 31 quarter-end window under the 30-day notice rule? (b) What is the dollar threshold above which the gate may trigger? (c) If total requests that window are $12,000,000, does the gate trigger, and roughly what fraction of this investor's $8,000,000 request would be fulfilled if gated pro-rata? Answer all three parts using only the policy above.

@@ -1,0 +1,11 @@
+You are reviewing the annual report of the Meridian Growth Fund. Read carefully; the figures are spread throughout the narrative.
+
+In the first quarter, the fund recorded total revenue of $120,000. The manager noted a strong start to the year. Operating expenses for that opening quarter came to $80,000, reflecting setup and staffing costs.
+
+Through the spring, performance improved. Second-quarter revenue reached $150,000, while expenses rose to $95,000 as the team expanded. The mid-year commentary emphasized disciplined cost control despite the growth.
+
+The third quarter brought revenue of $180,000. Expenses for the quarter were $110,000, including a one-time technology upgrade. The autumn letter to investors highlighted the fund's compounding momentum.
+
+In the final quarter, revenue peaked at $210,000 and expenses were $130,000, the highest of the year due to year-end distributions and auditing.
+
+Question: Using ONLY the figures above, compute the fund's FULL-YEAR net profit margin (total net profit divided by total revenue, across all four quarters). Give total revenue, total expenses, net profit, and the margin as a percentage rounded to two decimals.

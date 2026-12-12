@@ -1,0 +1,11 @@
+This function is meant to remove all even numbers from a list and return it, but it is buggy:
+
+```python
+def remove_evens(nums):
+    for n in nums:
+        if n % 2 == 0:
+            nums.remove(n)
+    return nums
+```
+
+(1) Identify the bug precisely. (2) Give a corrected version of the function. (3) Provide a specific input list that exposes the bug, and state both the buggy output and the correct output for that input.

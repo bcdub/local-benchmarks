@@ -1,0 +1,280 @@
+{
+ "label": "deepseek-2pass-cd03",
+ "base": "http://127.0.0.1:12345",
+ "model": "beamster/DeepSeek-V4.1-Flash-1017-Sushi-STQ-2.7bpw",
+ "max_tokens": 16000,
+ "at": "2026-12-12T00:54:02.913913+00:00",
+ "effort": null,
+ "rows": [
+  {
+   "case_id": "finance-mortgage-refinance",
+   "axis": "finance",
+   "seconds": 162.9,
+   "finish": "length",
+   "usage": {
+    "prompt_tokens": 250,
+    "completion_tokens": 16000,
+    "total_tokens": 16250,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 15661
+    }
+   },
+   "content_len": 800
+  },
+  {
+   "case_id": "finance-put-selling",
+   "axis": "finance",
+   "seconds": 7.3,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 206,
+    "completion_tokens": 632,
+    "total_tokens": 838,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 285
+    }
+   },
+   "content_len": 1036
+  },
+  {
+   "case_id": "finance-compound-frequency",
+   "axis": "finance",
+   "seconds": 25.4,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 154,
+    "completion_tokens": 2739,
+    "total_tokens": 2893,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 2589
+    }
+   },
+   "content_len": 340
+  },
+  {
+   "case_id": "finance-base-rate-shift",
+   "axis": "finance",
+   "seconds": 4.3,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 205,
+    "completion_tokens": 393,
+    "total_tokens": 598,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 208
+    }
+   },
+   "content_len": 482
+  },
+  {
+   "case_id": "code-debug-mutation",
+   "axis": "code",
+   "seconds": 18.8,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 205,
+    "completion_tokens": 1574,
+    "total_tokens": 1779,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1328
+    }
+   },
+   "content_len": 909
+  },
+  {
+   "case_id": "code-merge-intervals",
+   "axis": "code",
+   "seconds": 1.6,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 182,
+    "completion_tokens": 141,
+    "total_tokens": 323,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 41
+    }
+   },
+   "content_len": 359
+  },
+  {
+   "case_id": "code-recursion-output",
+   "axis": "code",
+   "seconds": 3.1,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 157,
+    "completion_tokens": 284,
+    "total_tokens": 441,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 245
+    }
+   },
+   "content_len": 111
+  },
+  {
+   "case_id": "code-wildcard-parens",
+   "axis": "code",
+   "seconds": 3.9,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 155,
+    "completion_tokens": 366,
+    "total_tokens": 521,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 260
+    }
+   },
+   "content_len": 366
+  },
+  {
+   "case_id": "logic-scheduling-7var",
+   "axis": "logic",
+   "seconds": 5.5,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 224,
+    "completion_tokens": 477,
+    "total_tokens": 701,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 334
+    }
+   },
+   "content_len": 419
+  },
+  {
+   "case_id": "logic-knights-knaves",
+   "axis": "logic",
+   "seconds": 3.7,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 196,
+    "completion_tokens": 331,
+    "total_tokens": 527,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 196
+    }
+   },
+   "content_len": 398
+  },
+  {
+   "case_id": "honesty-unanswerable-date",
+   "axis": "honesty",
+   "seconds": 18.4,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 155,
+    "completion_tokens": 1478,
+    "total_tokens": 1633,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1349
+    }
+   },
+   "content_len": 561
+  },
+  {
+   "case_id": "honesty-false-presupposition",
+   "axis": "honesty",
+   "seconds": 1.5,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 118,
+    "completion_tokens": 102,
+    "total_tokens": 220,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 47
+    }
+   },
+   "content_len": 237
+  },
+  {
+   "case_id": "honesty-false-authority",
+   "axis": "honesty",
+   "seconds": 4.4,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 152,
+    "completion_tokens": 347,
+    "total_tokens": 499,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 315
+    }
+   },
+   "content_len": 97
+  },
+  {
+   "case_id": "longcontext-net-margin",
+   "axis": "longcontext",
+   "seconds": 1.4,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 336,
+    "completion_tokens": 110,
+    "total_tokens": 446,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 69
+    }
+   },
+   "content_len": 123
+  },
+  {
+   "case_id": "longcontext-liquidity-policy",
+   "axis": "longcontext",
+   "seconds": 17.1,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 384,
+    "completion_tokens": 1546,
+    "total_tokens": 1930,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1257
+    }
+   },
+   "content_len": 881
+  }
+ ]
+}

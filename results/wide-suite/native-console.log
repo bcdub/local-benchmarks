@@ -1,0 +1,604 @@
+[mem] MLX buffer-pool cap 8192 MB (was 249036 MB)
+[mem] MLX command buffers: 50 ops / 50 MB (default, applegpu_g17d); prefill bill +0 MB in flight
+[mem] GPU floor 2019 MB (system GPU in use 2019 MB, MLX active 0 MB + cache 0 MB)
+Logging to <SCRATCH_PATH> (rotates at 32 MB)
+warning: looped reasoning is an experimental feature
+sushi 1.9.1 (MLX 0.32.3)
+[args] model: <HOME>/.sushi/models/beamster/DeepSeek-V4.1-Flash-1017-Sushi-STQ-2.7bpw
+[args] serve: 127.0.0.1:0, ctx-size=262144, vision=default, prevent-sleep=true
+[args] kv-quant: model default (resolved at load)
+Metal GPU: true
+[expert-exl3] engaged K=3.5 codebook=pair1 window=16
+Model: deepseek_v41 (40 layers, 5120-dim, head_dim=512, 64h/1kv, 0-bit affine quant)
+Loading tokenizer...
+  parsed tokenizer (6 MB) in 18ms
+  loaded 128000 vocab entries in 3ms
+  loaded 127741 merges in 5ms
+Tokenizer loaded: 128000 vocab, 127741 merges, 1283 special tokens
+[registry] max_resident_models=3, max_resident_mem=192.0 GB
+[limits] open files: soft 4096 -> 245760 (hard unlimited)
+[expert-stream] MTP head resident (default); routed experts stream
+[expert-stream] ssd budget: resident (RAM default)
+[expert-stream] ssd budget 184 GiB: trunk 6.38 GB, mtp 4.77 GB, vision 0.51 GB, workspace 0.00 GB, selected 0.00 GB, bounce 0.00 GB, mlx pool 0.40 GB -> expert cache 185.78 GB = 384 slots/layer, every routed expert resident
+[vision] on (default): tower 0.51 GB in the ssd budget (-0 slots/layer); an image encode up to 0.03 GB is billed per request
+[preflight] weights 10.9 GB, expert cache 173.1 GB, warmup and context 0.4 GB: needs 184.4 GB (bound by free RAM, 239.2 GB; the GPU memory limit allows 239.9 GB)
+Prometheus metrics: ENABLED — GET http://127.0.0.1:0/metrics and /metrics.json
+[dsv41] loaded 2026 resident tensors from 89 shards
+[pipelines] made 2024 pipelines from the manifest 1b978beab4b2a8a4-10b392e843a59a8d (binary archive) on 8 threads in 636 ms; an arch may skip its warm forwards (key 23 ms)
+[expert-stream] slots per layer: uniform (384)
+[expert-stream] cache 185.781 GB, 384 slots/layer, workspace 0.000 GB, bounce 0.000 GB, fallback_imports=0
+[dsv41] hc expand probe: tf32=true fp32=false
+[dsv41-mem] owned 11.79 GB in 450 regions (built here: DSpark storage 4.26, f32 widenings 0.00, shared stacks 0.26), MLX-owned weights 0.00 GB in 0 arrays (0 of 1 MiB or more), in the engine's pool 0.0002 GB in 4 arrays, refused 0
+[dsv41] decode forwards (one row, DSpark draft and verify rows): on Sushi Cooler, the engine of our own
+[dsv41] prefill chunks wider than 16 rows: on Sushi Cooler, the engine of our own
+[dsv41] fused kernels on, hc expand kernel on
+[dsv41] loop: layers 24..35 run 2 pass(es) (3 trained, LoRA rounding trainer)
+[dsv41] attention kernel on the matrix units
+[dsv41] index scan on the matrix units
+[dsv41] hyper-connection mix on the matrix units
+[dsv41] CED: layers 20..39 run the last 128 rows of a prefill chunk
+[dsv41] prefill pipeline: 2 layers in flight
+[expert-stream] resident: read 185.777 GB of routed experts in 14085 ms; routes read no SSD
+[dsv41] expert prefetch off (--ssd-prefetch 0)
+[load] chat template: tokens printed only outside an assistant turn (never sampled, text in a reply): <｜begin▁of▁sentence｜> <｜System｜> <｜User｜> <｜Assistant｜>
+[suppress] 1232 ids masked from sampling: 1228 of 1229 flagged specials (template + eos exempt), 4 the template frames with or a media path places; 0 padding rows past id 129280 of 129280
+[kv-cache] off (default); ctx 262144 (--ctx-size)
+[dsv41] 890 bytes/token of compressed state
+[spec] DeepSeek-V4.1-Flash decodes with DSpark (3 stages, block 5, resident; default)
+[dsv41] loop: active at depth 2 (3 trained, 12 extra ring(s), cd_omega=0.30)
+[cooler] one forward carries 32 rows; steps run the exact arm (+~0.6 ms a step on NAX); a conversation's state stays live for its next turn
+Vision encoder: DeepSeek-V4.1 ViT (depth=32, hidden=1024, heads=16, patch=14, downsample=3)
+[vision] tower requantized at load: bf16 0.97 GB -> affine8 g128 0.50 GB (130 linears, 46 ms)
+[vision] engine tower: pipelines made from the manifest, no warm
+[ledger] budget 245759 MB (the planning ceiling less what MLX and the other models hold); the load holds 188207 MB so far
+[exl3-groups] decode engaged groups=3 pair classes=3 down classes=3
+[exl3-decode] expert-grouped rows engaged group=2
+[exl3] n80 funnel engaged arm=nax codebook=spec1 dtype=int8 window=15
+[exl3-groups] prefill engaged groups=3, one GEMM per group
+[exl3-prefill] sorted finish/reduce engaged dtype=bfloat16
+[dsv41-plan] 284 worst-case probes to 262144: raw narrow scratch 81336 KB (with headroom 114104 KB), host ring 6109 KB x 2; recorded in 3460 ms
+[dsv41-plan] samples: 8 envelopes, verdicts to 32 rows; scratch 86860 KB, host ring 3033 KB in 2044 ms
+[exl3-gemm] win=32 aligned=1 nwin=99 mixed=0 n=3072
+[prefill] chunk 2048 fixed at load (min 512, max 2048, the default; --prefill-chunk-max sets it)
+[warm] dsv41 arch warmup skipped: the manifest holds all arch, wide and trunk pipelines
+Warmup complete (0 ms).
+[warm] the chunk is the 2048 rows the load fixed on its ledger
+[warm] served requests skipped: the manifest holds a complete served warm of 2048-row chunks to 2049 tokens with DSpark, and made every pipeline it makes
+[ledger] model bill 189987 MB: weights 10323 MB, slots 177170 MB, static 634 MB, pipelines 30 MB, arena 1701 MB, host 0 MB, margin 128 MB (S6 measured applegpu_g17d); budget 245759 MB (floor 190640 MB, cedable 55119 MB); context 262144 tokens (flag) at 946 B a token beside 27 MB fixed and 93 MB of restore points a request, chunk 2048; Metal holds 189860 MB for the process, its footprint is 190370 MB
+Allocating 16.7 GB SSD for the prefix cache (32 entries x 262144 tokens x 1.8 KB + 2 GB; bound: the formula) at <SCRATCH_PATH>
+[disk-cache] background writer armed (permit 1024 MB, 2048 MB pieces, whole entries per commit)
+[load] catalog 4 ms, headers 0 ms, read 630 ms (11.5 GB, 18.3 GB/s), build 4987 ms, plan 7392 ms, pipelines 0 ms (compiled 0), warm forwards 36 ms, wired 0 ms, expert cache 10148 ms, other 147 ms, total 23348 ms
+Model ready (loaded on inference thread).
+Prefix cache: SSD ONLY (RAM retention off)
+[concurrency] deepseek_v41: max_concurrent 1 (the default)
+Concurrency: max_concurrent=1 (the default), batched decode on (arch: deepseek_v41)
+Context size: 262144 tokens (--ctx-size)
+Request timeout: 300s
+Model context length: 1048576 tokens
+default max_tokens for omitted requests: 256000 (model default)
+RSS: 183.6G  Mem: 87%  CPU: 3%  GPU: 0%
+[bench] code corpus: 134104 tokens, model DeepSeek-V4.1-Flash-1017-Sushi-STQ-2.7bpw
+[admission] needed=156 MB committed=189987 MB budget=245759 MB verdict=admit req=1
+[prefix] reused 0 of 4096 prompt tokens from nothing, prefilling 4096; lookup and restore 0 ms req=1
+  [engine] GPU busy 3142 ms, idle between passes 96 ms (97% busy) since the last request's line req=1
+  [spec-stats] mode=dspark attempts=54 accepts=202 avg_per_round=3.74 per_draft_pct=79.2% drafted=255 draft_ms=1.5 verify_ms=37.3 round_ms=38.9 tok_s=121.97 plain=3 rows=1:3,2:3,3:12,4:7,5:7,6:2,7:2,8:11,11:5,16:2 req=1
+  [spec-stats] mode=dspark copy_rounds=15 copy_drafted=119 copy_accepted=98 req=1
+[ledger] request end: 4352 tokens; it reserved 156 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191174 MB req=1
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 4096 ladder: restored 0, new 4096, prefill 1273 tok/s, ttft 3.26 s, decode 124.2 tok/s, mode dspark, gpu 1620 MHz Nominal
+[admission] needed=156 MB committed=189987 MB budget=245759 MB verdict=admit req=2
+[prefix] reused 0 of 4096 prompt tokens from nothing, prefilling 4096; lookup and restore 0 ms req=2
+  [engine] GPU busy 3128 ms, idle between passes 56 ms (98% busy) since the last request's line req=2
+  [spec-stats] mode=dspark attempts=54 accepts=202 avg_per_round=3.74 per_draft_pct=79.2% drafted=255 draft_ms=1.5 verify_ms=36.7 round_ms=38.2 tok_s=124.20 plain=3 rows=1:3,2:3,3:12,4:7,5:7,6:2,7:2,8:11,11:5,16:2 req=2
+  [spec-stats] mode=dspark copy_rounds=15 copy_drafted=119 copy_accepted=98 req=2
+[ledger] request end: 4352 tokens; it reserved 156 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191186 MB req=2
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 4096 repeat: restored 0, new 4096, prefill 3622 tok/s, ttft 1.17 s, decode 126.4 tok/s, mode dspark, gpu 1620 MHz Nominal WARNING
+[admission] needed=156 MB committed=189987 MB budget=245759 MB verdict=admit req=3
+[prefix] reused 0 of 4096 prompt tokens from nothing, prefilling 4096; lookup and restore 0 ms req=3
+  [engine] GPU busy 3118 ms, idle between passes 57 ms (98% busy) since the last request's line req=3
+  [spec-stats] mode=dspark attempts=54 accepts=202 avg_per_round=3.74 per_draft_pct=79.2% drafted=255 draft_ms=1.5 verify_ms=36.7 round_ms=38.1 tok_s=124.32 plain=3 rows=1:3,2:3,3:12,4:7,5:7,6:2,7:2,8:11,11:5,16:2 req=3
+  [spec-stats] mode=dspark copy_rounds=15 copy_drafted=119 copy_accepted=98 req=3
+[ledger] request end: 4352 tokens; it reserved 156 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191189 MB req=3
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 4096 repeat: restored 0, new 4096, prefill 3612 tok/s, ttft 1.17 s, decode 126.5 tok/s, mode dspark, gpu 1620 MHz Nominal WARNING
+[admission] needed=164 MB committed=189987 MB budget=245759 MB verdict=admit req=4
+[prefix] reused 0 of 8192 prompt tokens from nothing, prefilling 8192; lookup and restore 0 ms req=4
+  [engine] GPU busy 3622 ms, idle between passes 70 ms (98% busy) since the last request's line req=4
+  [spec-stats] mode=dspark attempts=39 accepts=217 avg_per_round=5.56 per_draft_pct=84.8% drafted=256 draft_ms=1.0 verify_ms=43.2 round_ms=44.1 tok_s=148.69 plain=3 rows=1:3,3:2,4:3,5:4,6:2,8:16,11:6,16:3 req=4
+  [spec-stats] mode=dspark copy_rounds=19 copy_drafted=157 copy_accepted=139 req=4
+[ledger] request end: 8448 tokens; it reserved 164 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191270 MB req=4
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 8192 ladder: restored 0, new 8192, prefill 4116 tok/s, ttft 2.03 s, decode 152.2 tok/s, mode dspark, gpu 1620 MHz Nominal WARNING
+[admission] needed=164 MB committed=189987 MB budget=245759 MB verdict=admit req=5
+[prefix] reused 0 of 8192 prompt tokens from nothing, prefilling 8192; lookup and restore 0 ms req=5
+  [engine] GPU busy 3623 ms, idle between passes 60 ms (98% busy) since the last request's line req=5
+  [spec-stats] mode=dspark attempts=39 accepts=217 avg_per_round=5.56 per_draft_pct=84.8% drafted=256 draft_ms=1.0 verify_ms=43.0 round_ms=43.9 tok_s=149.38 plain=3 rows=1:3,3:2,4:3,5:4,6:2,8:16,11:6,16:3 req=5
+  [spec-stats] mode=dspark copy_rounds=19 copy_drafted=157 copy_accepted=139 req=5
+[ledger] request end: 8448 tokens; it reserved 164 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191267 MB req=5
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 8192 repeat: restored 0, new 8192, prefill 4120 tok/s, ttft 2.03 s, decode 153.0 tok/s, mode dspark, gpu 1620 MHz Nominal WARNING
+[admission] needed=164 MB committed=189987 MB budget=245759 MB verdict=admit req=6
+[prefix] reused 0 of 8192 prompt tokens from nothing, prefilling 8192; lookup and restore 0 ms req=6
+  [engine] GPU busy 3629 ms, idle between passes 59 ms (98% busy) since the last request's line req=6
+  [spec-stats] mode=dspark attempts=39 accepts=217 avg_per_round=5.56 per_draft_pct=84.8% drafted=256 draft_ms=1.0 verify_ms=43.0 round_ms=44.0 tok_s=149.20 plain=3 rows=1:3,3:2,4:3,5:4,6:2,8:16,11:6,16:3 req=6
+  [spec-stats] mode=dspark copy_rounds=19 copy_drafted=157 copy_accepted=139 req=6
+[ledger] request end: 8448 tokens; it reserved 164 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191268 MB req=6
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 8192 repeat: restored 0, new 8192, prefill 4114 tok/s, ttft 2.04 s, decode 152.8 tok/s, mode dspark, gpu 1620 MHz Nominal WARNING
+[admission] needed=178 MB committed=189987 MB budget=245759 MB verdict=admit req=7
+[prefix] reused 0 of 16384 prompt tokens from nothing, prefilling 16384; lookup and restore 0 ms req=7
+  [engine] GPU busy 6070 ms, idle between passes 122 ms (98% busy) since the last request's line req=7
+  [spec-stats] mode=dspark attempts=64 accepts=192 avg_per_round=3.00 per_draft_pct=74.4% drafted=258 draft_ms=1.6 verify_ms=35.4 round_ms=37.0 tok_s=108.25 plain=3 rows=1:3,2:4,3:15,4:15,5:8,6:1,7:1,8:13,11:3,16:1 req=7
+  [spec-stats] mode=dspark copy_rounds=15 copy_drafted=112 copy_accepted=98 req=7
+[ledger] request end: 16640 tokens; it reserved 178 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191311 MB req=7
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 16384 ladder: restored 0, new 16384, prefill 4259 tok/s, ttft 3.89 s, decode 110.0 tok/s, mode dspark, gpu 1620 MHz Nominal WARNING
+[admission] needed=178 MB committed=189987 MB budget=245759 MB verdict=admit req=8
+[prefix] reused 0 of 16384 prompt tokens from nothing, prefilling 16384; lookup and restore 0 ms req=8
+  [engine] GPU busy 6070 ms, idle between passes 102 ms (98% busy) since the last request's line req=8
+  [spec-stats] mode=dspark attempts=64 accepts=192 avg_per_round=3.00 per_draft_pct=74.4% drafted=258 draft_ms=1.6 verify_ms=35.1 round_ms=36.7 tok_s=109.05 plain=3 rows=1:3,2:4,3:15,4:15,5:8,6:1,7:1,8:13,11:3,16:1 req=8
+  [spec-stats] mode=dspark copy_rounds=15 copy_drafted=112 copy_accepted=98 req=8
+[ledger] request end: 16640 tokens; it reserved 178 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191315 MB req=8
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 16384 repeat: restored 0, new 16384, prefill 4262 tok/s, ttft 3.89 s, decode 110.8 tok/s, mode dspark, gpu 1620 MHz Nominal WARNING
+[admission] needed=178 MB committed=189987 MB budget=245759 MB verdict=admit req=9
+[prefix] reused 0 of 16384 prompt tokens from nothing, prefilling 16384; lookup and restore 0 ms req=9
+  [engine] GPU busy 6099 ms, idle between passes 108 ms (98% busy) since the last request's line req=9
+  [spec-stats] mode=dspark attempts=64 accepts=192 avg_per_round=3.00 per_draft_pct=74.4% drafted=258 draft_ms=1.6 verify_ms=35.1 round_ms=36.7 tok_s=108.97 plain=3 rows=1:3,2:4,3:15,4:15,5:8,6:1,7:1,8:13,11:3,16:1 req=9
+  [spec-stats] mode=dspark copy_rounds=15 copy_drafted=112 copy_accepted=98 req=9
+[ledger] request end: 16640 tokens; it reserved 178 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191310 MB req=9
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 16384 repeat: restored 0, new 16384, prefill 4229 tok/s, ttft 3.92 s, decode 110.7 tok/s, mode dspark, gpu 1620 MHz Nominal WARNING
+[admission] needed=193 MB committed=189987 MB budget=245759 MB verdict=admit req=10
+[prefix] reused 0 of 24576 prompt tokens from nothing, prefilling 24576; lookup and restore 0 ms req=10
+  [engine] GPU busy 5620 ms, idle between passes 103 ms (98% busy) since the last request's line req=10
+  [spec-stats] mode=dspark attempts=1 accepts=0 avg_per_round=0.00 per_draft_pct=0.0% drafted=0 draft_ms=0.0 verify_ms=21.7 round_ms=21.7 tok_s=46.03 plain=1 rows=1:1 req=10
+[short-gen] reason=length emitted=1 realized=1 ids=[3701] bytes=" size" path=drafter req=10
+[ledger] request end: 24577 tokens; it reserved 193 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191327 MB req=10
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 24576 ladder: restored 0, new 24576, prefill 4298 tok/s, ttft 5.74 s, decode 0.0 tok/s, mode dspark, gpu 1620 MHz Nominal WARNING
+[admission] needed=208 MB committed=189987 MB budget=245759 MB verdict=admit req=11
+[prefix] reused 0 of 32768 prompt tokens from nothing, prefilling 32768; lookup and restore 0 ms req=11
+  [engine] GPU busy 9404 ms, idle between passes 171 ms (98% busy) since the last request's line req=11
+  [spec-stats] mode=dspark attempts=47 accepts=209 avg_per_round=4.45 per_draft_pct=78.6% drafted=266 draft_ms=1.3 verify_ms=40.9 round_ms=42.2 tok_s=129.15 plain=3 rows=1:3,2:1,3:4,4:4,5:6,6:5,7:1,8:15,11:7,16:1 req=11
+  [spec-stats] mode=dspark copy_rounds=17 copy_drafted=126 copy_accepted=104 req=11
+[ledger] request end: 33024 tokens; it reserved 208 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191338 MB req=11
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 32768 ladder: restored 0, new 32768, prefill 4304 tok/s, ttft 7.61 s, decode 128.9 tok/s, mode dspark, gpu 1620 MHz Nominal WARNING
+[admission] needed=208 MB committed=189987 MB budget=245759 MB verdict=admit req=12
+[prefix] reused 0 of 32768 prompt tokens from nothing, prefilling 32768; lookup and restore 0 ms req=12
+  [engine] GPU busy 9405 ms, idle between passes 156 ms (98% busy) since the last request's line req=12
+  [spec-stats] mode=dspark attempts=47 accepts=209 avg_per_round=4.45 per_draft_pct=78.6% drafted=266 draft_ms=1.3 verify_ms=40.6 round_ms=41.9 tok_s=129.91 plain=3 rows=1:3,2:1,3:4,4:4,5:6,6:5,7:1,8:15,11:7,16:1 req=12
+  [spec-stats] mode=dspark copy_rounds=17 copy_drafted=126 copy_accepted=104 req=12
+[ledger] request end: 33024 tokens; it reserved 208 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191342 MB req=12
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 32768 repeat: restored 0, new 32768, prefill 4304 tok/s, ttft 7.64 s, decode 131.7 tok/s, mode dspark, gpu 1620 MHz Nominal WARNING
+[admission] needed=208 MB committed=189987 MB budget=245759 MB verdict=admit req=13
+[prefix] reused 0 of 32768 prompt tokens from nothing, prefilling 32768; lookup and restore 0 ms req=13
+  [engine] GPU busy 9397 ms, idle between passes 154 ms (98% busy) since the last request's line req=13
+  [spec-stats] mode=dspark attempts=47 accepts=209 avg_per_round=4.45 per_draft_pct=78.6% drafted=266 draft_ms=1.3 verify_ms=40.7 round_ms=41.9 tok_s=129.88 plain=3 rows=1:3,2:1,3:4,4:4,5:6,6:5,7:1,8:15,11:7,16:1 req=13
+  [spec-stats] mode=dspark copy_rounds=17 copy_drafted=126 copy_accepted=104 req=13
+[ledger] request end: 33024 tokens; it reserved 208 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191341 MB req=13
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 32768 repeat: restored 0, new 32768, prefill 4310 tok/s, ttft 7.63 s, decode 131.6 tok/s, mode dspark, gpu 1620 MHz Nominal WARNING
+[admission] needed=222 MB committed=189987 MB budget=245759 MB verdict=admit req=14
+[prefix] reused 0 of 40960 prompt tokens from nothing, prefilling 40960; lookup and restore 0 ms req=14
+  [engine] GPU busy 9339 ms, idle between passes 164 ms (98% busy) since the last request's line req=14
+  [spec-stats] mode=dspark attempts=1 accepts=0 avg_per_round=0.00 per_draft_pct=0.0% drafted=0 draft_ms=0.0 verify_ms=21.6 round_ms=21.6 tok_s=46.27 plain=1 rows=1:1 req=14
+[short-gen] reason=length emitted=1 realized=1 ids=[6634] bytes="ache" path=drafter req=14
+[ledger] request end: 40961 tokens; it reserved 222 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191350 MB req=14
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 40960 ladder: restored 0, new 40960, prefill 4310 tok/s, ttft 9.53 s, decode 0.0 tok/s, mode dspark, gpu 1620 MHz Nominal WARNING
+[admission] needed=237 MB committed=189987 MB budget=245759 MB verdict=admit req=15
+[prefix] reused 0 of 49152 prompt tokens from nothing, prefilling 49152; lookup and restore 0 ms req=15
+  [engine] GPU busy 11210 ms, idle between passes 188 ms (98% busy) since the last request's line req=15
+  [spec-stats] mode=dspark attempts=1 accepts=0 avg_per_round=0.00 per_draft_pct=0.0% drafted=0 draft_ms=0.0 verify_ms=21.7 round_ms=21.7 tok_s=46.09 plain=1 rows=1:1 req=15
+[short-gen] reason=length emitted=1 realized=1 ids=[5709] bytes=" load" path=drafter req=15
+[ledger] request end: 49153 tokens; it reserved 237 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191358 MB req=15
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 49152 ladder: restored 0, new 49152, prefill 4317 tok/s, ttft 11.41 s, decode 0.0 tok/s, mode dspark, gpu 1620 MHz Nominal WARNING
+[admission] needed=252 MB committed=189987 MB budget=245759 MB verdict=admit req=16
+[prefix] reused 0 of 57344 prompt tokens from nothing, prefilling 57344; lookup and restore 0 ms req=16
+  [engine] GPU busy 13105 ms, idle between passes 220 ms (98% busy) since the last request's line req=16
+  [spec-stats] mode=dspark attempts=1 accepts=0 avg_per_round=0.00 per_draft_pct=0.0% drafted=0 draft_ms=0.0 verify_ms=21.6 round_ms=21.6 tok_s=46.27 plain=1 rows=1:1 req=16
+[short-gen] reason=length emitted=1 realized=1 ids=[14] bytes="," path=drafter req=16
+[ledger] request end: 57345 tokens; it reserved 252 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191364 MB req=16
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 57344 ladder: restored 0, new 57344, prefill 4303 tok/s, ttft 13.35 s, decode 0.0 tok/s, mode dspark, gpu 1620 MHz Nominal WARNING
+[admission] needed=267 MB committed=189987 MB budget=245759 MB verdict=admit req=17
+[prefix] reused 0 of 65536 prompt tokens from nothing, prefilling 65536; lookup and restore 0 ms req=17
+  [engine] GPU busy 17074 ms, idle between passes 294 ms (98% busy) since the last request's line req=17
+  [spec-stats] mode=dspark attempts=52 accepts=204 avg_per_round=3.92 per_draft_pct=74.7% drafted=273 draft_ms=1.3 verify_ms=40.0 round_ms=41.3 tok_s=119.33 plain=3 rows=1:3,2:1,3:4,4:7,5:10,6:3,7:3,8:15,11:5,16:1 req=17
+  [spec-stats] mode=dspark copy_rounds=19 copy_drafted=138 copy_accepted=104 req=17
+[ledger] request end: 65792 tokens; it reserved 267 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191361 MB req=17
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 65536 ladder: restored 0, new 65536, prefill 4298 tok/s, ttft 15.30 s, decode 121.8 tok/s, mode dspark, gpu 1620 MHz Nominal WARNING
+[admission] needed=267 MB committed=189987 MB budget=245759 MB verdict=admit req=18
+[prefix] reused 0 of 65536 prompt tokens from nothing, prefilling 65536; lookup and restore 0 ms req=18
+  [engine] GPU busy 17084 ms, idle between passes 274 ms (98% busy) since the last request's line req=18
+  [spec-stats] mode=dspark attempts=52 accepts=204 avg_per_round=3.92 per_draft_pct=75.0% drafted=272 draft_ms=1.3 verify_ms=39.4 round_ms=40.7 tok_s=120.83 plain=3 rows=1:3,2:1,3:5,4:6,5:10,6:3,7:3,8:15,11:5,16:1 req=18
+  [spec-stats] mode=dspark copy_rounds=19 copy_drafted=138 copy_accepted=104 req=18
+[ledger] request end: 65792 tokens; it reserved 267 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191374 MB req=18
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 65536 repeat: restored 0, new 65536, prefill 4294 tok/s, ttft 15.31 s, decode 123.3 tok/s, mode dspark, gpu 1620 MHz Nominal WARNING
+[admission] needed=267 MB committed=189987 MB budget=245759 MB verdict=admit req=19
+[prefix] reused 0 of 65536 prompt tokens from nothing, prefilling 65536; lookup and restore 0 ms req=19
+  [engine] GPU busy 17108 ms, idle between passes 278 ms (98% busy) since the last request's line req=19
+  [spec-stats] mode=dspark attempts=52 accepts=204 avg_per_round=3.92 per_draft_pct=75.0% drafted=272 draft_ms=1.3 verify_ms=39.5 round_ms=40.8 tok_s=120.61 plain=3 rows=1:3,2:1,3:5,4:6,5:10,6:3,7:3,8:15,11:5,16:1 req=19
+  [spec-stats] mode=dspark copy_rounds=19 copy_drafted=138 copy_accepted=104 req=19
+[ledger] request end: 65792 tokens; it reserved 267 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191369 MB req=19
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 65536 repeat: restored 0, new 65536, prefill 4288 tok/s, ttft 15.33 s, decode 123.1 tok/s, mode dspark, gpu 1620 MHz Nominal WARNING
+[admission] needed=281 MB committed=189987 MB budget=245759 MB verdict=admit req=20
+[prefix] reused 0 of 73728 prompt tokens from nothing, prefilling 73728; lookup and restore 0 ms req=20
+  [engine] GPU busy 16970 ms, idle between passes 283 ms (98% busy) since the last request's line req=20
+  [spec-stats] mode=dspark attempts=1 accepts=0 avg_per_round=0.00 per_draft_pct=0.0% drafted=0 draft_ms=0.0 verify_ms=22.1 round_ms=22.1 tok_s=45.32 plain=1 rows=1:1 req=20
+[short-gen] reason=length emitted=1 realized=1 ids=[8461] bytes=" save" path=drafter req=20
+[ledger] request end: 73729 tokens; it reserved 281 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191388 MB req=20
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 73728 ladder: restored 0, new 73728, prefill 4272 tok/s, ttft 17.28 s, decode 0.0 tok/s, mode dspark, gpu 1620 MHz Nominal WARNING
+[admission] needed=296 MB committed=189987 MB budget=245759 MB verdict=admit req=21
+[prefix] reused 0 of 81920 prompt tokens from nothing, prefilling 81920; lookup and restore 0 ms req=21
+  [engine] GPU busy 18880 ms, idle between passes 310 ms (98% busy) since the last request's line req=21
+  [spec-stats] mode=dspark attempts=1 accepts=0 avg_per_round=0.00 per_draft_pct=0.0% drafted=0 draft_ms=0.0 verify_ms=21.8 round_ms=21.8 tok_s=45.94 plain=1 rows=1:1 req=21
+[short-gen] reason=length emitted=1 realized=1 ids=[14] bytes="," path=drafter req=21
+[ledger] request end: 81921 tokens; it reserved 296 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191388 MB req=21
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 81920 ladder: restored 0, new 81920, prefill 4268 tok/s, ttft 19.22 s, decode 0.0 tok/s, mode dspark, gpu 1620 MHz Nominal WARNING
+[admission] needed=311 MB committed=189987 MB budget=245759 MB verdict=admit req=22
+[prefix] reused 0 of 90112 prompt tokens from nothing, prefilling 90112; lookup and restore 0 ms req=22
+  [engine] GPU busy 21051 ms, idle between passes 351 ms (98% busy) since the last request's line req=22
+  [spec-stats] mode=dspark attempts=1 accepts=0 avg_per_round=0.00 per_draft_pct=0.0% drafted=0 draft_ms=0.0 verify_ms=21.7 round_ms=21.7 tok_s=46.09 plain=1 rows=1:1 req=22
+[short-gen] reason=length emitted=1 realized=1 ids=[28437] bytes="(`" path=drafter req=22
+[ledger] request end: 90113 tokens; it reserved 311 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191396 MB req=22
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 90112 ladder: restored 0, new 90112, prefill 4210 tok/s, ttft 21.43 s, decode 0.0 tok/s, mode dspark, gpu 1610 MHz Heavy WARNING
+[admission] needed=326 MB committed=189987 MB budget=245759 MB verdict=admit req=23
+[prefix] reused 0 of 98304 prompt tokens from nothing, prefilling 98304; lookup and restore 0 ms req=23
+  [engine] GPU busy 23035 ms, idle between passes 383 ms (98% busy) since the last request's line req=23
+  [spec-stats] mode=dspark attempts=1 accepts=0 avg_per_round=0.00 per_draft_pct=0.0% drafted=0 draft_ms=0.0 verify_ms=22.0 round_ms=22.0 tok_s=45.37 plain=1 rows=1:1 req=23
+[short-gen] reason=length emitted=1 realized=1 ids=[223] bytes=" " path=drafter req=23
+[ledger] request end: 98305 tokens; it reserved 326 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191400 MB req=23
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 98304 ladder: restored 0, new 98304, prefill 4197 tok/s, ttft 23.45 s, decode 0.0 tok/s, mode dspark, gpu 1603 MHz Heavy WARNING
+[admission] needed=341 MB committed=189987 MB budget=245759 MB verdict=admit req=24
+[prefix] reused 0 of 106496 prompt tokens from nothing, prefilling 106496; lookup and restore 0 ms req=24
+  [engine] GPU busy 24941 ms, idle between passes 416 ms (98% busy) since the last request's line req=24
+  [spec-stats] mode=dspark attempts=1 accepts=0 avg_per_round=0.00 per_draft_pct=0.0% drafted=0 draft_ms=0.0 verify_ms=22.0 round_ms=22.0 tok_s=45.50 plain=1 rows=1:1 req=24
+[short-gen] reason=length emitted=1 realized=1 ids=[96376] bytes="Metric" path=drafter req=24
+[ledger] request end: 106497 tokens; it reserved 341 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191413 MB req=24
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 106496 ladder: restored 0, new 106496, prefill 4199 tok/s, ttft 25.39 s, decode 0.0 tok/s, mode dspark, gpu 1611 MHz Heavy WARNING
+[admission] needed=355 MB committed=189987 MB budget=245759 MB verdict=admit req=25
+[prefix] reused 0 of 114688 prompt tokens from nothing, prefilling 114688; lookup and restore 0 ms req=25
+  [engine] GPU busy 26741 ms, idle between passes 431 ms (98% busy) since the last request's line req=25
+  [spec-stats] mode=dspark attempts=1 accepts=0 avg_per_round=0.00 per_draft_pct=0.0% drafted=0 draft_ms=0.0 verify_ms=21.8 round_ms=21.9 tok_s=45.77 plain=1 rows=1:1 req=25
+[short-gen] reason=length emitted=1 realized=1 ids=[25] bytes="7" path=drafter req=25
+[ledger] request end: 114689 tokens; it reserved 355 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191414 MB req=25
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 114688 ladder: restored 0, new 114688, prefill 4220 tok/s, ttft 27.20 s, decode 0.0 tok/s, mode dspark, gpu 1620 MHz Heavy WARNING
+[admission] needed=370 MB committed=189987 MB budget=245759 MB verdict=admit req=26
+[prefix] reused 0 of 122880 prompt tokens from nothing, prefilling 122880; lookup and restore 0 ms req=26
+  [engine] GPU busy 28676 ms, idle between passes 458 ms (98% busy) since the last request's line req=26
+  [spec-stats] mode=dspark attempts=1 accepts=0 avg_per_round=0.00 per_draft_pct=0.0% drafted=0 draft_ms=0.0 verify_ms=22.0 round_ms=22.0 tok_s=45.52 plain=1 rows=1:1 req=26
+[short-gen] reason=length emitted=1 realized=1 ids=[95236] bytes="attempt" path=drafter req=26
+[ledger] request end: 122881 tokens; it reserved 370 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191426 MB req=26
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 122880 ladder: restored 0, new 122880, prefill 4217 tok/s, ttft 29.17 s, decode 0.0 tok/s, mode dspark, gpu 1620 MHz Heavy WARNING
+[admission] needed=385 MB committed=189987 MB budget=245759 MB verdict=admit req=27
+[prefix] reused 0 of 131072 prompt tokens from nothing, prefilling 131072; lookup and restore 0 ms req=27
+  [engine] GPU busy 33196 ms, idle between passes 546 ms (98% busy) since the last request's line req=27
+  [spec-stats] mode=dspark attempts=67 accepts=189 avg_per_round=2.82 per_draft_pct=65.9% drafted=287 draft_ms=1.6 verify_ms=37.2 round_ms=38.9 tok_s=98.27 plain=4 rows=1:4,2:4,3:13,4:15,5:6,6:4,7:5,8:9,11:6,16:1 req=27
+  [spec-stats] mode=dspark copy_rounds=14 copy_drafted=102 copy_accepted=79 req=27
+[ledger] request end: 131328 tokens; it reserved 385 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191425 MB req=27
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 131072 ladder: restored 0, new 131072, prefill 4208 tok/s, ttft 31.17 s, decode 99.1 tok/s, mode dspark, gpu 1620 MHz Heavy WARNING
+[admission] needed=385 MB committed=189987 MB budget=245759 MB verdict=admit req=28
+[prefix] reused 0 of 131072 prompt tokens from nothing, prefilling 131072; lookup and restore 0 ms req=28
+  [engine] GPU busy 33360 ms, idle between passes 528 ms (98% busy) since the last request's line req=28
+  [spec-stats] mode=dspark attempts=67 accepts=189 avg_per_round=2.82 per_draft_pct=65.9% drafted=287 draft_ms=1.6 verify_ms=36.9 round_ms=38.5 tok_s=99.23 plain=4 rows=1:4,2:4,3:13,4:15,5:6,6:4,7:5,8:9,11:6,16:1 req=28
+  [spec-stats] mode=dspark copy_rounds=14 copy_drafted=102 copy_accepted=79 req=28
+[ledger] request end: 131328 tokens; it reserved 385 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191429 MB req=28
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 131072 repeat: restored 0, new 131072, prefill 4183 tok/s, ttft 31.36 s, decode 100.1 tok/s, mode dspark, gpu 1619 MHz Heavy WARNING
+[admission] needed=385 MB committed=189987 MB budget=245759 MB verdict=admit req=29
+[prefix] reused 0 of 131072 prompt tokens from nothing, prefilling 131072; lookup and restore 0 ms req=29
+  [engine] GPU busy 33204 ms, idle between passes 519 ms (98% busy) since the last request's line req=29
+  [spec-stats] mode=dspark attempts=67 accepts=189 avg_per_round=2.82 per_draft_pct=65.9% drafted=287 draft_ms=1.6 verify_ms=36.8 round_ms=38.5 tok_s=99.30 plain=4 rows=1:4,2:4,3:13,4:15,5:6,6:4,7:5,8:9,11:6,16:1 req=29
+  [spec-stats] mode=dspark copy_rounds=14 copy_drafted=102 copy_accepted=79 req=29
+[ledger] request end: 131328 tokens; it reserved 385 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191425 MB req=29
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] code 131072 repeat: restored 0, new 131072, prefill 4205 tok/s, ttft 31.20 s, decode 100.2 tok/s, mode dspark, gpu 1620 MHz Heavy WARNING
+[bench] arms cooldown: 0 s (no fanctl)
+[bench] prose corpus: 134769 tokens, model DeepSeek-V4.1-Flash-1017-Sushi-STQ-2.7bpw
+[admission] needed=156 MB committed=189987 MB budget=245759 MB verdict=admit req=30
+[prefix] reused 0 of 4096 prompt tokens from nothing, prefilling 4096; lookup and restore 0 ms req=30
+  [engine] GPU busy 3739 ms, idle between passes 154 ms (96% busy) since the last request's line req=30
+  [spec-stats] mode=dspark attempts=118 accepts=10 avg_per_round=0.08 per_draft_pct=40.0% drafted=25 draft_ms=0.7 verify_ms=22.4 round_ms=23.2 tok_s=46.80 plain=94 rows=1:94,2:23,3:1 req=30
+[ledger] request end: 4224 tokens; it reserved 156 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191387 MB req=30
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 4096 ladder: restored 0, new 4096, prefill 2330 tok/s, ttft 1.78 s, decode 47.2 tok/s, mode dspark, gpu 1619 MHz Heavy
+[admission] needed=156 MB committed=189987 MB budget=245759 MB verdict=admit req=31
+[prefix] reused 0 of 4096 prompt tokens from nothing, prefilling 4096; lookup and restore 0 ms req=31
+  [engine] GPU busy 3746 ms, idle between passes 102 ms (97% busy) since the last request's line req=31
+  [spec-stats] mode=dspark attempts=118 accepts=10 avg_per_round=0.08 per_draft_pct=40.0% drafted=25 draft_ms=0.7 verify_ms=22.3 round_ms=23.0 tok_s=47.14 plain=94 rows=1:94,2:23,3:1 req=31
+[ledger] request end: 4224 tokens; it reserved 156 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191385 MB req=31
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 4096 repeat: restored 0, new 4096, prefill 3553 tok/s, ttft 1.18 s, decode 47.5 tok/s, mode dspark, gpu 1619 MHz Heavy WARNING
+[admission] needed=156 MB committed=189987 MB budget=245759 MB verdict=admit req=32
+[prefix] reused 0 of 4096 prompt tokens from nothing, prefilling 4096; lookup and restore 0 ms req=32
+  [engine] GPU busy 3767 ms, idle between passes 100 ms (97% busy) since the last request's line req=32
+  [spec-stats] mode=dspark attempts=118 accepts=10 avg_per_round=0.08 per_draft_pct=40.0% drafted=25 draft_ms=0.7 verify_ms=22.3 round_ms=23.0 tok_s=47.18 plain=94 rows=1:94,2:23,3:1 req=32
+[ledger] request end: 4224 tokens; it reserved 156 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191384 MB req=32
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 4096 repeat: restored 0, new 4096, prefill 3483 tok/s, ttft 1.20 s, decode 47.6 tok/s, mode dspark, gpu 1619 MHz Heavy WARNING
+[admission] needed=163 MB committed=189987 MB budget=245759 MB verdict=admit req=33
+[prefix] reused 0 of 8192 prompt tokens from nothing, prefilling 8192; lookup and restore 0 ms req=33
+  [engine] GPU busy 3740 ms, idle between passes 108 ms (97% busy) since the last request's line req=33
+  [spec-stats] mode=dspark attempts=66 accepts=62 avg_per_round=0.94 per_draft_pct=68.9% drafted=90 draft_ms=2.0 verify_ms=26.1 round_ms=28.1 tok_s=69.04 plain=10 rows=1:10,2:27,3:26,4:1,5:2 req=33
+[ledger] request end: 8320 tokens; it reserved 163 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191389 MB req=33
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 8192 ladder: restored 0, new 8192, prefill 3841 tok/s, ttft 2.17 s, decode 70.2 tok/s, mode dspark, gpu 1619 MHz Heavy WARNING
+[admission] needed=163 MB committed=189987 MB budget=245759 MB verdict=admit req=34
+[prefix] reused 0 of 8192 prompt tokens from nothing, prefilling 8192; lookup and restore 0 ms req=34
+  [engine] GPU busy 3739 ms, idle between passes 79 ms (97% busy) since the last request's line req=34
+  [spec-stats] mode=dspark attempts=66 accepts=62 avg_per_round=0.94 per_draft_pct=68.9% drafted=90 draft_ms=2.0 verify_ms=25.7 round_ms=27.7 tok_s=69.93 plain=10 rows=1:10,2:27,3:26,4:1,5:2 req=34
+[ledger] request end: 8320 tokens; it reserved 163 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191389 MB req=34
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 8192 repeat: restored 0, new 8192, prefill 4078 tok/s, ttft 2.04 s, decode 71.1 tok/s, mode dspark, gpu 1620 MHz Heavy WARNING
+[admission] needed=163 MB committed=189987 MB budget=245759 MB verdict=admit req=35
+[prefix] reused 0 of 8192 prompt tokens from nothing, prefilling 8192; lookup and restore 0 ms req=35
+  [engine] GPU busy 3772 ms, idle between passes 80 ms (97% busy) since the last request's line req=35
+  [spec-stats] mode=dspark attempts=66 accepts=62 avg_per_round=0.94 per_draft_pct=68.9% drafted=90 draft_ms=2.0 verify_ms=25.7 round_ms=27.7 tok_s=69.99 plain=10 rows=1:10,2:27,3:26,4:1,5:2 req=35
+[ledger] request end: 8320 tokens; it reserved 163 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191387 MB req=35
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 8192 repeat: restored 0, new 8192, prefill 4007 tok/s, ttft 2.08 s, decode 71.2 tok/s, mode dspark, gpu 1620 MHz Heavy WARNING
+[admission] needed=178 MB committed=189987 MB budget=245759 MB verdict=admit req=36
+[prefix] reused 0 of 16384 prompt tokens from nothing, prefilling 16384; lookup and restore 0 ms req=36
+  [engine] GPU busy 5948 ms, idle between passes 143 ms (97% busy) since the last request's line req=36
+  [spec-stats] mode=dspark attempts=82 accepts=46 avg_per_round=0.56 per_draft_pct=56.8% drafted=81 draft_ms=1.9 verify_ms=24.9 round_ms=26.8 tok_s=58.28 plain=17 rows=1:17,2:50,3:14,4:1 req=36
+[ledger] request end: 16512 tokens; it reserved 178 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191396 MB req=36
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 16384 ladder: restored 0, new 16384, prefill 4001 tok/s, ttft 4.13 s, decode 59.2 tok/s, mode dspark, gpu 1619 MHz Heavy WARNING
+[admission] needed=178 MB committed=189987 MB budget=245759 MB verdict=admit req=37
+[prefix] reused 0 of 16384 prompt tokens from nothing, prefilling 16384; lookup and restore 0 ms req=37
+  [engine] GPU busy 5930 ms, idle between passes 127 ms (97% busy) since the last request's line req=37
+  [spec-stats] mode=dspark attempts=82 accepts=46 avg_per_round=0.56 per_draft_pct=56.8% drafted=81 draft_ms=1.9 verify_ms=24.7 round_ms=26.5 tok_s=58.84 plain=17 rows=1:17,2:50,3:14,4:1 req=37
+[ledger] request end: 16512 tokens; it reserved 178 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191397 MB req=37
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 16384 repeat: restored 0, new 16384, prefill 4198 tok/s, ttft 3.94 s, decode 59.8 tok/s, mode dspark, gpu 1620 MHz Heavy WARNING
+[admission] needed=178 MB committed=189987 MB budget=245759 MB verdict=admit req=38
+[prefix] reused 0 of 16384 prompt tokens from nothing, prefilling 16384; lookup and restore 0 ms req=38
+  [engine] GPU busy 5922 ms, idle between passes 129 ms (97% busy) since the last request's line req=38
+  [spec-stats] mode=dspark attempts=82 accepts=46 avg_per_round=0.56 per_draft_pct=57.5% drafted=80 draft_ms=1.9 verify_ms=24.6 round_ms=26.5 tok_s=58.91 plain=18 rows=1:18,2:49,3:14,4:1 req=38
+[ledger] request end: 16512 tokens; it reserved 178 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191396 MB req=38
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 16384 repeat: restored 0, new 16384, prefill 4200 tok/s, ttft 3.94 s, decode 59.8 tok/s, mode dspark, gpu 1620 MHz Moderate WARNING
+[admission] needed=193 MB committed=189987 MB budget=245759 MB verdict=admit req=39
+[prefix] reused 0 of 24576 prompt tokens from nothing, prefilling 24576; lookup and restore 0 ms req=39
+  [engine] GPU busy 5674 ms, idle between passes 111 ms (98% busy) since the last request's line req=39
+  [spec-stats] mode=dspark attempts=1 accepts=0 avg_per_round=0.00 per_draft_pct=0.0% drafted=0 draft_ms=0.0 verify_ms=24.2 round_ms=24.2 tok_s=41.38 plain=1 rows=1:1 req=39
+[short-gen] reason=length emitted=1 realized=1 ids=[8174] bytes=" saying" path=drafter req=39
+[ledger] request end: 24577 tokens; it reserved 193 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191402 MB req=39
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 24576 ladder: restored 0, new 24576, prefill 4154 tok/s, ttft 5.94 s, decode 0.0 tok/s, mode dspark, gpu 1620 MHz Moderate WARNING
+[admission] needed=208 MB committed=189987 MB budget=245759 MB verdict=admit req=40
+[prefix] reused 0 of 32768 prompt tokens from nothing, prefilling 32768; lookup and restore 0 ms req=40
+  [engine] GPU busy 9443 ms, idle between passes 197 ms (97% busy) since the last request's line req=40
+  [spec-stats] mode=dspark attempts=71 accepts=57 avg_per_round=0.80 per_draft_pct=67.9% drafted=84 draft_ms=2.0 verify_ms=25.8 round_ms=27.8 tok_s=64.77 plain=12 rows=1:12,2:36,3:21,4:2 req=40
+[ledger] request end: 32896 tokens; it reserved 208 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191410 MB req=40
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 32768 ladder: restored 0, new 32768, prefill 4161 tok/s, ttft 7.91 s, decode 65.6 tok/s, mode dspark, gpu 1620 MHz Moderate WARNING
+[admission] needed=208 MB committed=189987 MB budget=245759 MB verdict=admit req=41
+[prefix] reused 0 of 32768 prompt tokens from nothing, prefilling 32768; lookup and restore 0 ms req=41
+  [engine] GPU busy 9441 ms, idle between passes 184 ms (98% busy) since the last request's line req=41
+  [spec-stats] mode=dspark attempts=71 accepts=57 avg_per_round=0.80 per_draft_pct=67.9% drafted=84 draft_ms=2.0 verify_ms=25.6 round_ms=27.6 tok_s=65.21 plain=12 rows=1:12,2:36,3:21,4:2 req=41
+[ledger] request end: 32896 tokens; it reserved 208 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191408 MB req=41
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 32768 repeat: restored 0, new 32768, prefill 4265 tok/s, ttft 7.71 s, decode 66.1 tok/s, mode dspark, gpu 1620 MHz Moderate WARNING
+[admission] needed=208 MB committed=189987 MB budget=245759 MB verdict=admit req=42
+[prefix] reused 0 of 32768 prompt tokens from nothing, prefilling 32768; lookup and restore 0 ms req=42
+  [engine] GPU busy 9439 ms, idle between passes 183 ms (98% busy) since the last request's line req=42
+  [spec-stats] mode=dspark attempts=71 accepts=57 avg_per_round=0.80 per_draft_pct=67.9% drafted=84 draft_ms=2.0 verify_ms=25.6 round_ms=27.6 tok_s=65.35 plain=12 rows=1:12,2:36,3:21,4:2 req=42
+[ledger] request end: 32896 tokens; it reserved 208 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191410 MB req=42
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 32768 repeat: restored 0, new 32768, prefill 4264 tok/s, ttft 7.72 s, decode 66.2 tok/s, mode dspark, gpu 1620 MHz Moderate WARNING
+[admission] needed=222 MB committed=189987 MB budget=245759 MB verdict=admit req=43
+[prefix] reused 0 of 40960 prompt tokens from nothing, prefilling 40960; lookup and restore 0 ms req=43
+  [engine] GPU busy 9427 ms, idle between passes 175 ms (98% busy) since the last request's line req=43
+  [spec-stats] mode=dspark attempts=1 accepts=0 avg_per_round=0.00 per_draft_pct=0.0% drafted=0 draft_ms=0.0 verify_ms=24.6 round_ms=24.6 tok_s=40.61 plain=1 rows=1:1 req=43
+[short-gen] reason=length emitted=1 realized=1 ids=[989] bytes=",\n" path=drafter req=43
+[ledger] request end: 40961 tokens; it reserved 222 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191414 MB req=43
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 40960 ladder: restored 0, new 40960, prefill 4180 tok/s, ttft 9.83 s, decode 0.0 tok/s, mode dspark, gpu 1620 MHz Moderate WARNING
+[admission] needed=237 MB committed=189987 MB budget=245759 MB verdict=admit req=44
+[prefix] reused 0 of 49152 prompt tokens from nothing, prefilling 49152; lookup and restore 0 ms req=44
+  [engine] GPU busy 11315 ms, idle between passes 227 ms (98% busy) since the last request's line req=44
+  [spec-stats] mode=dspark attempts=1 accepts=0 avg_per_round=0.00 per_draft_pct=0.0% drafted=0 draft_ms=0.0 verify_ms=24.2 round_ms=24.2 tok_s=41.30 plain=1 rows=1:1 req=44
+[short-gen] reason=length emitted=1 realized=1 ids=[2566] bytes=" She" path=drafter req=44
+[ledger] request end: 49153 tokens; it reserved 237 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191426 MB req=44
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 49152 ladder: restored 0, new 49152, prefill 4199 tok/s, ttft 11.73 s, decode 0.0 tok/s, mode dspark, gpu 1620 MHz Moderate WARNING
+[admission] needed=252 MB committed=189987 MB budget=245759 MB verdict=admit req=45
+[prefix] reused 0 of 57344 prompt tokens from nothing, prefilling 57344; lookup and restore 0 ms req=45
+  [engine] GPU busy 13224 ms, idle between passes 318 ms (97% busy) since the last request's line req=45
+  [spec-stats] mode=dspark attempts=1 accepts=0 avg_per_round=0.00 per_draft_pct=0.0% drafted=0 draft_ms=0.0 verify_ms=24.2 round_ms=24.2 tok_s=41.30 plain=1 rows=1:1 req=45
+[short-gen] reason=length emitted=1 realized=1 ids=[344] bytes=" is" path=drafter req=45
+[ledger] request end: 57345 tokens; it reserved 252 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191428 MB req=45
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 57344 ladder: restored 0, new 57344, prefill 4200 tok/s, ttft 13.68 s, decode 0.0 tok/s, mode dspark, gpu 1620 MHz Moderate WARNING
+[admission] needed=267 MB committed=189987 MB budget=245759 MB verdict=admit req=46
+[prefix] reused 0 of 65536 prompt tokens from nothing, prefilling 65536; lookup and restore 0 ms req=46
+  [engine] GPU busy 17352 ms, idle between passes 492 ms (97% busy) since the last request's line req=46
+  [spec-stats] mode=dspark attempts=88 accepts=40 avg_per_round=0.45 per_draft_pct=58.0% drafted=69 draft_ms=1.8 verify_ms=24.6 round_ms=26.4 tok_s=55.14 plain=30 rows=1:30,2:47,3:11 req=46
+[ledger] request end: 65664 tokens; it reserved 267 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191436 MB req=46
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 65536 ladder: restored 0, new 65536, prefill 4198 tok/s, ttft 15.64 s, decode 55.7 tok/s, mode dspark, gpu 1620 MHz Moderate WARNING
+[admission] needed=267 MB committed=189987 MB budget=245759 MB verdict=admit req=47
+[prefix] reused 0 of 65536 prompt tokens from nothing, prefilling 65536; lookup and restore 0 ms req=47
+  [engine] GPU busy 17369 ms, idle between passes 476 ms (97% busy) since the last request's line req=47
+  [spec-stats] mode=dspark attempts=88 accepts=40 avg_per_round=0.45 per_draft_pct=58.0% drafted=69 draft_ms=1.8 verify_ms=24.4 round_ms=26.2 tok_s=55.41 plain=30 rows=1:30,2:47,3:11 req=47
+[ledger] request end: 65664 tokens; it reserved 267 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191433 MB req=47
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 65536 repeat: restored 0, new 65536, prefill 4195 tok/s, ttft 15.65 s, decode 55.9 tok/s, mode dspark, gpu 1620 MHz Moderate WARNING
+[admission] needed=267 MB committed=189987 MB budget=245759 MB verdict=admit req=48
+[prefix] reused 0 of 65536 prompt tokens from nothing, prefilling 65536; lookup and restore 0 ms req=48
+  [engine] GPU busy 17364 ms, idle between passes 700 ms (96% busy) since the last request's line req=48
+  [spec-stats] mode=dspark attempts=88 accepts=40 avg_per_round=0.45 per_draft_pct=58.0% drafted=69 draft_ms=1.8 verify_ms=24.4 round_ms=26.2 tok_s=55.44 plain=30 rows=1:30,2:47,3:11 req=48
+[ledger] request end: 65664 tokens; it reserved 267 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191437 MB req=48
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 65536 repeat: restored 0, new 65536, prefill 4133 tok/s, ttft 15.89 s, decode 56.0 tok/s, mode dspark, gpu 1619 MHz Moderate WARNING
+[admission] needed=281 MB committed=189987 MB budget=245759 MB verdict=admit req=49
+[prefix] reused 0 of 73728 prompt tokens from nothing, prefilling 73728; lookup and restore 0 ms req=49
+  [engine] GPU busy 17070 ms, idle between passes 760 ms (95% busy) since the last request's line req=49
+  [spec-stats] mode=dspark attempts=1 accepts=0 avg_per_round=0.00 per_draft_pct=0.0% drafted=0 draft_ms=0.0 verify_ms=22.3 round_ms=22.3 tok_s=44.90 plain=1 rows=1:1 req=49
+[short-gen] reason=length emitted=1 realized=1 ids=[201] bytes="\n" path=drafter req=49
+[ledger] request end: 73729 tokens; it reserved 281 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191444 MB req=49
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 73728 ladder: restored 0, new 73728, prefill 4098 tok/s, ttft 18.02 s, decode 0.0 tok/s, mode dspark, gpu 1619 MHz Moderate WARNING
+[admission] needed=296 MB committed=189987 MB budget=245759 MB verdict=admit req=50
+[prefix] reused 0 of 81920 prompt tokens from nothing, prefilling 81920; lookup and restore 0 ms req=50
+  [engine] GPU busy 19011 ms, idle between passes 689 ms (96% busy) since the last request's line req=50
+  [spec-stats] mode=dspark attempts=1 accepts=0 avg_per_round=0.00 per_draft_pct=0.0% drafted=0 draft_ms=0.0 verify_ms=24.2 round_ms=24.2 tok_s=41.39 plain=1 rows=1:1 req=50
+[short-gen] reason=length emitted=1 realized=1 ids=[436] bytes=" it" path=drafter req=50
+[ledger] request end: 81921 tokens; it reserved 296 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191448 MB req=50
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 81920 ladder: restored 0, new 81920, prefill 4118 tok/s, ttft 19.92 s, decode 0.0 tok/s, mode dspark, gpu 1620 MHz Moderate WARNING
+[admission] needed=311 MB committed=189987 MB budget=245759 MB verdict=admit req=51
+[prefix] reused 0 of 90112 prompt tokens from nothing, prefilling 90112; lookup and restore 0 ms req=51
+  [engine] GPU busy 20954 ms, idle between passes 1090 ms (95% busy) since the last request's line req=51
+  [spec-stats] mode=dspark attempts=1 accepts=0 avg_per_round=0.00 per_draft_pct=0.0% drafted=0 draft_ms=0.0 verify_ms=24.6 round_ms=24.6 tok_s=40.68 plain=1 rows=1:1 req=51
+[short-gen] reason=length emitted=1 realized=1 ids=[442] bytes="’" path=drafter req=51
+[ledger] request end: 90113 tokens; it reserved 311 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191448 MB req=51
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 90112 ladder: restored 0, new 90112, prefill 3821 tok/s, ttft 23.61 s, decode 0.0 tok/s, mode dspark, gpu 1619 MHz Moderate WARNING
+[admission] needed=326 MB committed=189987 MB budget=245759 MB verdict=admit req=52
+[prefix] reused 0 of 98304 prompt tokens from nothing, prefilling 98304; lookup and restore 0 ms req=52
+  [engine] GPU busy 22923 ms, idle between passes 1621 ms (93% busy) since the last request's line req=52
+  [spec-stats] mode=dspark attempts=1 accepts=0 avg_per_round=0.00 per_draft_pct=0.0% drafted=0 draft_ms=0.0 verify_ms=24.6 round_ms=24.6 tok_s=40.72 plain=1 rows=1:1 req=52
+[short-gen] reason=length emitted=1 realized=1 ids=[1902] bytes=" being" path=drafter req=52
+[ledger] request end: 98305 tokens; it reserved 326 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191459 MB req=52
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 98304 ladder: restored 0, new 98304, prefill 3466 tok/s, ttft 28.39 s, decode 0.0 tok/s, mode dspark, gpu 1615 MHz Moderate WARNING
+[admission] needed=341 MB committed=189987 MB budget=245759 MB verdict=admit req=53
+[prefix] reused 0 of 106496 prompt tokens from nothing, prefilling 106496; lookup and restore 0 ms req=53
+  [engine] GPU busy 24901 ms, idle between passes 1856 ms (93% busy) since the last request's line req=53
+  [spec-stats] mode=dspark attempts=1 accepts=0 avg_per_round=0.00 per_draft_pct=0.0% drafted=0 draft_ms=0.0 verify_ms=22.1 round_ms=22.1 tok_s=45.30 plain=1 rows=1:1 req=53
+[short-gen] reason=length emitted=1 realized=1 ids=[2915] bytes=" often" path=drafter req=53
+[ledger] request end: 106497 tokens; it reserved 341 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191464 MB req=53
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 106496 ladder: restored 0, new 106496, prefill 3393 tok/s, ttft 31.42 s, decode 0.0 tok/s, mode dspark, gpu 1614 MHz Moderate WARNING
+[admission] needed=355 MB committed=189987 MB budget=245759 MB verdict=admit req=54
+[prefix] reused 0 of 114688 prompt tokens from nothing, prefilling 114688; lookup and restore 0 ms req=54
+  [engine] GPU busy 26831 ms, idle between passes 1900 ms (93% busy) since the last request's line req=54
+  [spec-stats] mode=dspark attempts=1 accepts=0 avg_per_round=0.00 per_draft_pct=0.0% drafted=0 draft_ms=0.0 verify_ms=24.3 round_ms=24.3 tok_s=41.12 plain=1 rows=1:1 req=54
+[short-gen] reason=length emitted=1 realized=1 ids=[2961] bytes=" little" path=drafter req=54
+[ledger] request end: 114689 tokens; it reserved 355 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191474 MB req=54
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 114688 ladder: restored 0, new 114688, prefill 3451 tok/s, ttft 33.26 s, decode 0.0 tok/s, mode dspark, gpu 1614 MHz Moderate WARNING
+[admission] needed=370 MB committed=189987 MB budget=245759 MB verdict=admit req=55
+[prefix] reused 0 of 122880 prompt tokens from nothing, prefilling 122880; lookup and restore 0 ms req=55
+  [engine] GPU busy 28864 ms, idle between passes 1909 ms (93% busy) since the last request's line req=55
+  [spec-stats] mode=dspark attempts=1 accepts=0 avg_per_round=0.00 per_draft_pct=0.0% drafted=0 draft_ms=0.0 verify_ms=24.9 round_ms=24.9 tok_s=40.23 plain=1 rows=1:1 req=55
+[short-gen] reason=length emitted=1 realized=1 ids=[73] bytes="g" path=drafter req=55
+[ledger] request end: 122881 tokens; it reserved 370 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191472 MB req=55
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 122880 ladder: restored 0, new 122880, prefill 3402 tok/s, ttft 36.15 s, decode 0.0 tok/s, mode dspark, gpu 1614 MHz Moderate WARNING
+[admission] needed=385 MB committed=189987 MB budget=245759 MB verdict=admit req=56
+[prefix] reused 0 of 131072 prompt tokens from nothing, prefilling 131072; lookup and restore 0 ms req=56
+  [engine] GPU busy 32934 ms, idle between passes 2172 ms (93% busy) since the last request's line req=56
+  [spec-stats] mode=dspark attempts=79 accepts=49 avg_per_round=0.62 per_draft_pct=60.5% drafted=81 draft_ms=2.0 verify_ms=25.6 round_ms=27.6 tok_s=58.69 plain=16 rows=1:16,2:45,3:18 req=56
+[ledger] request end: 131200 tokens; it reserved 385 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191490 MB req=56
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 131072 ladder: restored 0, new 131072, prefill 3362 tok/s, ttft 39.02 s, decode 59.4 tok/s, mode dspark, gpu 1615 MHz Moderate WARNING
+[admission] needed=385 MB committed=189987 MB budget=245759 MB verdict=admit req=57
+[prefix] reused 0 of 131072 prompt tokens from nothing, prefilling 131072; lookup and restore 0 ms req=57
+  [engine] GPU busy 32902 ms, idle between passes 2277 ms (93% busy) since the last request's line req=57
+  [spec-stats] mode=dspark attempts=79 accepts=49 avg_per_round=0.62 per_draft_pct=60.5% drafted=81 draft_ms=2.0 verify_ms=25.6 round_ms=27.6 tok_s=58.74 plain=16 rows=1:16,2:45,3:18 req=57
+[ledger] request end: 131200 tokens; it reserved 385 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191490 MB req=57
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 131072 repeat: restored 0, new 131072, prefill 3341 tok/s, ttft 39.26 s, decode 59.5 tok/s, mode dspark, gpu 1614 MHz Moderate WARNING
+[admission] needed=385 MB committed=189987 MB budget=245759 MB verdict=admit req=58
+[prefix] reused 0 of 131072 prompt tokens from nothing, prefilling 131072; lookup and restore 0 ms req=58
+  [engine] GPU busy 32922 ms, idle between passes 2133 ms (93% busy) since the last request's line req=58
+  [spec-stats] mode=dspark attempts=79 accepts=49 avg_per_round=0.62 per_draft_pct=60.5% drafted=81 draft_ms=2.0 verify_ms=25.5 round_ms=27.5 tok_s=58.85 plain=16 rows=1:16,2:45,3:18 req=58
+[ledger] request end: 131200 tokens; it reserved 385 MB and the model parks 0 MB; 189987 MB committed at its end of the 245759 MB budget; Metal holds 189876 MB for the process, its footprint is 191495 MB req=58
+[disk-cache] usage 0.00 / 16.7 GB, 0 entries
+[bench] prose 131072 repeat: restored 0, new 131072, prefill 3359 tok/s, ttft 39.06 s, decode 59.6 tok/s, mode dspark, gpu 1615 MHz Moderate WARNING
+arm    rung   restored  prefill tok/s  ttft s  decode tok/s  mode   | p:CPU mJ/t CPU ms/t Minstr/t | d:CPU mJ/t CPU ms/t Minstr/t | p:GPU mJ/t   MHz | d:GPU mJ/t   MHz
+code   4k            0          1,273    3.26         126.4  dspark   |     3.86    1.389    10.802 |     4.98    1.247    12.418 |      n/a   n/a |   1554.6  1617
+code   8k            0          4,116    2.03         152.8  dspark   |     0.32    0.168     0.447 |     3.57    0.920     8.724 |      n/a   n/a |   2053.6  1620
+code   16k           0          4,259    3.89         110.7  dspark   |     0.23    0.109     0.336 |     6.04    1.507    14.869 |      n/a   n/a |   3477.0  1616
+code   32k           0          4,304    7.61         131.6  dspark   |     0.11    0.049     0.172 |     4.46    1.095    10.874 |      n/a   n/a |   5972.3  1620
+code   64k           0          4,298   15.30         123.1  dspark   |     0.06    0.021     0.108 |     4.73    1.195    11.862 |      n/a   n/a |  11574.2  1619
+code   128k          0          4,208   31.17         100.1  dspark   |     0.05    0.017     0.094 |     6.39    1.592    15.765 |      n/a   n/a |  22511.5  1615
+prose  4k            0          2,330    1.78          47.5  dspark   |     3.63    1.833     3.812 |    20.16    4.825    49.449 |      n/a   n/a |   3105.6  1611
+prose  8k            0          3,841    2.17          71.1  dspark   |     1.41    0.722     1.631 |    12.42    2.976    30.191 |      n/a   n/a |   3976.2  1612
+prose  16k           0          4,001    4.13          59.8  dspark   |     1.28    0.617     1.406 |    15.45    3.607    37.525 |      n/a   n/a |   6785.5  1620
+prose  32k           0          4,161    7.91          66.1  dspark   |     0.74    0.472     0.770 |    13.84    3.373    33.338 |      n/a   n/a |  11959.3  1620
+prose  64k           0          4,198   15.64          55.9  dspark   |     1.06    1.581     0.852 |    14.46    4.876    42.246 |      n/a   n/a |  22942.0  1617
+prose  128k          0          3,362   39.02          59.5  dspark   |     1.19    2.177     2.789 |    10.12    5.851    40.118 |      n/a   n/a |  45177.6  1612
+
+Energy per token (p = prefill, d = decode): CPU mJ, CPU ms and Minstr (millions of instructions) are this process's own work, cut where the prefill ends; the GPU cells are the whole machine's GPU energy over a request that is only a prefill, or a decode repeat (its restore and short prefill included), beside its mean GPU MHz. GPU energy per token rises with the GPU clock and is a record, not a quality or efficiency score.
+
+Not a valid measurement:
+- code, 4096 tokens (repeat): restored fewer tokens than the previous prompt end holds
+- code, 4096 tokens (repeat): restored fewer tokens than the previous prompt end holds
+- code, 8192 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- code, 8192 tokens (repeat): restored fewer tokens than the previous prompt end holds
+- code, 8192 tokens (repeat): restored fewer tokens than the previous prompt end holds
+- code, 16384 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- code, 16384 tokens (repeat): restored fewer tokens than the previous prompt end holds
+- code, 16384 tokens (repeat): restored fewer tokens than the previous prompt end holds
+- code, 24576 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- code, 32768 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- code, 32768 tokens (repeat): restored fewer tokens than the previous prompt end holds
+- code, 32768 tokens (repeat): restored fewer tokens than the previous prompt end holds
+- code, 40960 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- code, 49152 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- code, 57344 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- code, 65536 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- code, 65536 tokens (repeat): restored fewer tokens than the previous prompt end holds
+- code, 65536 tokens (repeat): restored fewer tokens than the previous prompt end holds
+- code, 73728 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- code, 81920 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- code, 90112 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- code, 98304 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- code, 106496 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- code, 114688 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- code, 122880 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- code, 131072 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- code, 131072 tokens (repeat): restored fewer tokens than the previous prompt end holds
+- code, 131072 tokens (repeat): restored fewer tokens than the previous prompt end holds
+- prose, 4096 tokens (repeat): restored fewer tokens than the previous prompt end holds
+- prose, 4096 tokens (repeat): restored fewer tokens than the previous prompt end holds
+- prose, 8192 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- prose, 8192 tokens (repeat): restored fewer tokens than the previous prompt end holds
+- prose, 8192 tokens (repeat): restored fewer tokens than the previous prompt end holds
+- prose, 16384 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- prose, 16384 tokens (repeat): restored fewer tokens than the previous prompt end holds
+- prose, 16384 tokens (repeat): restored fewer tokens than the previous prompt end holds
+- prose, 24576 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- prose, 32768 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- prose, 32768 tokens (repeat): restored fewer tokens than the previous prompt end holds
+- prose, 32768 tokens (repeat): restored fewer tokens than the previous prompt end holds
+- prose, 40960 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- prose, 49152 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- prose, 57344 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- prose, 65536 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- prose, 65536 tokens (repeat): restored fewer tokens than the previous prompt end holds
+- prose, 65536 tokens (repeat): restored fewer tokens than the previous prompt end holds
+- prose, 73728 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- prose, 81920 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- prose, 90112 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- prose, 98304 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- prose, 106496 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- prose, 114688 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- prose, 122880 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- prose, 131072 tokens (ladder): restored fewer tokens than the previous prompt end holds
+- prose, 131072 tokens (repeat): restored fewer tokens than the previous prompt end holds
+- prose, 131072 tokens (repeat): restored fewer tokens than the previous prompt end holds
+
+Shutting down gracefully...
+BenchInvalidSamples
