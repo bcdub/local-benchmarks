@@ -1,0 +1,36 @@
+{
+  "id": "m5u512-derisk-tuned-2026-12-16",
+  "date": "2026-12-16",
+  "model": "BobClawblaw/DeepSeek-V4.1-Flash-1214-DERISKED-EXL3-2.5bpw-dense6bpw-mcg",
+  "model_revision": "f8c71a5ef065c3dd3303b3aabaa5a517c9e97776",
+  "runtime": "TensorFold 1.4.3 ec9cca41",
+  "hardware": "Apple M5 Ultra, 512 GiB, macOS 27.2",
+  "protocol": "local-smoke-v1: HTTP SSE, one request at a time, greedy, warmup then 3 weather reports capped at 128 tokens; decode (completion tokens - 1) / seconds from first visible text to stream end; six trimmed case-insensitive exact answers capped at 512. Not a general quality evaluation.",
+  "mode": "tuned",
+  "artifacts": {
+    "speed": {
+      "path": "speed.json",
+      "count": 3
+    },
+    "checks": {
+      "path": "checks.json",
+      "count": 6
+    },
+    "summary": {
+      "path": "summary.json",
+      "index": true
+    }
+  },
+  "settings": {
+    "context": 8192,
+    "parallel": 1,
+    "thinking": false,
+    "drafts": true,
+    "extra_env": {
+      "TF_EXL3_FAST": "1",
+      "TF_DSV41_CSA2_SGMM": "1",
+      "TF_DSV41_DRAFT_PLAIN_STREAMS": "9",
+      "TF_DSV41_CALIB": "measure"
+    }
+  }
+}

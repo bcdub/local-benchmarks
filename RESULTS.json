@@ -109,6 +109,131 @@
       }
     },
     {
+      "id": "m5u512-derisk-dspark-2026-12-16",
+      "date": "2026-12-16",
+      "model": "BobClawblaw/DeepSeek-V4.1-Flash-1214-DERISKED-EXL3-2.5bpw-dense6bpw-mcg",
+      "model_revision": "f8c71a5ef065c3dd3303b3aabaa5a517c9e97776",
+      "runtime": "TensorFold 1.4.3 ec9cca41",
+      "hardware": "Apple M5 Ultra, 512 GiB, macOS 27.2",
+      "protocol": "local-smoke-v1: HTTP SSE, one request at a time, greedy, warmup then 3 weather reports capped at 128 tokens; decode (completion tokens - 1) / seconds from first visible text to stream end; six trimmed case-insensitive exact answers capped at 512. Not a general quality evaluation.",
+      "mode": "dspark",
+      "artifacts": {
+        "speed": {
+          "path": "speed.json",
+          "count": 3
+        },
+        "checks": {
+          "path": "checks.json",
+          "count": 6
+        },
+        "summary": {
+          "path": "summary.json",
+          "index": true
+        }
+      },
+      "settings": {
+        "context": 8192,
+        "parallel": 1,
+        "thinking": false,
+        "drafts": true,
+        "extra_env": {}
+      },
+      "directory": "results/m5u512-derisk-dspark-2026-12-16",
+      "metrics": {
+        "summary": {
+          "median_decode_tps": 76.61964576945972,
+          "median_ttft_seconds": 0.4057261250272859,
+          "strict_passes": 6,
+          "total": 6
+        }
+      }
+    },
+    {
+      "id": "m5u512-derisk-plain-2026-12-16",
+      "date": "2026-12-16",
+      "model": "BobClawblaw/DeepSeek-V4.1-Flash-1214-DERISKED-EXL3-2.5bpw-dense6bpw-mcg",
+      "model_revision": "f8c71a5ef065c3dd3303b3aabaa5a517c9e97776",
+      "runtime": "TensorFold 1.4.3 ec9cca41",
+      "hardware": "Apple M5 Ultra, 512 GiB, macOS 27.2",
+      "protocol": "local-smoke-v1: HTTP SSE, one request at a time, greedy, warmup then 3 weather reports capped at 128 tokens; decode (completion tokens - 1) / seconds from first visible text to stream end; six trimmed case-insensitive exact answers capped at 512. Not a general quality evaluation.",
+      "mode": "plain",
+      "artifacts": {
+        "speed": {
+          "path": "speed.json",
+          "count": 3
+        },
+        "checks": {
+          "path": "checks.json",
+          "count": 6
+        },
+        "summary": {
+          "path": "summary.json",
+          "index": true
+        }
+      },
+      "settings": {
+        "context": 8192,
+        "parallel": 1,
+        "thinking": false,
+        "drafts": false,
+        "extra_env": {}
+      },
+      "directory": "results/m5u512-derisk-plain-2026-12-16",
+      "metrics": {
+        "summary": {
+          "median_decode_tps": 52.31477159572658,
+          "median_ttft_seconds": 0.40144591699936427,
+          "strict_passes": 6,
+          "total": 6
+        }
+      }
+    },
+    {
+      "id": "m5u512-derisk-tuned-2026-12-16",
+      "date": "2026-12-16",
+      "model": "BobClawblaw/DeepSeek-V4.1-Flash-1214-DERISKED-EXL3-2.5bpw-dense6bpw-mcg",
+      "model_revision": "f8c71a5ef065c3dd3303b3aabaa5a517c9e97776",
+      "runtime": "TensorFold 1.4.3 ec9cca41",
+      "hardware": "Apple M5 Ultra, 512 GiB, macOS 27.2",
+      "protocol": "local-smoke-v1: HTTP SSE, one request at a time, greedy, warmup then 3 weather reports capped at 128 tokens; decode (completion tokens - 1) / seconds from first visible text to stream end; six trimmed case-insensitive exact answers capped at 512. Not a general quality evaluation.",
+      "mode": "tuned",
+      "artifacts": {
+        "speed": {
+          "path": "speed.json",
+          "count": 3
+        },
+        "checks": {
+          "path": "checks.json",
+          "count": 6
+        },
+        "summary": {
+          "path": "summary.json",
+          "index": true
+        }
+      },
+      "settings": {
+        "context": 8192,
+        "parallel": 1,
+        "thinking": false,
+        "drafts": true,
+        "extra_env": {
+          "TF_EXL3_FAST": "1",
+          "TF_DSV41_CSA2_SGMM": "1",
+          "TF_DSV41_DRAFT_PLAIN_STREAMS": "9",
+          "TF_DSV41_CALIB": "measure"
+        }
+      },
+      "directory": "results/m5u512-derisk-tuned-2026-12-16",
+      "metrics": {
+        "summary": {
+          "median_decode_tps": 79.11866378794693,
+          "median_ttft_seconds": 0.36923499999102205,
+          "strict_passes": 6,
+          "total": 6
+        }
+      }
+    },
+    {
       "id": "deepseek-v41-2.7bpw-rudy-battery-2026-12-11",
       "date": "2026-12-11",
       "model": "beamster/DeepSeek-V4.1-Flash-1017-Sushi-STQ-2.7bpw",
