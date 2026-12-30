@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-12-30",
-  "artifact_count": 8,
+  "artifact_count": 13,
   "incomplete_record_notes": [],
   "suite_summaries": {},
   "status_records": {
@@ -33,6 +33,9 @@
         ]
       },
       "error": null
+    },
+    "portable-basalt-c93455d/status.json": {
+      "exit": 0
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-12-30",
-  "artifact_count": 55,
+  "artifact_count": 59,
   "incomplete_record_notes": [],
   "suite_summaries": {
     "suite-results/bw-capacity/summary.json": {
@@ -358,6 +358,9 @@
     },
     "kv-results/kv-ab-02/vllm-host/status.json": {
       "code": 99
+    },
+    "portable-basalt-c93455d/status.json": {
+      "exit": 0
     }
   }
 }

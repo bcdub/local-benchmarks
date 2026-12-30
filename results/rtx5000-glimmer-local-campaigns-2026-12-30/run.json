@@ -22,16 +22,33 @@
       "count": 33
     },
     "artifact_004": {
-      "path": "raw/portable-basalt-c93455d/slots-20/models.json"
+      "path": "raw/portable-basalt-c93455d/slots-1/models.json"
     },
     "artifact_005": {
-      "path": "raw/portable-basalt-c93455d/slots-20/runtime.json"
+      "path": "raw/portable-basalt-c93455d/slots-1/probe.jsonl",
+      "count": 1
     },
     "artifact_006": {
+      "path": "raw/portable-basalt-c93455d/slots-1/runtime.json"
+    },
+    "artifact_007": {
+      "path": "raw/portable-basalt-c93455d/slots-20/models.json"
+    },
+    "artifact_008": {
+      "path": "raw/portable-basalt-c93455d/slots-20/probe.jsonl",
+      "count": 1
+    },
+    "artifact_009": {
+      "path": "raw/portable-basalt-c93455d/slots-20/runtime.json"
+    },
+    "artifact_010": {
+      "path": "raw/portable-basalt-c93455d/status.json"
+    },
+    "artifact_011": {
       "path": "raw/suite/gsm.jsonl",
       "count": 1319
     },
-    "artifact_007": {
+    "artifact_012": {
       "path": "raw/suite/ife.jsonl",
       "count": 541
     },

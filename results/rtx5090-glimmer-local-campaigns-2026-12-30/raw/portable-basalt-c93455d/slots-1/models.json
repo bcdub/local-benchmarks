@@ -1,0 +1,107 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "glimmer",
+      "object": "model",
+      "created": 1798614217,
+      "owned_by": "basalt",
+      "source": "preset",
+      "status": {
+        "value": "loaded"
+      },
+      "asleep": false,
+      "meta": {
+        "n_ctx": 65536
+      },
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "supported_efforts": [
+          "xhigh",
+          "high",
+          "medium",
+          "low"
+        ],
+        "default_effort": "xhigh"
+      },
+      "kv": {
+        "supported": [
+          "fp16",
+          "fp8",
+          "int8",
+          "nvfp4"
+        ],
+        "default": "fp16",
+        "experimental": []
+      },
+      "basalt": {
+        "gpus": 1,
+        "gpu_ids": [
+          0
+        ],
+        "kv": "int8",
+        "slots": 1
+      },
+      "context_length": 65536
+    }
+  ],
+  "models": [
+    {
+      "id": "glimmer",
+      "object": "model",
+      "created": 1798614217,
+      "owned_by": "basalt",
+      "source": "preset",
+      "status": {
+        "value": "loaded"
+      },
+      "asleep": false,
+      "meta": {
+        "n_ctx": 65536
+      },
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "supported_efforts": [
+          "xhigh",
+          "high",
+          "medium",
+          "low"
+        ],
+        "default_effort": "xhigh"
+      },
+      "kv": {
+        "supported": [
+          "fp16",
+          "fp8",
+          "int8",
+          "nvfp4"
+        ],
+        "default": "fp16",
+        "experimental": []
+      },
+      "basalt": {
+        "gpus": 1,
+        "gpu_ids": [
+          0
+        ],
+        "kv": "int8",
+        "slots": 1
+      },
+      "context_length": 65536
+    }
+  ]
+}
