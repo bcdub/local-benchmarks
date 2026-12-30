@@ -9,6 +9,8 @@ This is a local comparison, not a replication of somebody else’s private task 
 - The primary suite score retains the original grader. The archive also shows a narrow Markdown normalization: only a single surrounding `**…**` is ignored on exact-answer GSM8K and BBH cases. Tool metrics distinguish exact structured arguments from correct structured calls with no extra final-answer text. Raw data are synthetic benchmark artifacts; do not use this runner or archive format for private endpoint traffic.
 - Recommendations are per GPU and model. Prefer a valid, complete head-to-head comparison; look at strict quality, tool-call reliability, ability to complete the requested context, and then wall time and aggregate throughput. If a configuration wins different workloads, report both rather than declaring a universal winner.
 
+- For the Strata catalog Glimmer retry, place the release-pinned `dflash-Muse-Glimmer-1.5-30B-Q4_K.gguf` beside the model under `models/glimmer/`. Strata discovers it there; `--dfly-model` is a Hy4-specific control, not a Glimmer option. The `glimmer/gsq-rco-iq3_s` loopback launch plan was validated on both hosts before executing the reruns.
+
 Run the first probe against a loaded model:
 
 ```bash
