@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-12-30",
-  "artifact_count": 24,
+  "artifact_count": 27,
   "incomplete_record_notes": [],
   "suite_summaries": {
     "part13-results/part13-01/qwen-basalt-1048576/localsuite/summary.json": {
@@ -151,6 +151,14 @@
     "part13-results/part13-strata-validation/qwen-strata-1048576/status.json": {
       "start_or_smoke_exit": 3,
       "limit": 1048576
+    },
+    "part13-results/part13-strata-validation/qwen-strata-262144/status.json": {
+      "start_or_smoke_exit": 3,
+      "limit": 262144
+    },
+    "part13-results/part13-strata-validation/qwen-strata-65536/status.json": {
+      "start_or_smoke_exit": 3,
+      "limit": 65536
     }
   },
   "candidate_metrics": {
@@ -356,7 +364,18 @@
         "limit": 1048576
       }
     },
-    "part13-strata-validation/qwen-strata-262144": {}
+    "part13-strata-validation/qwen-strata-262144": {
+      "probe_status": {
+        "start_or_smoke_exit": 3,
+        "limit": 262144
+      }
+    },
+    "part13-strata-validation/qwen-strata-65536": {
+      "probe_status": {
+        "start_or_smoke_exit": 3,
+        "limit": 65536
+      }
+    }
   },
   "qwen_placement_controls": {
     "part13-01/qwen-basalt-ab-direct-auto": {

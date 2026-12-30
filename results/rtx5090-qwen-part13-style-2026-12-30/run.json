@@ -2,8 +2,8 @@
   "id": "rtx5090-qwen-part13-style-2026-12-30",
   "date": "2026-12-30",
   "model": "Qwen4-35B-A3B",
-  "model_revision": "Basalt e986e975935d96b01f491dd9f9bf4ca9dce112d5; Strata GGUF e1bd2361e113c6445bcacb4f1f9c8b99e46a2dda",
-  "runtime": "Basalt 0.12.0 NVFP4; Strata 0.2.46 with UD-Q4_K_XL",
+  "model_revision": "Basalt e986e975935d96b01f491dd9f9bf4ca9dce112d5; Strata GGUF e1bd2361e113c6445bcacb4f1f9c8b99e46a2dda; Strata Balanced v3 fallback 7075570aadec5c33168c9295521d032bc2b83c48",
+  "runtime": "Basalt 0.12.0 NVFP4; Strata 0.2.46 with UD-Q4_K_XL or explicitly labeled native pack fallback",
   "hardware": "RTX 5090 32 GiB, Core Ultra 9 285K, 62 GiB usable host RAM",
   "protocol": "Part 13-style reproduction, not exact fixtures or hardware. Fixed local short prompts at concurrency 1/4/8/20; metered current-vs-stale retrieval; selected candidate runs the local wide-suite derivative.",
   "artifacts": {
@@ -85,6 +85,15 @@
     },
     "artifact_023": {
       "path": "raw/part13-results/part13-strata-validation/qwen-strata-262144/launch.json"
+    },
+    "artifact_024": {
+      "path": "raw/part13-results/part13-strata-validation/qwen-strata-262144/status.json"
+    },
+    "artifact_025": {
+      "path": "raw/part13-results/part13-strata-validation/qwen-strata-65536/launch.json"
+    },
+    "artifact_026": {
+      "path": "raw/part13-results/part13-strata-validation/qwen-strata-65536/status.json"
     },
     "snapshot": {
       "path": "snapshot.json",

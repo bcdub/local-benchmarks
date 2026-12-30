@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-12-30",
-  "artifact_count": 12,
+  "artifact_count": 18,
   "incomplete_record_notes": [],
   "suite_summaries": {
     "part13-results/part13-01/glimmer-basalt-1048576/localsuite/summary.json": {
@@ -133,6 +133,18 @@
       "limit": 262144
     },
     "part13-results/part13-01/glimmer-strata-65536/status.json": {
+      "start_or_smoke_exit": 3,
+      "limit": 65536
+    },
+    "part13-results/part13-strata-validation/glimmer-strata-1048576/status.json": {
+      "start_or_smoke_exit": 3,
+      "limit": 1048576
+    },
+    "part13-results/part13-strata-validation/glimmer-strata-262144/status.json": {
+      "start_or_smoke_exit": 3,
+      "limit": 262144
+    },
+    "part13-results/part13-strata-validation/glimmer-strata-65536/status.json": {
       "start_or_smoke_exit": 3,
       "limit": 65536
     }
@@ -329,6 +341,24 @@
       }
     },
     "part13-01/glimmer-strata-65536": {
+      "probe_status": {
+        "start_or_smoke_exit": 3,
+        "limit": 65536
+      }
+    },
+    "part13-strata-validation/glimmer-strata-1048576": {
+      "probe_status": {
+        "start_or_smoke_exit": 3,
+        "limit": 1048576
+      }
+    },
+    "part13-strata-validation/glimmer-strata-262144": {
+      "probe_status": {
+        "start_or_smoke_exit": 3,
+        "limit": 262144
+      }
+    },
+    "part13-strata-validation/glimmer-strata-65536": {
       "probe_status": {
         "start_or_smoke_exit": 3,
         "limit": 65536

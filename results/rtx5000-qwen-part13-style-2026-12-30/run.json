@@ -2,8 +2,8 @@
   "id": "rtx5000-qwen-part13-style-2026-12-30",
   "date": "2026-12-30",
   "model": "Qwen4-35B-A3B",
-  "model_revision": "Basalt e986e975935d96b01f491dd9f9bf4ca9dce112d5; Strata GGUF e1bd2361e113c6445bcacb4f1f9c8b99e46a2dda",
-  "runtime": "Basalt 0.12.0 NVFP4; Strata 0.2.46 with UD-Q4_K_XL",
+  "model_revision": "Basalt e986e975935d96b01f491dd9f9bf4ca9dce112d5; Strata GGUF e1bd2361e113c6445bcacb4f1f9c8b99e46a2dda; Strata Balanced v3 fallback 7075570aadec5c33168c9295521d032bc2b83c48",
+  "runtime": "Basalt 0.12.0 NVFP4; Strata 0.2.46 with UD-Q4_K_XL or explicitly labeled native pack fallback",
   "hardware": "RTX PRO 5000 Blackwell 72 GiB, Ryzen 9 7950X, 30 GiB usable host RAM",
   "protocol": "Part 13-style reproduction, not exact fixtures or hardware. Fixed local short prompts at concurrency 1/4/8/20; metered current-vs-stale retrieval; selected candidate runs the local wide-suite derivative.",
   "artifacts": {
@@ -26,22 +26,35 @@
       "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/launch.json"
     },
     "artifact_006": {
-      "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/localsuite/prefill.jsonl",
-      "count": 15
+      "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/localsuite/concurrency.jsonl",
+      "count": 124
     },
     "artifact_007": {
+      "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/localsuite/prefill.jsonl",
+      "count": 16
+    },
+    "artifact_008": {
       "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/localsuite/quality.jsonl",
       "count": 184
     },
-    "artifact_008": {
+    "artifact_009": {
+      "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/localsuite/status.json"
+    },
+    "artifact_010": {
+      "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/localsuite/summary.json"
+    },
+    "artifact_011": {
       "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/models.json"
     },
-    "artifact_009": {
+    "artifact_012": {
       "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/probe.jsonl",
       "count": 8
     },
-    "artifact_010": {
+    "artifact_013": {
       "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/status.json"
+    },
+    "artifact_014": {
+      "path": "raw/part13-results/part13-load-gated/qwen-strata-1048576/launch.json"
     },
     "snapshot": {
       "path": "snapshot.json",
