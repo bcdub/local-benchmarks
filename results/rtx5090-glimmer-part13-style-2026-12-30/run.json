@@ -135,7 +135,7 @@
     },
     "artifact_039": {
       "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/localsuite/quality.jsonl",
-      "count": 60
+      "count": 82
     },
     "artifact_040": {
       "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/models.json"

@@ -259,7 +259,7 @@
           "phase": "starting",
           "exit": null
         },
-        "quality_rows_archived": 60,
+        "quality_rows_archived": 82,
         "strict_quality": null,
         "quality_request_errors": 0,
         "quality_fixture_sha256": null,

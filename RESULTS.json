@@ -2402,7 +2402,7 @@
         },
         "artifact_039": {
           "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/localsuite/quality.jsonl",
-          "count": 60
+          "count": 82
         },
         "artifact_040": {
           "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/models.json"
@@ -3234,9 +3234,9 @@
             },
             "part13-thinkingless-q4/glimmer-llamacpp-8192": {
               "quality_phase_verified": false,
-              "quality_rows": 60,
+              "quality_rows": 82,
               "quality_errors": 0,
-              "quality_correct": 58,
+              "quality_correct": 80,
               "tool_exact_arguments": {
                 "n": 0,
                 "correct": 0
@@ -3245,7 +3245,7 @@
                 "n": 0,
                 "correct": 0
               },
-              "quality_with_outer_bold_ignored": 58,
+              "quality_with_outer_bold_ignored": 80,
               "short": [
                 {
                   "clients": 1,
