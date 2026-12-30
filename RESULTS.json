@@ -867,7 +867,7 @@
         },
         "artifact_019": {
           "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/probe.jsonl",
-          "count": 1
+          "count": 2
         },
         "snapshot": {
           "path": "snapshot.json",
@@ -1240,7 +1240,22 @@
               }
             },
             "part13-load-gated/qwen-strata-1048576": {},
-            "part13-native-strata/qwen-strata-1048576": {}
+            "part13-native-strata/qwen-strata-1048576": {
+              "short": [
+                {
+                  "clients": 1,
+                  "cases": 80,
+                  "correct": 80,
+                  "strict": 80,
+                  "usage_rows": 80,
+                  "tokens": 1273,
+                  "wall_s": 62.17376651400082,
+                  "aggregate_tps": 20.474873429347973,
+                  "p95_ttft": 0.6793530569993891,
+                  "errors": 0
+                }
+              ]
+            }
           },
           "qwen_placement_controls": {},
           "quality_leaders": null,

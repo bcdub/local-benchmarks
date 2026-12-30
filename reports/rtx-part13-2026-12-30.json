@@ -283,11 +283,20 @@
           }
         },
         "strata": {
-          "state": "no completed generation",
-          "attempts": [
-            "part13-load-gated/qwen-strata-1048576",
-            "part13-native-strata/qwen-strata-1048576"
-          ]
+          "run": "part13-native-strata/qwen-strata-1048576",
+          "state": "in progress or incomplete",
+          "strict_quality": null,
+          "quality_fixture_sha256": null,
+          "outer_bold_ignored": null,
+          "quality_request_errors": null,
+          "tool_only_correct": null,
+          "short_20_correct": null,
+          "short_20_cases": null,
+          "short_20_wall_s": null,
+          "short_20_output_tps": null,
+          "short_20_p95_ttft": null,
+          "wide_16_work_validation": null,
+          "retrieval": {}
         }
       },
       "leaders": {},
