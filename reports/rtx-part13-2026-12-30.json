@@ -290,7 +290,7 @@
         "strata": {
           "run": "part13-native-strata/qwen-strata-1048576",
           "state": "in progress or incomplete",
-          "quality_rows_archived": 127,
+          "quality_rows_archived": 130,
           "strict_quality": null,
           "quality_fixture_sha256": null,
           "outer_bold_ignored": null,
