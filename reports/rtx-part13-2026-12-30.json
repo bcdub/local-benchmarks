@@ -145,19 +145,26 @@
           }
         },
         "strata": {
-          "state": "no completed generation",
-          "attempts": [
-            "part13-01/glimmer-strata-1048576",
-            "part13-01/glimmer-strata-262144",
-            "part13-01/glimmer-strata-65536",
-            "part13-native-strata/glimmer-strata-1048576",
-            "part13-strata-validation/glimmer-strata-1048576",
-            "part13-strata-validation/glimmer-strata-262144",
-            "part13-strata-validation/glimmer-strata-65536"
-          ]
+          "run": "part13-native-strata/glimmer-strata-1048576",
+          "state": "in progress or incomplete",
+          "strict_quality": null,
+          "outer_bold_ignored": null,
+          "quality_request_errors": null,
+          "tool_only_correct": null,
+          "short_20_correct": 80,
+          "short_20_cases": 80,
+          "short_20_wall_s": 13.727884694992099,
+          "short_20_output_tps": 464.38327110407516,
+          "short_20_p95_ttft": 1.0443926870066207,
+          "wide_16_work_validation": null,
+          "retrieval": {}
         }
       },
-      "leaders": {},
+      "leaders": {
+        "fastest_20_client_short_batch": [
+          "basalt"
+        ]
+      },
       "head_to_head_quality_complete": false
     },
     {

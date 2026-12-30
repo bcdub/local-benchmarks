@@ -60,30 +60,40 @@
       "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/launch.json"
     },
     "artifact_016": {
-      "path": "raw/part13-results/part13-strata-validation/glimmer-strata-1048576/diagnosis.json"
+      "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/models.json"
     },
     "artifact_017": {
-      "path": "raw/part13-results/part13-strata-validation/glimmer-strata-1048576/launch.json"
+      "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/probe.jsonl",
+      "count": 5
     },
     "artifact_018": {
-      "path": "raw/part13-results/part13-strata-validation/glimmer-strata-1048576/status.json"
+      "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/runtime.json"
     },
     "artifact_019": {
-      "path": "raw/part13-results/part13-strata-validation/glimmer-strata-262144/diagnosis.json"
+      "path": "raw/part13-results/part13-strata-validation/glimmer-strata-1048576/diagnosis.json"
     },
     "artifact_020": {
-      "path": "raw/part13-results/part13-strata-validation/glimmer-strata-262144/launch.json"
+      "path": "raw/part13-results/part13-strata-validation/glimmer-strata-1048576/launch.json"
     },
     "artifact_021": {
-      "path": "raw/part13-results/part13-strata-validation/glimmer-strata-262144/status.json"
+      "path": "raw/part13-results/part13-strata-validation/glimmer-strata-1048576/status.json"
     },
     "artifact_022": {
-      "path": "raw/part13-results/part13-strata-validation/glimmer-strata-65536/diagnosis.json"
+      "path": "raw/part13-results/part13-strata-validation/glimmer-strata-262144/diagnosis.json"
     },
     "artifact_023": {
-      "path": "raw/part13-results/part13-strata-validation/glimmer-strata-65536/launch.json"
+      "path": "raw/part13-results/part13-strata-validation/glimmer-strata-262144/launch.json"
     },
     "artifact_024": {
+      "path": "raw/part13-results/part13-strata-validation/glimmer-strata-262144/status.json"
+    },
+    "artifact_025": {
+      "path": "raw/part13-results/part13-strata-validation/glimmer-strata-65536/diagnosis.json"
+    },
+    "artifact_026": {
+      "path": "raw/part13-results/part13-strata-validation/glimmer-strata-65536/launch.json"
+    },
+    "artifact_027": {
       "path": "raw/part13-results/part13-strata-validation/glimmer-strata-65536/status.json"
     },
     "snapshot": {

@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-12-30",
-  "artifact_count": 25,
+  "artifact_count": 28,
   "incomplete_record_notes": [],
   "suite_summaries": {
     "part13-results/part13-01/glimmer-basalt-1048576/localsuite/summary.json": {
@@ -379,7 +379,58 @@
         "limit": 65536
       }
     },
-    "part13-native-strata/glimmer-strata-1048576": {},
+    "part13-native-strata/glimmer-strata-1048576": {
+      "short": [
+        {
+          "clients": 1,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 6211,
+          "wall_s": 25.57373415901384,
+          "aggregate_tps": 242.8663706825482,
+          "p95_ttft": 0.09587686900340486,
+          "errors": 0
+        },
+        {
+          "clients": 4,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 6135,
+          "wall_s": 25.345205032994272,
+          "aggregate_tps": 242.05761965679446,
+          "p95_ttft": 0.319507150008576,
+          "errors": 0
+        },
+        {
+          "clients": 8,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 6115,
+          "wall_s": 15.416953106003348,
+          "aggregate_tps": 396.6412791136288,
+          "p95_ttft": 0.45854150599916466,
+          "errors": 0
+        },
+        {
+          "clients": 20,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 6375,
+          "wall_s": 13.727884694992099,
+          "aggregate_tps": 464.38327110407516,
+          "p95_ttft": 1.0443926870066207,
+          "errors": 0
+        }
+      ]
+    },
     "part13-strata-validation/glimmer-strata-1048576": {
       "probe_status": {
         "start_or_smoke_exit": 3,

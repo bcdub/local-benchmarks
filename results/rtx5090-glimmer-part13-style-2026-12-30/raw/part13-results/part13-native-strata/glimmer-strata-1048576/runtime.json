@@ -1,0 +1,9 @@
+{
+  "service": "strata-glimmer",
+  "global_kv": "nvfp4",
+  "sliding_window_kv": "fp16",
+  "runtime_context": 1048576,
+  "runtime_parallel": 20,
+  "draft_active": true,
+  "source": "model-ready record in the engine log"
+}
