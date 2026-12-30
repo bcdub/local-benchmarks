@@ -13,6 +13,11 @@ if [[ ${1:-} == high-concurrency ]]; then
  out=$HOME/basalt-concurrency-sweep-c93455d
  widths=8,12,16,20,24,32,40,48,64
  caps=(20 32 48)
+elif [[ ${1:-} == phase-rates ]]; then
+ while systemctl is-active --quiet basalt-concurrency-sweep; do sleep 15; done
+ out=$HOME/basalt-phase-rates-c93455d
+ read -r peak_cap peak_width < <(python3 "$root/basalt-phase.py" select "$HOME/basalt-concurrency-sweep-c93455d")
+ caps=("$peak_cap")
 fi
 base=$root/part13
 mkdir -p "$out"
@@ -66,6 +71,11 @@ for count in "${caps[@]}"; do
   printf '{"outcome":"smoke failed"}\n' > "$dir/status.json"
   cleanup_engine
   if [[ ${1:-} == high-concurrency ]]; then continue; else exit 4; fi
+ fi
+ if [[ ${1:-} == phase-rates ]]; then
+  PYTHONPATH="$src" "$py" "$root/basalt-phase.py" measure "$endpoint" "$count" "$peak_width" "$out/phase-rates.json"
+  cleanup_engine
+  break
  fi
  common=(--endpoint "$endpoint" --model glimmer --revision cc9927ff66a17699b784c3840ca2537e61a841d3 --context "$context" --widths "$widths" --timeout 240)
  run_rc=0; verify_rc=0

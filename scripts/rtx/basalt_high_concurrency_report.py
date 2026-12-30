@@ -57,6 +57,25 @@ def render(root):
             lines.append('')
         else:
             lines.extend(['No fully correct point was measured.', ''])
+        phase = root / host / 'phase-rates.json'
+        lines.extend(['### Prefill and decode', ''])
+        if not phase.is_file():
+            lines.extend(['Phase measurements unavailable. No rates inferred from the main sweep.', ''])
+            continue
+        d = json.loads(phase.read_text())
+        lines.extend([f'Additional three-wave sample at running limit {d["running_limit"]}. Medians across waves. Prefill excludes cached prompt tokens; decode includes reasoning where metered.', '',
+                      '| Offered clients | Correct | Native prefill/request tok/s | Native decode/request tok/s | Aggregate prefill to last first token | Aggregate decode first-to-last | Aggregate input/output over entire wave |',
+                      '| ---: | ---: | ---: | ---: | ---: | ---: | ---: |'])
+        for w, trials in d['widths'].items():
+            assert len(trials)==3
+            def med(k):
+                vals = [t.get(k) for t in trials]
+                return f'{stats.median(vals):.1f}' if all(v is not None for v in vals) else '—'
+            pr, de = med('native_prefill_per_request_tps'), med('native_decode_per_request_tps')
+            ap, ad = med('aggregate_uncached_input_to_last_first_tps'), med('aggregate_output_first_to_last_tps')
+            wi, wo = med('aggregate_uncached_input_per_wave_s'), med('aggregate_output_per_wave_s')
+            lines.append(f'| {w} | {sum(t["correct"] for t in trials)}/{3*int(w)} | {pr} | {de} | {ap} | {ad} | {wi} / {wo} |')
+        lines.extend(['', 'Native rates are per request, not summed across requests. Aggregate windows use measured client timestamps and can overlap: the prefill window includes queueing, and the decode window can include later requests’ prefill. Whole-wave rates include both phases. A dash means native or client telemetry was unavailable.', ''])
     return '\n'.join(lines).rstrip()+'\n'
 
 
