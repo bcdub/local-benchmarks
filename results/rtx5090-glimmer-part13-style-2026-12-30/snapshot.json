@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-12-30",
-  "artifact_count": 8,
+  "artifact_count": 9,
   "incomplete_record_notes": [],
   "suite_summaries": {},
   "status_records": {
@@ -23,18 +23,18 @@
   },
   "candidate_metrics": {
     "part13-01/glimmer-basalt-1048576": {
-      "quality_rows": 88,
+      "quality_rows": 184,
       "quality_errors": 0,
-      "quality_correct": 85,
+      "quality_correct": 180,
       "tool_exact_arguments": {
-        "n": 0,
-        "correct": 0
+        "n": 12,
+        "correct": 12
       },
       "tool_no_answer_text": {
-        "n": 0,
+        "n": 12,
         "correct": 0
       },
-      "quality_with_outer_bold_ignored": 85,
+      "quality_with_outer_bold_ignored": 180,
       "short": [
         {
           "clients": 1,
