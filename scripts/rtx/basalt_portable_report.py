@@ -37,4 +37,6 @@ for host in ('rtx5090', 'rtx5000'):
     print('\nWave time includes client queueing. Correct requests/s uses all wave wall time, including failures, and requires exact visible IDs and normal stops. The comparison measures offered load, not scheduler occupancy.\n')
     p = root / host / 'slots-20' / 'battery' / 'report.json'
     if p.exists():
-        b=json.loads(p.read_text()); print(f"Portable battery: {sum(x['result'].get('passed') is True for x in b['rows'])}/{b['planned']} checks passed.\n")
+        b=json.loads(p.read_text()); print(f"Portable battery: {sum(x['result'].get('passed') is True for x in b['rows'])}/{b['planned']} checks passed.")
+    if host != 'rtx5000':
+        print()

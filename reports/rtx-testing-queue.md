@@ -1,8 +1,8 @@
 # RTX testing queue
 
-## Active
+## Completed
 
-- Both RTX cards: run the portable CLI's concurrency suite on Basalt Glimmer NVFP4 with a 20-running-request limit versus a one-running-request queue; run the portable battery once per GPU. This is a focused subset, not `--suite full`. Publish summarized Markdown, not raw responses.
+- Both RTX cards: ran the portable CLI’s concurrency suite on Basalt Glimmer NVFP4 with a 20-running-request limit versus a one-running-request queue, plus the portable battery once per GPU. This was a focused subset, not `--suite full`. See the [Markdown results](rtx-basalt-portable-concurrency.md). Raw responses remain private.
 
 ## Withdrawn
 
