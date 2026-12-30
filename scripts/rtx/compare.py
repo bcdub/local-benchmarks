@@ -37,6 +37,7 @@ def summarize(root, date):
                           'short_20_correct': sample.get('correct'), 'short_20_cases': sample.get('cases'),
                           'short_20_wall_s': sample.get('wall_s'), 'short_20_output_tps': sample.get('aggregate_tps'),
                           'short_20_p95_ttft': sample.get('p95_ttft'),
+                          'wide_16_work_validation': (data.get('wide_concurrency_validation') or {}).get('16'),
                           'retrieval': {n: {k: x.get(k) for k in ('correct', 'prompt_tokens', 'wall_s')} for n, x in needles.items()}}
                 c['engines'][engine] = parsed
                 scores[engine] = parsed
