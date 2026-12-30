@@ -251,7 +251,35 @@
         ]
       },
       "quality_fixtures_match": true,
-      "head_to_head_quality_complete": true
+      "head_to_head_quality_complete": true,
+      "thinkingless_q4": {
+        "engine": "llama.cpp",
+        "context": 8192,
+        "status": {
+          "phase": "starting",
+          "exit": null
+        },
+        "quality_rows_archived": 60,
+        "strict_quality": null,
+        "quality_request_errors": 0,
+        "quality_fixture_sha256": null,
+        "quality_fixture_matches": [],
+        "tool_exact_arguments": null,
+        "tool_no_answer_text": null,
+        "short_1_client": {
+          "clients": 1,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 5730,
+          "wall_s": 71.39973876300792,
+          "aggregate_tps": 80.25239446630445,
+          "p95_ttft": 0.09106407000217587,
+          "errors": 0
+        },
+        "scope": "Separate short and quality comparison. Different checkpoint and engine; no long-context speed ranking."
+      }
     },
     {
       "gpu": "rtx5000",
