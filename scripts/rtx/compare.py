@@ -30,6 +30,7 @@ def summarize(root, date):
                 sample = next((x for x in data.get('short', []) if x.get('clients') == 20 and x.get('cases') == 80), {})
                 needles = {x['target']: x for x in data.get('retrieval', []) if x.get('validated_length') is True}
                 parsed = {'run': run, 'state': 'complete' if complete else ('quality phase complete' if quality_complete else 'in progress or incomplete'),
+                          'quality_rows_archived': data.get('quality_rows', 0),
                           'strict_quality': data.get('quality_correct') if quality_complete else None,
                           'quality_fixture_sha256': data.get('quality_fixture_sha256') if quality_complete else None,
                           'outer_bold_ignored': data.get('quality_with_outer_bold_ignored') if quality_complete else None,
