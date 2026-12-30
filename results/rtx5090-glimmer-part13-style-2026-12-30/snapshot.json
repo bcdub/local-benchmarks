@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-12-30",
-  "artifact_count": 35,
+  "artifact_count": 42,
   "incomplete_record_notes": [],
   "suite_summaries": {
     "part13-results/part13-01/glimmer-basalt-1048576/localsuite/summary.json": {
@@ -248,6 +248,10 @@
       "start_or_smoke_exit": 3,
       "limit": 65536
     },
+    "part13-results/part13-glimmer-cap-retry/glimmer-strata-1048576/status.json": {
+      "probe_exit": 0,
+      "limit": 1048576
+    },
     "part13-results/part13-native-strata/glimmer-strata-1048576/localsuite/status.json": {
       "suite_exit": 0
     },
@@ -266,6 +270,14 @@
     "part13-results/part13-strata-validation/glimmer-strata-65536/status.json": {
       "start_or_smoke_exit": 3,
       "limit": 65536
+    },
+    "part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/status.json": {
+      "phase": "launch",
+      "exit": 127
+    },
+    "part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-runtime-check/status.json": {
+      "phase": "launch",
+      "exit": 127
     }
   },
   "candidate_metrics": {
@@ -511,7 +523,28 @@
         "limit": 65536
       }
     },
-    "part13-glimmer-cap-retry/glimmer-strata-1048576": {},
+    "part13-glimmer-cap-retry/glimmer-strata-1048576": {
+      "retrieval": [
+        {
+          "target": 128000,
+          "prompt_tokens": 128077,
+          "validated_length": true,
+          "correct": true,
+          "strict": true,
+          "wall_s": 269.5997543239937,
+          "ttft": 131.78362620699045,
+          "error": null,
+          "output_cap": 2048,
+          "finish": "stop",
+          "visible_answer": true,
+          "reasoning_tokens": 1536
+        }
+      ],
+      "probe_status": {
+        "probe_exit": 0,
+        "limit": 1048576
+      }
+    },
     "part13-native-strata/glimmer-strata-1048576": {
       "wide_concurrency_validation": {
         "1": {
@@ -752,6 +785,18 @@
       "probe_status": {
         "start_or_smoke_exit": 3,
         "limit": 65536
+      }
+    },
+    "part13-thinkingless-q4/glimmer-llamacpp-8192": {
+      "probe_status": {
+        "phase": "launch",
+        "exit": 127
+      }
+    },
+    "part13-thinkingless-q4/glimmer-llamacpp-8192-runtime-check": {
+      "probe_status": {
+        "phase": "launch",
+        "exit": 127
       }
     }
   },

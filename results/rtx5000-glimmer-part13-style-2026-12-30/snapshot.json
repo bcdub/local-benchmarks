@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-12-30",
-  "artifact_count": 9,
+  "artifact_count": 12,
   "incomplete_record_notes": [],
   "suite_summaries": {
     "part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/localsuite/summary.json": {
@@ -349,6 +349,22 @@
         "probe_exit": 0,
         "limit": 1048576
       }
+    },
+    "part13-native-strata/glimmer-strata-1048576": {
+      "short": [
+        {
+          "clients": 1,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 5960,
+          "wall_s": 33.78202332099863,
+          "aggregate_tps": 176.4251934636287,
+          "p95_ttft": 0.10766240199882304,
+          "errors": 0
+        }
+      ]
     }
   },
   "qwen_placement_controls": {},

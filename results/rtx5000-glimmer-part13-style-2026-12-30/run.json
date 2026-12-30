@@ -38,6 +38,16 @@
     "artifact_008": {
       "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/status.json"
     },
+    "artifact_009": {
+      "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/launch.json"
+    },
+    "artifact_010": {
+      "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/models.json"
+    },
+    "artifact_011": {
+      "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/probe.jsonl",
+      "count": 2
+    },
     "snapshot": {
       "path": "snapshot.json",
       "index": true

@@ -67,7 +67,7 @@
     },
     "artifact_018": {
       "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/localsuite/concurrency.jsonl",
-      "count": 44
+      "count": 124
     },
     "artifact_019": {
       "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/localsuite/prefill.jsonl",
@@ -78,13 +78,19 @@
       "count": 184
     },
     "artifact_021": {
-      "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/models.json"
+      "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/localsuite/status.json"
     },
     "artifact_022": {
+      "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/localsuite/summary.json"
+    },
+    "artifact_023": {
+      "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/models.json"
+    },
+    "artifact_024": {
       "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/probe.jsonl",
       "count": 8
     },
-    "artifact_023": {
+    "artifact_025": {
       "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/status.json"
     },
     "snapshot": {
