@@ -371,6 +371,42 @@
           "aggregate_tps": 113.00890096137543,
           "p95_ttft": 0.11246903800929431,
           "errors": 0
+        },
+        {
+          "clients": 4,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 1283,
+          "wall_s": 10.952390107006067,
+          "aggregate_tps": 117.14338034574622,
+          "p95_ttft": 0.42362109301029705,
+          "errors": 0
+        },
+        {
+          "clients": 8,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 1260,
+          "wall_s": 9.905929847998777,
+          "aggregate_tps": 127.19653978314298,
+          "p95_ttft": 0.8110779940034263,
+          "errors": 0
+        },
+        {
+          "clients": 20,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 1295,
+          "wall_s": 10.161715170004754,
+          "aggregate_tps": 127.43911616638967,
+          "p95_ttft": 2.1452699430083157,
+          "errors": 0
         }
       ]
     },
