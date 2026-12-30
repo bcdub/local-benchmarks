@@ -930,6 +930,46 @@
       }
     },
     {
+      "id": "rtx5090-qwen-part13-style-2026-12-30",
+      "date": "2026-12-30",
+      "model": "Qwen4-35B-A3B",
+      "model_revision": "Basalt e986e975935d96b01f491dd9f9bf4ca9dce112d5; Strata GGUF e1bd2361e113c6445bcacb4f1f9c8b99e46a2dda",
+      "runtime": "Basalt 0.12.0 NVFP4; Strata 0.2.46 with UD-Q4_K_XL",
+      "hardware": "RTX 5090 32 GiB, Core Ultra 9 285K, 62 GiB usable host RAM",
+      "protocol": "Part 13-style reproduction, not exact fixtures or hardware. Fixed local short prompts at concurrency 1/4/8/20; metered current-vs-stale retrieval; selected candidate runs the local wide-suite derivative.",
+      "artifacts": {
+        "artifact_000": {
+          "path": "raw/part13-results/part13-01/qwen-basalt-1048576/models.json"
+        },
+        "artifact_001": {
+          "path": "raw/part13-results/part13-01/qwen-basalt-1048576/probe.jsonl",
+          "count": 8
+        },
+        "artifact_002": {
+          "path": "raw/part13-results/part13-01/qwen-basalt-1048576/status.json"
+        },
+        "snapshot": {
+          "path": "snapshot.json",
+          "index": true
+        }
+      },
+      "directory": "results/rtx5090-qwen-part13-style-2026-12-30",
+      "metrics": {
+        "snapshot": {
+          "snapshot_date": "2026-12-30",
+          "artifact_count": 3,
+          "incomplete_record_notes": [],
+          "suite_summaries": {},
+          "status_records": {
+            "part13-results/part13-01/qwen-basalt-1048576/status.json": {
+              "probe_exit": 0,
+              "limit": 1048576
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "deepseek-v41-2.7bpw-rudy-battery-2026-12-11",
       "date": "2026-12-11",
       "model": "beamster/DeepSeek-V4.1-Flash-1017-Sushi-STQ-2.7bpw",
