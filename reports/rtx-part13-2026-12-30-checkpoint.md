@@ -32,11 +32,4 @@ Short-batch wall times count all 80 completed answers at 20 offered clients, inc
 
 The table shows the original matched retrieval runs. A separate higher-cap diagnostic is not used to rank them.
 
-## Thinkingless Q4_K_M
-
-| GPU | Local quality | 1-client short batch |
-| --- | --- | --- |
-| RTX 5090 | 182/184 strict | 71.40 s |
-| RTX PRO 5000 | Pending | — |
-
-This is the separate llama.cpp 8K candidate, not an engine-only or long-context comparison. See the [testing queue](rtx-testing-queue.md).
+See the [testing queue](rtx-testing-queue.md) for active and withdrawn candidates.
