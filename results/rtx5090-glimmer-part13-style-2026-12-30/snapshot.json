@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-12-30",
-  "artifact_count": 48,
+  "artifact_count": 49,
   "incomplete_record_notes": [],
   "suite_summaries": {
     "part13-results/part13-01/glimmer-basalt-1048576/localsuite/summary.json": {
@@ -792,6 +792,50 @@
       }
     },
     "part13-thinkingless-q4/glimmer-llamacpp-8192": {
+      "quality_phase_verified": false,
+      "quality_rows": 14,
+      "quality_errors": 0,
+      "quality_correct": 14,
+      "tool_exact_arguments": {
+        "n": 0,
+        "correct": 0
+      },
+      "tool_no_answer_text": {
+        "n": 0,
+        "correct": 0
+      },
+      "quality_with_outer_bold_ignored": 14,
+      "short": [
+        {
+          "clients": 1,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 5730,
+          "wall_s": 71.39973876300792,
+          "aggregate_tps": 80.25239446630445,
+          "p95_ttft": 0.09106407000217587,
+          "errors": 0
+        }
+      ],
+      "retrieval": [
+        {
+          "target": 128000,
+          "status": "above configured limit",
+          "output_cap": 512
+        },
+        {
+          "target": 400000,
+          "status": "above configured limit",
+          "output_cap": 512
+        },
+        {
+          "target": 800000,
+          "status": "above configured limit",
+          "output_cap": 512
+        }
+      ],
       "probe_status": {
         "phase": "starting",
         "exit": null

@@ -2401,31 +2401,35 @@
           "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/launch.json"
         },
         "artifact_039": {
-          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/models.json"
+          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/localsuite/quality.jsonl",
+          "count": 14
         },
         "artifact_040": {
-          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/probe.jsonl",
-          "count": 1
+          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/models.json"
         },
         "artifact_041": {
-          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/runtime.json"
+          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/probe.jsonl",
+          "count": 5
         },
         "artifact_042": {
-          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/status.json"
+          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/runtime.json"
         },
         "artifact_043": {
-          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-readiness-check/launch.json"
+          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/status.json"
         },
         "artifact_044": {
-          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-readiness-check/models.json"
+          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-readiness-check/launch.json"
         },
         "artifact_045": {
-          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-readiness-check/status.json"
+          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-readiness-check/models.json"
         },
         "artifact_046": {
-          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-runtime-check/launch.json"
+          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-readiness-check/status.json"
         },
         "artifact_047": {
+          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-runtime-check/launch.json"
+        },
+        "artifact_048": {
           "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-runtime-check/status.json"
         },
         "snapshot": {
@@ -2437,7 +2441,7 @@
       "metrics": {
         "snapshot": {
           "snapshot_date": "2026-12-30",
-          "artifact_count": 48,
+          "artifact_count": 49,
           "incomplete_record_notes": [],
           "suite_summaries": {
             "part13-results/part13-01/glimmer-basalt-1048576/localsuite/summary.json": {
@@ -3229,6 +3233,50 @@
               }
             },
             "part13-thinkingless-q4/glimmer-llamacpp-8192": {
+              "quality_phase_verified": false,
+              "quality_rows": 14,
+              "quality_errors": 0,
+              "quality_correct": 14,
+              "tool_exact_arguments": {
+                "n": 0,
+                "correct": 0
+              },
+              "tool_no_answer_text": {
+                "n": 0,
+                "correct": 0
+              },
+              "quality_with_outer_bold_ignored": 14,
+              "short": [
+                {
+                  "clients": 1,
+                  "cases": 80,
+                  "correct": 80,
+                  "strict": 80,
+                  "usage_rows": 80,
+                  "tokens": 5730,
+                  "wall_s": 71.39973876300792,
+                  "aggregate_tps": 80.25239446630445,
+                  "p95_ttft": 0.09106407000217587,
+                  "errors": 0
+                }
+              ],
+              "retrieval": [
+                {
+                  "target": 128000,
+                  "status": "above configured limit",
+                  "output_cap": 512
+                },
+                {
+                  "target": 400000,
+                  "status": "above configured limit",
+                  "output_cap": 512
+                },
+                {
+                  "target": 800000,
+                  "status": "above configured limit",
+                  "output_cap": 512
+                }
+              ],
               "probe_status": {
                 "phase": "starting",
                 "exit": null
