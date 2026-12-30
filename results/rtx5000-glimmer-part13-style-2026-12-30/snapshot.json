@@ -1,11 +1,62 @@
 {
   "snapshot_date": "2026-12-30",
-  "artifact_count": 1,
+  "artifact_count": 3,
   "incomplete_record_notes": [],
   "suite_summaries": {},
   "status_records": {},
   "candidate_metrics": {
-    "part13-glimmer-basalt/glimmer-basalt-1048576": {}
+    "part13-glimmer-basalt/glimmer-basalt-1048576": {
+      "short": [
+        {
+          "clients": 1,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 7408,
+          "wall_s": 19.783154383999317,
+          "aggregate_tps": 374.46000047351475,
+          "p95_ttft": 0.06010571499973594,
+          "errors": 0
+        },
+        {
+          "clients": 4,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 7408,
+          "wall_s": 11.44905007699981,
+          "aggregate_tps": 647.0405798016427,
+          "p95_ttft": 0.2320901210005104,
+          "errors": 0
+        },
+        {
+          "clients": 8,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 7408,
+          "wall_s": 8.950533293999797,
+          "aggregate_tps": 827.6601803119518,
+          "p95_ttft": 0.4130015060000005,
+          "errors": 0
+        },
+        {
+          "clients": 20,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 7408,
+          "wall_s": 8.438218127000255,
+          "aggregate_tps": 877.9104650419256,
+          "p95_ttft": 1.0562297740007125,
+          "errors": 0
+        }
+      ]
+    }
   },
   "qwen_placement_controls": {},
   "quality_leaders": null,

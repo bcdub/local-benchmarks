@@ -10,6 +10,13 @@
     "artifact_000": {
       "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/launch.json"
     },
+    "artifact_001": {
+      "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/models.json"
+    },
+    "artifact_002": {
+      "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/probe.jsonl",
+      "count": 5
+    },
     "snapshot": {
       "path": "snapshot.json",
       "index": true
