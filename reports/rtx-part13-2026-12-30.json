@@ -256,8 +256,8 @@
         "engine": "llama.cpp",
         "context": 8192,
         "status": {
-          "phase": "starting",
-          "exit": null
+          "phase": "complete",
+          "exit": 0
         },
         "quality_rows_archived": 184,
         "strict_quality": 182,

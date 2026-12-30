@@ -315,8 +315,8 @@
       "limit": 65536
     },
     "part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/status.json": {
-      "phase": "starting",
-      "exit": null
+      "phase": "complete",
+      "exit": 0
     },
     "part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-readiness-check/status.json": {
       "phase": "launch",
@@ -920,8 +920,8 @@
         }
       ],
       "probe_status": {
-        "phase": "starting",
-        "exit": null
+        "phase": "complete",
+        "exit": 0
       }
     },
     "part13-thinkingless-q4/glimmer-llamacpp-8192-readiness-check": {
