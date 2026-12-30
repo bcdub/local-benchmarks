@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-12-30",
-  "artifact_count": 17,
+  "artifact_count": 18,
   "incomplete_record_notes": [],
   "suite_summaries": {
     "part13-results/part13-load-gated/qwen-basalt-1048576/localsuite/summary.json": {
@@ -361,7 +361,8 @@
         "limit": 1048576
       }
     },
-    "part13-load-gated/qwen-strata-1048576": {}
+    "part13-load-gated/qwen-strata-1048576": {},
+    "part13-native-strata/qwen-strata-1048576": {}
   },
   "qwen_placement_controls": {},
   "quality_leaders": null,

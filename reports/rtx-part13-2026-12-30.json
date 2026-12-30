@@ -276,7 +276,8 @@
         "strata": {
           "state": "no completed generation",
           "attempts": [
-            "part13-load-gated/qwen-strata-1048576"
+            "part13-load-gated/qwen-strata-1048576",
+            "part13-native-strata/qwen-strata-1048576"
           ]
         }
       },

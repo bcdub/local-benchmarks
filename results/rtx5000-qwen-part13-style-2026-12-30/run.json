@@ -62,6 +62,9 @@
     "artifact_016": {
       "path": "raw/part13-results/part13-load-gated/qwen-strata-1048576/launch.json"
     },
+    "artifact_017": {
+      "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/launch.json"
+    },
     "snapshot": {
       "path": "snapshot.json",
       "index": true
