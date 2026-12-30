@@ -60,6 +60,23 @@ def summarize(root, date):
                 if len(caps) == 1 and None not in caps and all(p.get('correct') is True and p.get('finish') == 'stop' and p.get('visible_answer') is True for p in probes.values()):
                     leaders(f'fastest_correct_retrieval_{depth}', {e: p['wall_s'] for e, p in probes.items()}, True)
             c['head_to_head_quality_complete'] = 'strict_wide_quality' in c['leaders']
+            if model == 'glimmer':
+                q4 = rows.get('part13-thinkingless-q4/glimmer-llamacpp-8192')
+                if q4:
+                    complete_quality = q4.get('quality_phase_verified') is True and q4.get('quality_rows') == 184
+                    fixture = q4.get('quality_fixture_sha256') if complete_quality else None
+                    c['thinkingless_q4'] = {
+                        'engine': 'llama.cpp', 'context': 8192,
+                        'status': q4.get('probe_status'), 'quality_rows_archived': q4.get('quality_rows', 0),
+                        'strict_quality': q4.get('quality_correct') if complete_quality else None,
+                        'quality_request_errors': q4.get('quality_errors'),
+                        'quality_fixture_sha256': fixture,
+                        'quality_fixture_matches': sorted(e for e,v in c['engines'].items() if fixture and v.get('quality_fixture_sha256') == fixture),
+                        'tool_exact_arguments': q4.get('tool_exact_arguments') if complete_quality else None,
+                        'tool_no_answer_text': q4.get('tool_no_answer_text') if complete_quality else None,
+                        'short_1_client': next((v for v in q4.get('short', []) if v.get('clients') == 1), None),
+                        'scope': 'Separate short and quality comparison. Different checkpoint and engine; no long-context speed ranking.'
+                    }
             cells.append(c)
     return {'date': date, 'all_four_quality_comparisons_complete': all(x['head_to_head_quality_complete'] for x in cells),
             'method': 'Winners are workload-specific. Quality requires the full 184-case suite on both engines. Speed rankings require correct results on both. Basalt and Strata use different weight packs.', 'comparisons': cells}
