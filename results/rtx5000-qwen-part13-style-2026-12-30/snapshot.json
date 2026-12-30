@@ -1,11 +1,15 @@
 {
   "snapshot_date": "2026-12-30",
-  "artifact_count": 6,
+  "artifact_count": 10,
   "incomplete_record_notes": [],
   "suite_summaries": {},
   "status_records": {
     "part13-results/part13-final/qwen-basalt-1048576/status.json": {
       "start_or_smoke_exit": 124,
+      "limit": 1048576
+    },
+    "part13-results/part13-load-gated/qwen-basalt-1048576/status.json": {
+      "probe_exit": 0,
       "limit": 1048576
     }
   },
@@ -17,7 +21,106 @@
       }
     },
     "part13-final/qwen-basalt-262144": {},
-    "part13-load-gated/qwen-basalt-1048576": {}
+    "part13-load-gated/qwen-basalt-1048576": {
+      "quality_rows": 14,
+      "quality_errors": 0,
+      "quality_correct": 7,
+      "tool_exact_arguments": {
+        "n": 0,
+        "correct": 0
+      },
+      "tool_no_answer_text": {
+        "n": 0,
+        "correct": 0
+      },
+      "quality_with_outer_bold_ignored": 9,
+      "short": [
+        {
+          "clients": 1,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 1348,
+          "wall_s": 5.0033292030002485,
+          "aggregate_tps": 269.42060882015744,
+          "p95_ttft": 0.07638448400030029,
+          "errors": 0
+        },
+        {
+          "clients": 4,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 1348,
+          "wall_s": 2.291795111999818,
+          "aggregate_tps": 588.1852146999897,
+          "p95_ttft": 0.11613837799995963,
+          "errors": 0
+        },
+        {
+          "clients": 8,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 1348,
+          "wall_s": 1.5627417380001134,
+          "aggregate_tps": 862.586547234014,
+          "p95_ttft": 0.14391926299958868,
+          "errors": 0
+        },
+        {
+          "clients": 20,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 1348,
+          "wall_s": 1.4320045459999164,
+          "aggregate_tps": 941.33779376988,
+          "p95_ttft": 0.30175922399939736,
+          "errors": 0
+        }
+      ],
+      "retrieval": [
+        {
+          "target": 128000,
+          "prompt_tokens": 128001,
+          "validated_length": true,
+          "correct": true,
+          "strict": true,
+          "wall_s": 5.340932691000489,
+          "ttft": 5.216370025000288,
+          "error": null
+        },
+        {
+          "target": 400000,
+          "prompt_tokens": 400001,
+          "validated_length": true,
+          "correct": true,
+          "strict": true,
+          "wall_s": 19.1991429969994,
+          "ttft": 19.079605728999923,
+          "error": null
+        },
+        {
+          "target": 800000,
+          "prompt_tokens": 800001,
+          "validated_length": true,
+          "correct": true,
+          "strict": true,
+          "wall_s": 47.06049682899993,
+          "ttft": 46.91110530900005,
+          "error": null
+        }
+      ],
+      "probe_status": {
+        "probe_exit": 0,
+        "limit": 1048576
+      }
+    }
   },
   "quality_leaders": null,
   "quality_leader_rule": "Highest total on 184 completed local cases, only when both candidates completed. Equal totals remain tied. See strict tool, retrieval and latency metrics separately."

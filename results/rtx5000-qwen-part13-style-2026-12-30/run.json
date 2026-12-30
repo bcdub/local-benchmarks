@@ -25,6 +25,20 @@
     "artifact_005": {
       "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/launch.json"
     },
+    "artifact_006": {
+      "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/localsuite/quality.jsonl",
+      "count": 14
+    },
+    "artifact_007": {
+      "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/models.json"
+    },
+    "artifact_008": {
+      "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/probe.jsonl",
+      "count": 8
+    },
+    "artifact_009": {
+      "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/status.json"
+    },
     "snapshot": {
       "path": "snapshot.json",
       "index": true

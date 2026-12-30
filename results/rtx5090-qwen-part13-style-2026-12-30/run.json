@@ -39,12 +39,35 @@
       "path": "raw/part13-results/part13-01/qwen-basalt-1048576/status.json"
     },
     "artifact_009": {
-      "path": "raw/part13-results/part13-01/qwen-strata-1048576/status.json"
+      "path": "raw/part13-results/part13-01/qwen-basalt-ab-direct-auto/models.json"
     },
     "artifact_010": {
-      "path": "raw/part13-results/part13-01/qwen-strata-262144/status.json"
+      "path": "raw/part13-results/part13-01/qwen-basalt-ab-direct-auto/probe.jsonl",
+      "count": 4
     },
     "artifact_011": {
+      "path": "raw/part13-results/part13-01/qwen-basalt-ab-direct-auto/status.json"
+    },
+    "artifact_012": {
+      "path": "raw/part13-results/part13-01/qwen-basalt-ab-ram-auto/models.json"
+    },
+    "artifact_013": {
+      "path": "raw/part13-results/part13-01/qwen-basalt-ab-ram-auto/probe.jsonl",
+      "count": 4
+    },
+    "artifact_014": {
+      "path": "raw/part13-results/part13-01/qwen-basalt-ab-ram-auto/status.json"
+    },
+    "artifact_015": {
+      "path": "raw/part13-results/part13-01/qwen-basalt-ab-ram-cap64/models.json"
+    },
+    "artifact_016": {
+      "path": "raw/part13-results/part13-01/qwen-strata-1048576/status.json"
+    },
+    "artifact_017": {
+      "path": "raw/part13-results/part13-01/qwen-strata-262144/status.json"
+    },
+    "artifact_018": {
       "path": "raw/part13-results/part13-01/qwen-strata-65536/status.json"
     },
     "snapshot": {
