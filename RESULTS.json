@@ -943,7 +943,7 @@
         },
         "artifact_001": {
           "path": "raw/part13-results/part13-01/glimmer-basalt-1048576/probe.jsonl",
-          "count": 6
+          "count": 7
         },
         "snapshot": {
           "path": "snapshot.json",
@@ -1019,6 +1019,16 @@
                   "strict": true,
                   "wall_s": 16.635338063002564,
                   "ttft": 15.901865091000218,
+                  "error": null
+                },
+                {
+                  "target": 400000,
+                  "prompt_tokens": 400088,
+                  "validated_length": true,
+                  "correct": true,
+                  "strict": true,
+                  "wall_s": 103.38725340699602,
+                  "ttft": 102.33706846399582,
                   "error": null
                 }
               ]
