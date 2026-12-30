@@ -793,9 +793,9 @@
     },
     "part13-thinkingless-q4/glimmer-llamacpp-8192": {
       "quality_phase_verified": false,
-      "quality_rows": 134,
+      "quality_rows": 143,
       "quality_errors": 0,
-      "quality_correct": 132,
+      "quality_correct": 141,
       "tool_exact_arguments": {
         "n": 0,
         "correct": 0
@@ -804,7 +804,7 @@
         "n": 0,
         "correct": 0
       },
-      "quality_with_outer_bold_ignored": 132,
+      "quality_with_outer_bold_ignored": 141,
       "short": [
         {
           "clients": 1,
