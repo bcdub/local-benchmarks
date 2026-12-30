@@ -864,7 +864,7 @@
         },
         "artifact_018": {
           "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/localsuite/quality.jsonl",
-          "count": 117
+          "count": 125
         },
         "artifact_019": {
           "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/models.json"
@@ -1253,7 +1253,7 @@
             "part13-load-gated/qwen-strata-1048576": {},
             "part13-native-strata/qwen-strata-1048576": {
               "quality_phase_verified": false,
-              "quality_rows": 117,
+              "quality_rows": 125,
               "quality_errors": 0,
               "quality_correct": 43,
               "tool_exact_arguments": {
@@ -1264,7 +1264,7 @@
                 "n": 0,
                 "correct": 0
               },
-              "quality_with_outer_bold_ignored": 77,
+              "quality_with_outer_bold_ignored": 85,
               "short": [
                 {
                   "clients": 1,
