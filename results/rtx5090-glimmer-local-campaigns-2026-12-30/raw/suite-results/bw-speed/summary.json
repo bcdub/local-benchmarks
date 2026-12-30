@@ -1,0 +1,112 @@
+{
+  "model": "muse-glimmer-1.5",
+  "base": "http://127.0.0.1:8015",
+  "max_context": 262144,
+  "quality": {
+    "total": 184,
+    "correct": 179,
+    "by_group": {
+      "GSM8K": {
+        "n": 50,
+        "correct": 48
+      },
+      "BBH logical deduction": {
+        "n": 25,
+        "correct": 24
+      },
+      "BBH dates": {
+        "n": 25,
+        "correct": 25
+      },
+      "BBH Boolean": {
+        "n": 25,
+        "correct": 25
+      },
+      "IFEval subset custom grader": {
+        "n": 25,
+        "correct": 23
+      },
+      "Python code tracing": {
+        "n": 12,
+        "correct": 12
+      },
+      "Tool selection and arguments": {
+        "n": 12,
+        "correct": 12
+      },
+      "Structured extraction": {
+        "n": 10,
+        "correct": 10
+      }
+    }
+  },
+  "prefill": {
+    "512": {
+      "n": 3,
+      "correct": 0,
+      "median_ttft": 0.06149706999894988
+    },
+    "2048": {
+      "n": 3,
+      "correct": 0,
+      "median_ttft": 0.14584997900055896
+    },
+    "8192": {
+      "n": 3,
+      "correct": 0,
+      "median_ttft": 0.48929772900009993
+    },
+    "32768": {
+      "n": 3,
+      "correct": 0,
+      "median_ttft": 2.151056704999064
+    },
+    "65536": {
+      "n": 2,
+      "correct": 0,
+      "median_ttft": null
+    },
+    "131072": {
+      "n": 2,
+      "correct": 0,
+      "median_ttft": null
+    }
+  },
+  "concurrency": {
+    "1": {
+      "requests": 4,
+      "output_tokens": 1024,
+      "wall_s": 5.81,
+      "aggregate_tps": 176.18,
+      "errors": 0
+    },
+    "2": {
+      "requests": 8,
+      "output_tokens": 2048,
+      "wall_s": 6.17,
+      "aggregate_tps": 332.12,
+      "errors": 0
+    },
+    "4": {
+      "requests": 16,
+      "output_tokens": 4096,
+      "wall_s": 7.82,
+      "aggregate_tps": 523.92,
+      "errors": 0
+    },
+    "8": {
+      "requests": 32,
+      "output_tokens": 8192,
+      "wall_s": 11.97,
+      "aggregate_tps": 684.57,
+      "errors": 0
+    },
+    "16": {
+      "requests": 64,
+      "output_tokens": 16384,
+      "wall_s": 20.53,
+      "aggregate_tps": 797.94,
+      "errors": 0
+    }
+  }
+}

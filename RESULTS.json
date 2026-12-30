@@ -109,6 +109,603 @@
       }
     },
     {
+      "id": "rtx5000-glimmer-local-campaigns-2026-12-30",
+      "date": "2026-12-30",
+      "model": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+      "model_revision": "10be8b0abc62ea899ac715f7d9ad29517b203604",
+      "runtime": "vLLM, Blackwell Turbo/SGLang, and DSpark where available",
+      "hardware": "RTX PRO 5000 Blackwell 72 GiB, Ryzen 9 7950X, 30 GiB usable host RAM",
+      "protocol": "Archive snapshot of local context sweeps, suite derivatives, and KV experiments; phase, limits and success are recorded in raw artifacts. The 5000 run may still be in progress. Not the external Part 13 protocol.",
+      "artifacts": {
+        "artifact_000": {
+          "path": "raw/5000-results/glimmer-01/vllm-base-1048576/sweep-raw.jsonl",
+          "count": 19
+        },
+        "artifact_001": {
+          "path": "raw/5000-results/glimmer-01/vllm-base-1048576/sweep.jsonl",
+          "count": 20
+        },
+        "artifact_002": {
+          "path": "raw/suite/gsm.jsonl",
+          "count": 1319
+        },
+        "artifact_003": {
+          "path": "raw/suite/ife.jsonl",
+          "count": 541
+        },
+        "snapshot": {
+          "path": "snapshot.json",
+          "index": true
+        }
+      },
+      "directory": "results/rtx5000-glimmer-local-campaigns-2026-12-30",
+      "metrics": {
+        "snapshot": {
+          "snapshot_date": "2026-12-30",
+          "artifact_count": 4,
+          "incomplete_record_notes": [],
+          "suite_summaries": {},
+          "status_records": {}
+        }
+      }
+    },
+    {
+      "id": "rtx5090-glimmer-local-campaigns-2026-12-30",
+      "date": "2026-12-30",
+      "model": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+      "model_revision": "10be8b0abc62ea899ac715f7d9ad29517b203604",
+      "runtime": "vLLM, Blackwell Turbo/SGLang, and DSpark where available",
+      "hardware": "RTX 5090 32 GiB, Core Ultra 9 285K, 62 GiB usable host RAM",
+      "protocol": "Archive snapshot of local context sweeps, suite derivatives, and KV experiments; phase, limits and success are recorded in raw artifacts. The 5000 run may still be in progress. Not the external Part 13 protocol.",
+      "artifacts": {
+        "artifact_000": {
+          "path": "raw/bw-capacity-262144-raw.jsonl",
+          "count": 13
+        },
+        "artifact_001": {
+          "path": "raw/bw-capacity-262144.jsonl",
+          "count": 20
+        },
+        "artifact_002": {
+          "path": "raw/bw-speed-65536-raw.jsonl",
+          "count": 8
+        },
+        "artifact_003": {
+          "path": "raw/bw-speed-65536.jsonl",
+          "count": 15
+        },
+        "artifact_004": {
+          "path": "raw/bw-throughput-raw.jsonl",
+          "count": 7
+        },
+        "artifact_005": {
+          "path": "raw/bw-throughput.jsonl",
+          "count": 14
+        },
+        "artifact_006": {
+          "path": "raw/bw-turbo-65536-raw.jsonl",
+          "count": 8
+        },
+        "artifact_007": {
+          "path": "raw/bw-turbo-65536.jsonl",
+          "count": 15
+        },
+        "artifact_008": {
+          "path": "raw/ds-8192-b16-raw.jsonl",
+          "count": 15
+        },
+        "artifact_009": {
+          "path": "raw/ds-8192-b16.jsonl",
+          "count": 18
+        },
+        "artifact_010": {
+          "path": "raw/kv-results/kv-ab-01/vllm-gpu/raw.jsonl",
+          "count": 1
+        },
+        "artifact_011": {
+          "path": "raw/kv-results/kv-ab-01/vllm-gpu/status.json"
+        },
+        "artifact_012": {
+          "path": "raw/kv-results/kv-ab-01/vllm-gpu/summary.jsonl",
+          "count": 1
+        },
+        "artifact_013": {
+          "path": "raw/kv-results/kv-ab-02/sgl-gpu/raw.jsonl",
+          "count": 26
+        },
+        "artifact_014": {
+          "path": "raw/kv-results/kv-ab-02/sgl-gpu/status.json"
+        },
+        "artifact_015": {
+          "path": "raw/kv-results/kv-ab-02/sgl-gpu/summary.jsonl",
+          "count": 26
+        },
+        "artifact_016": {
+          "path": "raw/kv-results/kv-ab-02/sgl-host/raw.jsonl",
+          "count": 26
+        },
+        "artifact_017": {
+          "path": "raw/kv-results/kv-ab-02/sgl-host/status.json"
+        },
+        "artifact_018": {
+          "path": "raw/kv-results/kv-ab-02/sgl-host/summary.jsonl",
+          "count": 26
+        },
+        "artifact_019": {
+          "path": "raw/kv-results/kv-ab-02/vllm-fp8/raw.jsonl",
+          "count": 28
+        },
+        "artifact_020": {
+          "path": "raw/kv-results/kv-ab-02/vllm-fp8/status.json"
+        },
+        "artifact_021": {
+          "path": "raw/kv-results/kv-ab-02/vllm-fp8/summary.jsonl",
+          "count": 28
+        },
+        "artifact_022": {
+          "path": "raw/kv-results/kv-ab-02/vllm-gpu/raw.jsonl",
+          "count": 28
+        },
+        "artifact_023": {
+          "path": "raw/kv-results/kv-ab-02/vllm-gpu/status.json"
+        },
+        "artifact_024": {
+          "path": "raw/kv-results/kv-ab-02/vllm-gpu/summary.jsonl",
+          "count": 28
+        },
+        "artifact_025": {
+          "path": "raw/kv-results/kv-ab-02/vllm-host/status.json"
+        },
+        "artifact_026": {
+          "path": "raw/suite/gsm.jsonl",
+          "count": 1319
+        },
+        "artifact_027": {
+          "path": "raw/suite/ife.jsonl",
+          "count": 541
+        },
+        "artifact_028": {
+          "path": "raw/suite-results/bw-capacity/concurrency.jsonl",
+          "count": 124
+        },
+        "artifact_029": {
+          "path": "raw/suite-results/bw-capacity/prefill.jsonl",
+          "count": 16
+        },
+        "artifact_030": {
+          "path": "raw/suite-results/bw-capacity/quality.jsonl",
+          "count": 184
+        },
+        "artifact_031": {
+          "path": "raw/suite-results/bw-capacity/summary.json"
+        },
+        "artifact_032": {
+          "path": "raw/suite-results/bw-speed/concurrency.jsonl",
+          "count": 124
+        },
+        "artifact_033": {
+          "path": "raw/suite-results/bw-speed/prefill.jsonl",
+          "count": 16
+        },
+        "artifact_034": {
+          "path": "raw/suite-results/bw-speed/quality.jsonl",
+          "count": 184
+        },
+        "artifact_035": {
+          "path": "raw/suite-results/bw-speed/summary.json"
+        },
+        "artifact_036": {
+          "path": "raw/suite-results/vllm-k7/concurrency.jsonl",
+          "count": 124
+        },
+        "artifact_037": {
+          "path": "raw/suite-results/vllm-k7/prefill.jsonl",
+          "count": 16
+        },
+        "artifact_038": {
+          "path": "raw/suite-results/vllm-k7/quality.jsonl",
+          "count": 184
+        },
+        "artifact_039": {
+          "path": "raw/suite-results/vllm-k7/summary.json"
+        },
+        "artifact_040": {
+          "path": "raw/text-throughput-raw.jsonl",
+          "count": 7
+        },
+        "artifact_041": {
+          "path": "raw/text-throughput.jsonl",
+          "count": 14
+        },
+        "artifact_042": {
+          "path": "raw/vllm-base-262144-raw.jsonl",
+          "count": 41
+        },
+        "artifact_043": {
+          "path": "raw/vllm-base-262144.jsonl",
+          "count": 48
+        },
+        "artifact_044": {
+          "path": "raw/vllm-k7-262144-raw.jsonl",
+          "count": 33
+        },
+        "artifact_045": {
+          "path": "raw/vllm-k7-262144.jsonl",
+          "count": 40
+        },
+        "snapshot": {
+          "path": "snapshot.json",
+          "index": true
+        }
+      },
+      "directory": "results/rtx5090-glimmer-local-campaigns-2026-12-30",
+      "metrics": {
+        "snapshot": {
+          "snapshot_date": "2026-12-30",
+          "artifact_count": 46,
+          "incomplete_record_notes": [],
+          "suite_summaries": {
+            "suite-results/bw-capacity/summary.json": {
+              "model": "muse-glimmer-1.5",
+              "base": "http://127.0.0.1:8015",
+              "max_context": 262144,
+              "quality": {
+                "total": 184,
+                "correct": 177,
+                "by_group": {
+                  "GSM8K": {
+                    "n": 50,
+                    "correct": 46
+                  },
+                  "BBH logical deduction": {
+                    "n": 25,
+                    "correct": 25
+                  },
+                  "BBH dates": {
+                    "n": 25,
+                    "correct": 25
+                  },
+                  "BBH Boolean": {
+                    "n": 25,
+                    "correct": 25
+                  },
+                  "IFEval subset custom grader": {
+                    "n": 25,
+                    "correct": 22
+                  },
+                  "Python code tracing": {
+                    "n": 12,
+                    "correct": 12
+                  },
+                  "Tool selection and arguments": {
+                    "n": 12,
+                    "correct": 12
+                  },
+                  "Structured extraction": {
+                    "n": 10,
+                    "correct": 10
+                  }
+                }
+              },
+              "prefill": {
+                "512": {
+                  "n": 3,
+                  "correct": 0,
+                  "median_ttft": 0.06146904599881964
+                },
+                "2048": {
+                  "n": 3,
+                  "correct": 0,
+                  "median_ttft": 0.15373912600080075
+                },
+                "8192": {
+                  "n": 3,
+                  "correct": 0,
+                  "median_ttft": 0.5252150489995984
+                },
+                "32768": {
+                  "n": 3,
+                  "correct": 0,
+                  "median_ttft": 2.4776621500004694
+                },
+                "65536": {
+                  "n": 2,
+                  "correct": 0,
+                  "median_ttft": null
+                },
+                "131072": {
+                  "n": 2,
+                  "correct": 0,
+                  "median_ttft": null
+                }
+              },
+              "concurrency": {
+                "1": {
+                  "requests": 4,
+                  "output_tokens": 1024,
+                  "wall_s": 5.9,
+                  "aggregate_tps": 173.65,
+                  "errors": 0
+                },
+                "2": {
+                  "requests": 8,
+                  "output_tokens": 2048,
+                  "wall_s": 6.32,
+                  "aggregate_tps": 323.88,
+                  "errors": 0
+                },
+                "4": {
+                  "requests": 16,
+                  "output_tokens": 4096,
+                  "wall_s": 8.15,
+                  "aggregate_tps": 502.75,
+                  "errors": 0
+                },
+                "8": {
+                  "requests": 32,
+                  "output_tokens": 8192,
+                  "wall_s": 11.73,
+                  "aggregate_tps": 698.23,
+                  "errors": 0
+                },
+                "16": {
+                  "requests": 64,
+                  "output_tokens": 16384,
+                  "wall_s": 16.83,
+                  "aggregate_tps": 973.66,
+                  "errors": 0
+                }
+              }
+            },
+            "suite-results/bw-speed/summary.json": {
+              "model": "muse-glimmer-1.5",
+              "base": "http://127.0.0.1:8015",
+              "max_context": 262144,
+              "quality": {
+                "total": 184,
+                "correct": 179,
+                "by_group": {
+                  "GSM8K": {
+                    "n": 50,
+                    "correct": 48
+                  },
+                  "BBH logical deduction": {
+                    "n": 25,
+                    "correct": 24
+                  },
+                  "BBH dates": {
+                    "n": 25,
+                    "correct": 25
+                  },
+                  "BBH Boolean": {
+                    "n": 25,
+                    "correct": 25
+                  },
+                  "IFEval subset custom grader": {
+                    "n": 25,
+                    "correct": 23
+                  },
+                  "Python code tracing": {
+                    "n": 12,
+                    "correct": 12
+                  },
+                  "Tool selection and arguments": {
+                    "n": 12,
+                    "correct": 12
+                  },
+                  "Structured extraction": {
+                    "n": 10,
+                    "correct": 10
+                  }
+                }
+              },
+              "prefill": {
+                "512": {
+                  "n": 3,
+                  "correct": 0,
+                  "median_ttft": 0.06149706999894988
+                },
+                "2048": {
+                  "n": 3,
+                  "correct": 0,
+                  "median_ttft": 0.14584997900055896
+                },
+                "8192": {
+                  "n": 3,
+                  "correct": 0,
+                  "median_ttft": 0.48929772900009993
+                },
+                "32768": {
+                  "n": 3,
+                  "correct": 0,
+                  "median_ttft": 2.151056704999064
+                },
+                "65536": {
+                  "n": 2,
+                  "correct": 0,
+                  "median_ttft": null
+                },
+                "131072": {
+                  "n": 2,
+                  "correct": 0,
+                  "median_ttft": null
+                }
+              },
+              "concurrency": {
+                "1": {
+                  "requests": 4,
+                  "output_tokens": 1024,
+                  "wall_s": 5.81,
+                  "aggregate_tps": 176.18,
+                  "errors": 0
+                },
+                "2": {
+                  "requests": 8,
+                  "output_tokens": 2048,
+                  "wall_s": 6.17,
+                  "aggregate_tps": 332.12,
+                  "errors": 0
+                },
+                "4": {
+                  "requests": 16,
+                  "output_tokens": 4096,
+                  "wall_s": 7.82,
+                  "aggregate_tps": 523.92,
+                  "errors": 0
+                },
+                "8": {
+                  "requests": 32,
+                  "output_tokens": 8192,
+                  "wall_s": 11.97,
+                  "aggregate_tps": 684.57,
+                  "errors": 0
+                },
+                "16": {
+                  "requests": 64,
+                  "output_tokens": 16384,
+                  "wall_s": 20.53,
+                  "aggregate_tps": 797.94,
+                  "errors": 0
+                }
+              }
+            },
+            "suite-results/vllm-k7/summary.json": {
+              "model": "muse-glimmer-1.5",
+              "base": "http://127.0.0.1:8015",
+              "max_context": 262144,
+              "quality": {
+                "total": 184,
+                "correct": 5,
+                "by_group": {
+                  "GSM8K": {
+                    "n": 50,
+                    "correct": 0
+                  },
+                  "BBH logical deduction": {
+                    "n": 25,
+                    "correct": 0
+                  },
+                  "BBH dates": {
+                    "n": 25,
+                    "correct": 0
+                  },
+                  "BBH Boolean": {
+                    "n": 25,
+                    "correct": 0
+                  },
+                  "IFEval subset custom grader": {
+                    "n": 25,
+                    "correct": 5
+                  },
+                  "Python code tracing": {
+                    "n": 12,
+                    "correct": 0
+                  },
+                  "Tool selection and arguments": {
+                    "n": 12,
+                    "correct": 0
+                  },
+                  "Structured extraction": {
+                    "n": 10,
+                    "correct": 0
+                  }
+                }
+              },
+              "prefill": {
+                "512": {
+                  "n": 3,
+                  "correct": 0,
+                  "median_ttft": 0.0768070699996315
+                },
+                "2048": {
+                  "n": 3,
+                  "correct": 0,
+                  "median_ttft": 0.20212565399924642
+                },
+                "8192": {
+                  "n": 3,
+                  "correct": 0,
+                  "median_ttft": 0.7853088470001239
+                },
+                "32768": {
+                  "n": 3,
+                  "correct": 0,
+                  "median_ttft": 3.5723598179993132
+                },
+                "65536": {
+                  "n": 2,
+                  "correct": 0,
+                  "median_ttft": 8.377387504999206
+                },
+                "131072": {
+                  "n": 2,
+                  "correct": 0,
+                  "median_ttft": 21.754198861999612
+                }
+              },
+              "concurrency": {
+                "1": {
+                  "requests": 4,
+                  "output_tokens": 1024,
+                  "wall_s": 7.09,
+                  "aggregate_tps": 144.45,
+                  "errors": 0
+                },
+                "2": {
+                  "requests": 8,
+                  "output_tokens": 2048,
+                  "wall_s": 7.82,
+                  "aggregate_tps": 261.98,
+                  "errors": 0
+                },
+                "4": {
+                  "requests": 16,
+                  "output_tokens": 4096,
+                  "wall_s": 9.28,
+                  "aggregate_tps": 441.22,
+                  "errors": 0
+                },
+                "8": {
+                  "requests": 32,
+                  "output_tokens": 8192,
+                  "wall_s": 12.7,
+                  "aggregate_tps": 645.19,
+                  "errors": 0
+                },
+                "16": {
+                  "requests": 64,
+                  "output_tokens": 16384,
+                  "wall_s": 19.33,
+                  "aggregate_tps": 847.57,
+                  "errors": 0
+                }
+              }
+            }
+          },
+          "status_records": {
+            "kv-results/kv-ab-01/vllm-gpu/status.json": {
+              "code": 99
+            },
+            "kv-results/kv-ab-02/sgl-gpu/status.json": {
+              "code": 0
+            },
+            "kv-results/kv-ab-02/sgl-host/status.json": {
+              "code": 0
+            },
+            "kv-results/kv-ab-02/vllm-fp8/status.json": {
+              "code": 0
+            },
+            "kv-results/kv-ab-02/vllm-gpu/status.json": {
+              "code": 0
+            },
+            "kv-results/kv-ab-02/vllm-host/status.json": {
+              "code": 99
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "deepseek-v41-2.7bpw-rudy-battery-2026-12-11",
       "date": "2026-12-11",
       "model": "beamster/DeepSeek-V4.1-Flash-1017-Sushi-STQ-2.7bpw",

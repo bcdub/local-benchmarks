@@ -1,0 +1,31 @@
+{
+  "id": "rtx5000-glimmer-local-campaigns-2026-12-30",
+  "date": "2026-12-30",
+  "model": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+  "model_revision": "10be8b0abc62ea899ac715f7d9ad29517b203604",
+  "runtime": "vLLM, Blackwell Turbo/SGLang, and DSpark where available",
+  "hardware": "RTX PRO 5000 Blackwell 72 GiB, Ryzen 9 7950X, 30 GiB usable host RAM",
+  "protocol": "Archive snapshot of local context sweeps, suite derivatives, and KV experiments; phase, limits and success are recorded in raw artifacts. The 5000 run may still be in progress. Not the external Part 13 protocol.",
+  "artifacts": {
+    "artifact_000": {
+      "path": "raw/5000-results/glimmer-01/vllm-base-1048576/sweep-raw.jsonl",
+      "count": 19
+    },
+    "artifact_001": {
+      "path": "raw/5000-results/glimmer-01/vllm-base-1048576/sweep.jsonl",
+      "count": 20
+    },
+    "artifact_002": {
+      "path": "raw/suite/gsm.jsonl",
+      "count": 1319
+    },
+    "artifact_003": {
+      "path": "raw/suite/ife.jsonl",
+      "count": 541
+    },
+    "snapshot": {
+      "path": "snapshot.json",
+      "index": true
+    }
+  }
+}

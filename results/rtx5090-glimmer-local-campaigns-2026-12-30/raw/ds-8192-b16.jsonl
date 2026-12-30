@@ -1,0 +1,18 @@
+{"host": "rtx5090", "engine": "ds-8192-b16", "at": 1798529782.2508376, "limit": 8192, "smoke": {"finish_reason": "stop", "index": 0, "text": " 4"}}
+{"host": "rtx5090", "engine": "ds-8192-b16", "at": 1798529789.2724683, "context": 8192, "clients": 1, "rep": 0, "valid": 1, "overlap": 1, "output_tps": 73.34, "ttft95": 1.221, "metrics": {}, "samples": 58, "error": null}
+{"host": "rtx5090", "engine": "ds-8192-b16", "at": 1798529792.423216, "context": 8192, "clients": 1, "rep": 1, "valid": 1, "overlap": 1, "output_tps": 168.44, "ttft95": 0.976, "metrics": {}, "samples": 26, "error": null}
+{"host": "rtx5090", "engine": "ds-8192-b16", "at": 1798529796.7897604, "context": 8192, "clients": 2, "rep": 0, "valid": 2, "overlap": 2, "output_tps": 241.09, "ttft95": 1.747, "metrics": {}, "samples": 36, "error": null}
+{"host": "rtx5090", "engine": "ds-8192-b16", "at": 1798529804.5464804, "context": 8192, "clients": 2, "rep": 1, "valid": 2, "overlap": 2, "output_tps": 133.15, "ttft95": 1.769, "metrics": {}, "samples": 64, "error": null}
+{"host": "rtx5090", "engine": "ds-8192-b16", "at": 1798529814.2328298, "context": 8192, "clients": 4, "rep": 0, "valid": 4, "overlap": 4, "output_tps": 212.54, "ttft95": 3.087, "metrics": {}, "samples": 80, "error": null}
+{"host": "rtx5090", "engine": "ds-8192-b16", "at": 1798529823.5501332, "context": 8192, "clients": 4, "rep": 1, "valid": 4, "overlap": 4, "output_tps": 222.41, "ttft95": 3.011, "metrics": {}, "samples": 77, "error": null}
+{"host": "rtx5090", "engine": "ds-8192-b16", "at": 1798529837.147181, "context": 8192, "clients": 8, "rep": 0, "valid": 8, "overlap": 8, "output_tps": 303.28, "ttft95": 5.434, "metrics": {}, "samples": 112, "error": null}
+{"host": "rtx5090", "engine": "ds-8192-b16", "at": 1798529849.6396878, "context": 8192, "clients": 8, "rep": 1, "valid": 8, "overlap": 8, "output_tps": 328.59, "ttft95": 5.446, "metrics": {}, "samples": 103, "error": null}
+{"host": "rtx5090", "engine": "ds-8192-b16", "at": 1798529869.8915062, "context": 8192, "clients": 16, "rep": 0, "valid": 16, "overlap": 16, "output_tps": 405.74, "ttft95": 9.576, "metrics": {}, "samples": 167, "error": null}
+{"host": "rtx5090", "engine": "ds-8192-b16", "at": 1798529889.1776035, "context": 8192, "clients": 16, "rep": 1, "valid": 16, "overlap": 16, "output_tps": 427.48, "ttft95": 9.575, "metrics": {}, "samples": 159, "error": null}
+{"host": "rtx5090", "engine": "ds-8192-b16", "at": 1798529921.1538537, "context": 8192, "clients": 32, "rep": 0, "valid": 32, "overlap": 16, "output_tps": 514.23, "ttft95": 29.32, "metrics": {}, "samples": 263, "error": null}
+{"host": "rtx5090", "engine": "ds-8192-b16", "at": 1798529949.5779822, "context": 8192, "clients": 24, "rep": 0, "valid": 24, "overlap": 16, "output_tps": 434.03, "ttft95": 19.894, "metrics": {}, "samples": 234, "error": null}
+{"host": "rtx5090", "engine": "ds-8192-b16", "at": 1798529973.948281, "context": 8192, "clients": 20, "rep": 0, "valid": 20, "overlap": 16, "output_tps": 422.66, "ttft95": 16.93, "metrics": {}, "samples": 201, "error": null}
+{"host": "rtx5090", "engine": "ds-8192-b16", "at": 1798529997.5900488, "context": 8192, "clients": 18, "rep": 0, "valid": 18, "overlap": 16, "output_tps": 392.37, "ttft95": 15.649, "metrics": {}, "samples": 195, "error": null}
+{"host": "rtx5090", "engine": "ds-8192-b16", "at": 1798530019.7832, "context": 8192, "clients": 17, "rep": 0, "valid": 17, "overlap": 16, "output_tps": 394.3, "ttft95": 15.68, "metrics": {}, "samples": 183, "error": null}
+{"host": "rtx5090", "engine": "ds-8192-b16", "at": 1798530019.7834606, "context": 8192, "confirmed_overlap": 16, "first_failed": 17}
+{"host": "rtx5090", "engine": "ds-8192-b16", "at": 1798530019.7835698, "done": true}

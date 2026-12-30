@@ -1,0 +1,14 @@
+{"host": "rtx5090", "engine": "bw-throughput", "at": 1798524479.2705646, "limit": 40960, "smoke": {"index": 0, "text": " 4", "logprobs": null, "finish_reason": "stop", "matched_stop": "\n"}}
+{"host": "rtx5090", "engine": "bw-throughput", "at": 1798524480.6549377, "context": 8192, "clients": 1, "rep": 0, "valid": 1, "overlap": 1, "output_tps": 378.74, "ttft95": 0.417, "metrics": {"num_running_reqs": 1.0, "num_queue_reqs": 0, "token_usage": 0.37}, "samples": 11, "error": null}
+{"host": "rtx5090", "engine": "bw-throughput", "at": 1798524482.0339797, "context": 8192, "clients": 1, "rep": 1, "valid": 1, "overlap": 1, "output_tps": 387.63, "ttft95": 0.415, "metrics": {"num_running_reqs": 1.0, "num_queue_reqs": 0, "token_usage": 0.37}, "samples": 11, "error": null}
+{"host": "rtx5090", "engine": "bw-throughput", "at": 1798524484.046399, "context": 8192, "clients": 2, "rep": 0, "valid": 2, "overlap": 2, "output_tps": 529.28, "ttft95": 0.921, "metrics": {"num_running_reqs": 2.0, "num_queue_reqs": 1.0, "token_usage": 0.69}, "samples": 16, "error": null}
+{"host": "rtx5090", "engine": "bw-throughput", "at": 1798524485.929591, "context": 8192, "clients": 2, "rep": 1, "valid": 2, "overlap": 2, "output_tps": 577.05, "ttft95": 0.834, "metrics": {"num_running_reqs": 2.0, "num_queue_reqs": 1.0, "token_usage": 0.7}, "samples": 15, "error": null}
+{"host": "rtx5090", "engine": "bw-throughput", "at": 1798524490.3302414, "context": 8192, "clients": 4, "rep": 0, "valid": 4, "overlap": 3, "output_tps": 479.1, "ttft95": 2.707, "metrics": {"num_running_reqs": 3.0, "num_queue_reqs": 3.0, "token_usage": 0.96}, "samples": 35, "error": null}
+{"host": "rtx5090", "engine": "bw-throughput", "at": 1798524492.7178757, "context": 8192, "clients": 3, "rep": 0, "valid": 3, "overlap": 3, "output_tps": 669.1, "ttft95": 1.259, "metrics": {"num_running_reqs": 3.0, "num_queue_reqs": 2.0, "token_usage": 0.96}, "samples": 19, "error": null}
+{"host": "rtx5090", "engine": "bw-throughput", "at": 1798524494.9766488, "context": 8192, "clients": 3, "rep": 1, "valid": 3, "overlap": 3, "output_tps": 682.03, "ttft95": 1.252, "metrics": {"num_running_reqs": 3.0, "num_queue_reqs": 2.0, "token_usage": 0.96}, "samples": 18, "error": null}
+{"host": "rtx5090", "engine": "bw-throughput", "at": 1798524494.9767067, "context": 8192, "confirmed_overlap": 3, "first_failed": 4}
+{"host": "rtx5090", "engine": "bw-throughput", "at": 1798524494.976723, "context": 65536, "status": "above configured limit"}
+{"host": "rtx5090", "engine": "bw-throughput", "at": 1798524494.9767334, "context": 262144, "status": "above configured limit"}
+{"host": "rtx5090", "engine": "bw-throughput", "at": 1798524494.9767425, "context": 524288, "status": "above configured limit"}
+{"host": "rtx5090", "engine": "bw-throughput", "at": 1798524494.976751, "context": 1048576, "status": "above configured limit"}
+{"host": "rtx5090", "engine": "bw-throughput", "at": 1798524494.97676, "done": true}
