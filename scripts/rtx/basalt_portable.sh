@@ -62,8 +62,8 @@ for count in "${caps[@]}"; do
  "${D[@]}" run -d --pull never --name "$name" --gpus device=0 --shm-size=4g --ulimit memlock=-1:-1 --user "$(id -u):$(id -g)" -e "HOME=$base/basalt-home" -v "$base:$base" -w "$project" -p "127.0.0.1:$port:8080" --entrypoint "$b" "$image" "${args[@]}"
  owned=1
  ok=0
- for ((i=0;i<120;i++)); do
-  if curl -fsS --max-time 4 "$endpoint/models" > "$dir/models.json" 2>/dev/null && grep -q "$model" "$dir/models.json"; then ok=1; break; fi
+ for ((i=0;i<240;i++)); do
+  if curl -fsS --max-time 4 "${endpoint%/v1}/health" 2>/dev/null | "$py" -c 'import json,sys; sys.exit(not (json.load(sys.stdin).get("loaded") is True))' 2>/dev/null && curl -fsS --max-time 4 "$endpoint/models" > "$dir/models.json" 2>/dev/null && grep -q "$model" "$dir/models.json"; then ok=1; break; fi
   if ! "${D[@]}" inspect -f '{{.State.Running}}' "$name" | grep -qx true; then break; fi
   sleep 5
  done
@@ -73,7 +73,8 @@ for count in "${caps[@]}"; do
   cleanup_engine
   if [[ ${1:-} == high-concurrency ]]; then continue; else exit 3; fi
  fi
- if ! timeout 180 "$py" "$root/part13-probe.py" "${endpoint%/v1}" "$dir" "$context" --smoke; then
+ if ! timeout 180 "$py" "$root/part13-probe.py" "${endpoint%/v1}" "$dir" "$context" --smoke > "$dir/smoke.log" 2>&1; then
+  "${D[@]}" logs --tail 50 "$name" > "$dir/startup.log" 2>&1 || :
   printf '{"outcome":"smoke failed"}\n' > "$dir/status.json"
   cleanup_engine
   if [[ ${1:-} == high-concurrency ]]; then continue; else exit 4; fi

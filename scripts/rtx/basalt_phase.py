@@ -56,11 +56,13 @@ def measure(url, cap, peak_width, out, model='glimmer'):
                 native = [r for r in m['requests'] if r['id'] not in baseline]
                 if len(native) == width: break
                 time.sleep(.2)
-            reads = [r['prompt_tokens']-r['reused'] for r in native if all(isinstance(r.get(k),int) for k in ('prompt_tokens','reused'))]
-            usable = len(reads)==len(native)==width
             dec = [r['decode_tok_s'] for r in native if isinstance(r.get('decode_tok_s'),(int,float)) and r['decode_tok_s']>0]
             pr = [(r['prompt_tokens']-r['reused'])*1000/r['prompt_ms'] for r in native if isinstance(r.get('prompt_ms'),(int,float)) and r['prompt_ms']>0 and all(isinstance(r.get(k),int) for k in ('prompt_tokens','reused'))]
-            outs = [r['usage'].get('completion_tokens') for _,_,r,_ in rs]
+            usage = [r['usage'] for _,_,r,_ in rs]
+            pairs = [(u.get('prompt_tokens'), (u.get('prompt_tokens_details') or {}).get('cached_tokens')) for u in usage]
+            reads = [n-c for n,c in pairs if isinstance(n,int) and isinstance(c,int) and 0 <= c <= n]
+            usable = len(reads)==width
+            outs = [u.get('completion_tokens') for u in usage]
             firsts = [t+r['first'] for t,_,r,_ in rs]
             fully_metered = all(isinstance(n,int) for n in outs)
             decode_span = max(e for _,e,_,_ in rs)-min(firsts)
