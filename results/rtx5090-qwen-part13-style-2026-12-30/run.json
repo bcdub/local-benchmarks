@@ -91,7 +91,7 @@
     },
     "artifact_025": {
       "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/localsuite/concurrency.jsonl",
-      "count": 114
+      "count": 124
     },
     "artifact_026": {
       "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/localsuite/prefill.jsonl",
@@ -102,40 +102,46 @@
       "count": 184
     },
     "artifact_028": {
-      "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/models.json"
+      "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/localsuite/status.json"
     },
     "artifact_029": {
+      "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/localsuite/summary.json"
+    },
+    "artifact_030": {
+      "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/models.json"
+    },
+    "artifact_031": {
       "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/probe.jsonl",
       "count": 8
     },
-    "artifact_030": {
+    "artifact_032": {
       "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/status.json"
     },
-    "artifact_031": {
+    "artifact_033": {
       "path": "raw/part13-results/part13-strata-validation/qwen-strata-1048576/diagnosis.json"
     },
-    "artifact_032": {
+    "artifact_034": {
       "path": "raw/part13-results/part13-strata-validation/qwen-strata-1048576/launch.json"
     },
-    "artifact_033": {
+    "artifact_035": {
       "path": "raw/part13-results/part13-strata-validation/qwen-strata-1048576/status.json"
     },
-    "artifact_034": {
+    "artifact_036": {
       "path": "raw/part13-results/part13-strata-validation/qwen-strata-262144/diagnosis.json"
     },
-    "artifact_035": {
+    "artifact_037": {
       "path": "raw/part13-results/part13-strata-validation/qwen-strata-262144/launch.json"
     },
-    "artifact_036": {
+    "artifact_038": {
       "path": "raw/part13-results/part13-strata-validation/qwen-strata-262144/status.json"
     },
-    "artifact_037": {
+    "artifact_039": {
       "path": "raw/part13-results/part13-strata-validation/qwen-strata-65536/diagnosis.json"
     },
-    "artifact_038": {
+    "artifact_040": {
       "path": "raw/part13-results/part13-strata-validation/qwen-strata-65536/launch.json"
     },
-    "artifact_039": {
+    "artifact_041": {
       "path": "raw/part13-results/part13-strata-validation/qwen-strata-65536/status.json"
     },
     "snapshot": {

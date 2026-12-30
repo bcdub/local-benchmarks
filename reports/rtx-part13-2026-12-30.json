@@ -40,7 +40,7 @@
         },
         "strata": {
           "run": "part13-native-strata/qwen-strata-1048576",
-          "state": "quality phase complete",
+          "state": "complete",
           "strict_quality": 100,
           "outer_bold_ignored": 142,
           "quality_request_errors": 0,
@@ -213,6 +213,11 @@
               "correct": true,
               "prompt_tokens": 400088,
               "wall_s": 126.23759680500007
+            },
+            "800000": {
+              "correct": true,
+              "prompt_tokens": 800088,
+              "wall_s": 429.81216485299956
             }
           }
         },

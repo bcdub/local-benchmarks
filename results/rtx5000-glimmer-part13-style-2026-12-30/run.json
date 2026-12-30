@@ -11,11 +11,18 @@
       "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/launch.json"
     },
     "artifact_001": {
-      "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/models.json"
+      "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/localsuite/quality.jsonl",
+      "count": 14
     },
     "artifact_002": {
+      "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/models.json"
+    },
+    "artifact_003": {
       "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/probe.jsonl",
-      "count": 7
+      "count": 8
+    },
+    "artifact_004": {
+      "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/status.json"
     },
     "snapshot": {
       "path": "snapshot.json",

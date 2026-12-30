@@ -1,11 +1,29 @@
 {
   "snapshot_date": "2026-12-30",
-  "artifact_count": 3,
+  "artifact_count": 5,
   "incomplete_record_notes": [],
   "suite_summaries": {},
-  "status_records": {},
+  "status_records": {
+    "part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/status.json": {
+      "probe_exit": 0,
+      "limit": 1048576
+    }
+  },
   "candidate_metrics": {
     "part13-glimmer-basalt/glimmer-basalt-1048576": {
+      "quality_phase_verified": false,
+      "quality_rows": 14,
+      "quality_errors": 0,
+      "quality_correct": 14,
+      "tool_exact_arguments": {
+        "n": 0,
+        "correct": 0
+      },
+      "tool_no_answer_text": {
+        "n": 0,
+        "correct": 0
+      },
+      "quality_with_outer_bold_ignored": 14,
       "short": [
         {
           "clients": 1,
@@ -76,8 +94,22 @@
           "wall_s": 126.23759680500007,
           "ttft": 124.91040002600039,
           "error": null
+        },
+        {
+          "target": 800000,
+          "prompt_tokens": 800088,
+          "validated_length": true,
+          "correct": true,
+          "strict": true,
+          "wall_s": 429.81216485299956,
+          "ttft": 427.6334108909996,
+          "error": null
         }
-      ]
+      ],
+      "probe_status": {
+        "probe_exit": 0,
+        "limit": 1048576
+      }
     }
   },
   "qwen_placement_controls": {},
