@@ -321,7 +321,11 @@
           "strict": true,
           "wall_s": 5.340932691000489,
           "ttft": 5.216370025000288,
-          "error": null
+          "error": null,
+          "finish": "stop",
+          "visible_answer": true,
+          "reasoning_tokens": 75,
+          "output_cap": 512
         },
         {
           "target": 400000,
@@ -331,7 +335,11 @@
           "strict": true,
           "wall_s": 19.1991429969994,
           "ttft": 19.079605728999923,
-          "error": null
+          "error": null,
+          "finish": "stop",
+          "visible_answer": true,
+          "reasoning_tokens": 75,
+          "output_cap": 512
         },
         {
           "target": 800000,
@@ -341,7 +349,11 @@
           "strict": true,
           "wall_s": 47.06049682899993,
           "ttft": 46.91110530900005,
-          "error": null
+          "error": null,
+          "finish": "stop",
+          "visible_answer": true,
+          "reasoning_tokens": 75,
+          "output_cap": 512
         }
       ],
       "probe_status": {

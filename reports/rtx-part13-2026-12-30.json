@@ -31,17 +31,29 @@
             "128000": {
               "correct": true,
               "prompt_tokens": 128001,
-              "wall_s": 3.7292132300062804
+              "wall_s": 3.7292132300062804,
+              "output_cap": 512,
+              "finish": "stop",
+              "visible_answer": true,
+              "reasoning_tokens": 75
             },
             "400000": {
               "correct": true,
               "prompt_tokens": 400001,
-              "wall_s": 13.303004925997811
+              "wall_s": 13.303004925997811,
+              "output_cap": 512,
+              "finish": "stop",
+              "visible_answer": true,
+              "reasoning_tokens": 75
             },
             "800000": {
               "correct": true,
               "prompt_tokens": 800001,
-              "wall_s": 34.6004965500033
+              "wall_s": 34.6004965500033,
+              "output_cap": 512,
+              "finish": "stop",
+              "visible_answer": true,
+              "reasoning_tokens": 75
             }
           }
         },
@@ -68,17 +80,29 @@
             "128000": {
               "correct": true,
               "prompt_tokens": 128001,
-              "wall_s": 47.855587141006254
+              "wall_s": 47.855587141006254,
+              "output_cap": 512,
+              "finish": "stop",
+              "visible_answer": true,
+              "reasoning_tokens": 76
             },
             "400000": {
               "correct": true,
               "prompt_tokens": 400001,
-              "wall_s": 152.205981445004
+              "wall_s": 152.205981445004,
+              "output_cap": 512,
+              "finish": "stop",
+              "visible_answer": true,
+              "reasoning_tokens": 75
             },
             "800000": {
               "correct": true,
               "prompt_tokens": 800001,
-              "wall_s": 322.34808560900274
+              "wall_s": 322.34808560900274,
+              "output_cap": 512,
+              "finish": "stop",
+              "visible_answer": true,
+              "reasoning_tokens": 75
             }
           }
         }
@@ -134,17 +158,29 @@
             "128000": {
               "correct": true,
               "prompt_tokens": 128088,
-              "wall_s": 16.635338063002564
+              "wall_s": 16.635338063002564,
+              "output_cap": 512,
+              "finish": "stop",
+              "visible_answer": true,
+              "reasoning_tokens": 250
             },
             "400000": {
               "correct": true,
               "prompt_tokens": 400088,
-              "wall_s": 103.38725340699602
+              "wall_s": 103.38725340699602,
+              "output_cap": 512,
+              "finish": "stop",
+              "visible_answer": true,
+              "reasoning_tokens": 250
             },
             "800000": {
               "correct": true,
               "prompt_tokens": 800088,
-              "wall_s": 360.2714337250072
+              "wall_s": 360.2714337250072,
+              "output_cap": 512,
+              "finish": "stop",
+              "visible_answer": true,
+              "reasoning_tokens": 250
             }
           }
         },
@@ -162,7 +198,17 @@
           "short_20_output_tps": 464.38327110407516,
           "short_20_p95_ttft": 1.0443926870066207,
           "wide_16_work_validation": null,
-          "retrieval": {}
+          "retrieval": {
+            "128000": {
+              "correct": false,
+              "prompt_tokens": 128077,
+              "wall_s": 133.2305281900044,
+              "output_cap": 512,
+              "finish": "length",
+              "visible_answer": false,
+              "reasoning_tokens": 509
+            }
+          }
         }
       },
       "leaders": {
@@ -201,17 +247,29 @@
             "128000": {
               "correct": true,
               "prompt_tokens": 128001,
-              "wall_s": 5.340932691000489
+              "wall_s": 5.340932691000489,
+              "output_cap": 512,
+              "finish": "stop",
+              "visible_answer": true,
+              "reasoning_tokens": 75
             },
             "400000": {
               "correct": true,
               "prompt_tokens": 400001,
-              "wall_s": 19.1991429969994
+              "wall_s": 19.1991429969994,
+              "output_cap": 512,
+              "finish": "stop",
+              "visible_answer": true,
+              "reasoning_tokens": 75
             },
             "800000": {
               "correct": true,
               "prompt_tokens": 800001,
-              "wall_s": 47.06049682899993
+              "wall_s": 47.06049682899993,
+              "output_cap": 512,
+              "finish": "stop",
+              "visible_answer": true,
+              "reasoning_tokens": 75
             }
           }
         },
@@ -233,12 +291,12 @@
       "engines": {
         "basalt": {
           "run": "part13-glimmer-basalt/glimmer-basalt-1048576",
-          "state": "in progress or incomplete",
-          "strict_quality": null,
-          "quality_fixture_sha256": null,
-          "outer_bold_ignored": null,
-          "quality_request_errors": null,
-          "tool_only_correct": null,
+          "state": "quality phase complete",
+          "strict_quality": 179,
+          "quality_fixture_sha256": "8fc723eedd156e1360c01684d652659c33a993c37e2b2188156847393b355320",
+          "outer_bold_ignored": 179,
+          "quality_request_errors": 0,
+          "tool_only_correct": 0,
           "short_20_correct": 80,
           "short_20_cases": 80,
           "short_20_wall_s": 8.438218127000255,
@@ -249,17 +307,29 @@
             "128000": {
               "correct": true,
               "prompt_tokens": 128088,
-              "wall_s": 21.15298434000033
+              "wall_s": 21.15298434000033,
+              "output_cap": 512,
+              "finish": "stop",
+              "visible_answer": true,
+              "reasoning_tokens": 250
             },
             "400000": {
               "correct": true,
               "prompt_tokens": 400088,
-              "wall_s": 126.23759680500007
+              "wall_s": 126.23759680500007,
+              "output_cap": 512,
+              "finish": "stop",
+              "visible_answer": true,
+              "reasoning_tokens": 250
             },
             "800000": {
               "correct": true,
               "prompt_tokens": 800088,
-              "wall_s": 429.81216485299956
+              "wall_s": 429.81216485299956,
+              "output_cap": 512,
+              "finish": "stop",
+              "visible_answer": true,
+              "reasoning_tokens": 250
             }
           }
         },

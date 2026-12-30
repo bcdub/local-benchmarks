@@ -465,7 +465,11 @@
           "strict": true,
           "wall_s": 3.7292132300062804,
           "ttft": 3.6308628960105125,
-          "error": null
+          "error": null,
+          "finish": "stop",
+          "visible_answer": true,
+          "reasoning_tokens": 75,
+          "output_cap": 512
         },
         {
           "target": 400000,
@@ -475,7 +479,11 @@
           "strict": true,
           "wall_s": 13.303004925997811,
           "ttft": 13.20783191199007,
-          "error": null
+          "error": null,
+          "finish": "stop",
+          "visible_answer": true,
+          "reasoning_tokens": 75,
+          "output_cap": 512
         },
         {
           "target": 800000,
@@ -485,7 +493,11 @@
           "strict": true,
           "wall_s": 34.6004965500033,
           "ttft": 34.469178533006925,
-          "error": null
+          "error": null,
+          "finish": "stop",
+          "visible_answer": true,
+          "reasoning_tokens": 75,
+          "output_cap": 512
         }
       ],
       "probe_status": {
@@ -695,7 +707,11 @@
           "strict": true,
           "wall_s": 47.855587141006254,
           "ttft": 47.24603199500416,
-          "error": null
+          "error": null,
+          "finish": "stop",
+          "visible_answer": true,
+          "reasoning_tokens": 76,
+          "output_cap": 512
         },
         {
           "target": 400000,
@@ -705,7 +721,11 @@
           "strict": true,
           "wall_s": 152.205981445004,
           "ttft": 151.5989898179978,
-          "error": null
+          "error": null,
+          "finish": "stop",
+          "visible_answer": true,
+          "reasoning_tokens": 75,
+          "output_cap": 512
         },
         {
           "target": 800000,
@@ -715,7 +735,11 @@
           "strict": true,
           "wall_s": 322.34808560900274,
           "ttft": 321.58056022800156,
-          "error": null
+          "error": null,
+          "finish": "stop",
+          "visible_answer": true,
+          "reasoning_tokens": 75,
+          "output_cap": 512
         }
       ],
       "probe_status": {

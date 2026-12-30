@@ -334,7 +334,11 @@
           "strict": true,
           "wall_s": 16.635338063002564,
           "ttft": 15.901865091000218,
-          "error": null
+          "error": null,
+          "finish": "stop",
+          "visible_answer": true,
+          "reasoning_tokens": 250,
+          "output_cap": 512
         },
         {
           "target": 400000,
@@ -344,7 +348,11 @@
           "strict": true,
           "wall_s": 103.38725340699602,
           "ttft": 102.33706846399582,
-          "error": null
+          "error": null,
+          "finish": "stop",
+          "visible_answer": true,
+          "reasoning_tokens": 250,
+          "output_cap": 512
         },
         {
           "target": 800000,
@@ -354,7 +362,11 @@
           "strict": true,
           "wall_s": 360.2714337250072,
           "ttft": 358.5330914040096,
-          "error": null
+          "error": null,
+          "finish": "stop",
+          "visible_answer": true,
+          "reasoning_tokens": 250,
+          "output_cap": 512
         }
       ],
       "probe_status": {
@@ -429,6 +441,22 @@
           "aggregate_tps": 464.38327110407516,
           "p95_ttft": 1.0443926870066207,
           "errors": 0
+        }
+      ],
+      "retrieval": [
+        {
+          "target": 128000,
+          "prompt_tokens": 128077,
+          "validated_length": true,
+          "correct": false,
+          "strict": false,
+          "wall_s": 133.2305281900044,
+          "ttft": 132.2856314140081,
+          "error": null,
+          "finish": "length",
+          "visible_answer": false,
+          "reasoning_tokens": 509,
+          "output_cap": 512
         }
       ]
     },

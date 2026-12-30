@@ -402,17 +402,25 @@
           "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/launch.json"
         },
         "artifact_001": {
-          "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/localsuite/quality.jsonl",
-          "count": 134
+          "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/localsuite/concurrency.jsonl",
+          "count": 51
         },
         "artifact_002": {
-          "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/models.json"
+          "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/localsuite/prefill.jsonl",
+          "count": 16
         },
         "artifact_003": {
+          "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/localsuite/quality.jsonl",
+          "count": 184
+        },
+        "artifact_004": {
+          "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/models.json"
+        },
+        "artifact_005": {
           "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/probe.jsonl",
           "count": 8
         },
-        "artifact_004": {
+        "artifact_006": {
           "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/status.json"
         },
         "snapshot": {
@@ -424,7 +432,7 @@
       "metrics": {
         "snapshot": {
           "snapshot_date": "2026-12-30",
-          "artifact_count": 5,
+          "artifact_count": 7,
           "incomplete_record_notes": [],
           "suite_summaries": {},
           "status_records": {
@@ -435,19 +443,46 @@
           },
           "candidate_metrics": {
             "part13-glimmer-basalt/glimmer-basalt-1048576": {
-              "quality_phase_verified": false,
-              "quality_rows": 134,
+              "wide_concurrency_validation": {
+                "1": {
+                  "requests": 4,
+                  "visible_answer": 4,
+                  "at_256_token_cap": 4,
+                  "errors": 0
+                },
+                "2": {
+                  "requests": 8,
+                  "visible_answer": 8,
+                  "at_256_token_cap": 8,
+                  "errors": 0
+                },
+                "4": {
+                  "requests": 16,
+                  "visible_answer": 16,
+                  "at_256_token_cap": 16,
+                  "errors": 0
+                },
+                "8": {
+                  "requests": 23,
+                  "visible_answer": 23,
+                  "at_256_token_cap": 23,
+                  "errors": 0
+                }
+              },
+              "quality_phase_verified": true,
+              "quality_fixture_sha256": "8fc723eedd156e1360c01684d652659c33a993c37e2b2188156847393b355320",
+              "quality_rows": 184,
               "quality_errors": 0,
-              "quality_correct": 131,
+              "quality_correct": 179,
               "tool_exact_arguments": {
-                "n": 0,
-                "correct": 0
+                "n": 12,
+                "correct": 12
               },
               "tool_no_answer_text": {
-                "n": 0,
+                "n": 12,
                 "correct": 0
               },
-              "quality_with_outer_bold_ignored": 131,
+              "quality_with_outer_bold_ignored": 179,
               "short": [
                 {
                   "clients": 1,
@@ -507,7 +542,11 @@
                   "strict": true,
                   "wall_s": 21.15298434000033,
                   "ttft": 20.201756565000323,
-                  "error": null
+                  "error": null,
+                  "finish": "stop",
+                  "visible_answer": true,
+                  "reasoning_tokens": 250,
+                  "output_cap": 512
                 },
                 {
                   "target": 400000,
@@ -517,7 +556,11 @@
                   "strict": true,
                   "wall_s": 126.23759680500007,
                   "ttft": 124.91040002600039,
-                  "error": null
+                  "error": null,
+                  "finish": "stop",
+                  "visible_answer": true,
+                  "reasoning_tokens": 250,
+                  "output_cap": 512
                 },
                 {
                   "target": 800000,
@@ -527,7 +570,11 @@
                   "strict": true,
                   "wall_s": 429.81216485299956,
                   "ttft": 427.6334108909996,
-                  "error": null
+                  "error": null,
+                  "finish": "stop",
+                  "visible_answer": true,
+                  "reasoning_tokens": 250,
+                  "output_cap": 512
                 }
               ],
               "probe_status": {
@@ -936,7 +983,11 @@
                   "strict": true,
                   "wall_s": 5.340932691000489,
                   "ttft": 5.216370025000288,
-                  "error": null
+                  "error": null,
+                  "finish": "stop",
+                  "visible_answer": true,
+                  "reasoning_tokens": 75,
+                  "output_cap": 512
                 },
                 {
                   "target": 400000,
@@ -946,7 +997,11 @@
                   "strict": true,
                   "wall_s": 19.1991429969994,
                   "ttft": 19.079605728999923,
-                  "error": null
+                  "error": null,
+                  "finish": "stop",
+                  "visible_answer": true,
+                  "reasoning_tokens": 75,
+                  "output_cap": 512
                 },
                 {
                   "target": 800000,
@@ -956,7 +1011,11 @@
                   "strict": true,
                   "wall_s": 47.06049682899993,
                   "ttft": 46.91110530900005,
-                  "error": null
+                  "error": null,
+                  "finish": "stop",
+                  "visible_answer": true,
+                  "reasoning_tokens": 75,
+                  "output_cap": 512
                 }
               ],
               "probe_status": {
@@ -1612,7 +1671,7 @@
         },
         "artifact_017": {
           "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/probe.jsonl",
-          "count": 5
+          "count": 6
         },
         "artifact_018": {
           "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/runtime.json"
@@ -1987,7 +2046,11 @@
                   "strict": true,
                   "wall_s": 16.635338063002564,
                   "ttft": 15.901865091000218,
-                  "error": null
+                  "error": null,
+                  "finish": "stop",
+                  "visible_answer": true,
+                  "reasoning_tokens": 250,
+                  "output_cap": 512
                 },
                 {
                   "target": 400000,
@@ -1997,7 +2060,11 @@
                   "strict": true,
                   "wall_s": 103.38725340699602,
                   "ttft": 102.33706846399582,
-                  "error": null
+                  "error": null,
+                  "finish": "stop",
+                  "visible_answer": true,
+                  "reasoning_tokens": 250,
+                  "output_cap": 512
                 },
                 {
                   "target": 800000,
@@ -2007,7 +2074,11 @@
                   "strict": true,
                   "wall_s": 360.2714337250072,
                   "ttft": 358.5330914040096,
-                  "error": null
+                  "error": null,
+                  "finish": "stop",
+                  "visible_answer": true,
+                  "reasoning_tokens": 250,
+                  "output_cap": 512
                 }
               ],
               "probe_status": {
@@ -2082,6 +2153,22 @@
                   "aggregate_tps": 464.38327110407516,
                   "p95_ttft": 1.0443926870066207,
                   "errors": 0
+                }
+              ],
+              "retrieval": [
+                {
+                  "target": 128000,
+                  "prompt_tokens": 128077,
+                  "validated_length": true,
+                  "correct": false,
+                  "strict": false,
+                  "wall_s": 133.2305281900044,
+                  "ttft": 132.2856314140081,
+                  "error": null,
+                  "finish": "length",
+                  "visible_answer": false,
+                  "reasoning_tokens": 509,
+                  "output_cap": 512
                 }
               ]
             },
@@ -2730,7 +2817,11 @@
                   "strict": true,
                   "wall_s": 3.7292132300062804,
                   "ttft": 3.6308628960105125,
-                  "error": null
+                  "error": null,
+                  "finish": "stop",
+                  "visible_answer": true,
+                  "reasoning_tokens": 75,
+                  "output_cap": 512
                 },
                 {
                   "target": 400000,
@@ -2740,7 +2831,11 @@
                   "strict": true,
                   "wall_s": 13.303004925997811,
                   "ttft": 13.20783191199007,
-                  "error": null
+                  "error": null,
+                  "finish": "stop",
+                  "visible_answer": true,
+                  "reasoning_tokens": 75,
+                  "output_cap": 512
                 },
                 {
                   "target": 800000,
@@ -2750,7 +2845,11 @@
                   "strict": true,
                   "wall_s": 34.6004965500033,
                   "ttft": 34.469178533006925,
-                  "error": null
+                  "error": null,
+                  "finish": "stop",
+                  "visible_answer": true,
+                  "reasoning_tokens": 75,
+                  "output_cap": 512
                 }
               ],
               "probe_status": {
@@ -2960,7 +3059,11 @@
                   "strict": true,
                   "wall_s": 47.855587141006254,
                   "ttft": 47.24603199500416,
-                  "error": null
+                  "error": null,
+                  "finish": "stop",
+                  "visible_answer": true,
+                  "reasoning_tokens": 76,
+                  "output_cap": 512
                 },
                 {
                   "target": 400000,
@@ -2970,7 +3073,11 @@
                   "strict": true,
                   "wall_s": 152.205981445004,
                   "ttft": 151.5989898179978,
-                  "error": null
+                  "error": null,
+                  "finish": "stop",
+                  "visible_answer": true,
+                  "reasoning_tokens": 75,
+                  "output_cap": 512
                 },
                 {
                   "target": 800000,
@@ -2980,7 +3087,11 @@
                   "strict": true,
                   "wall_s": 322.34808560900274,
                   "ttft": 321.58056022800156,
-                  "error": null
+                  "error": null,
+                  "finish": "stop",
+                  "visible_answer": true,
+                  "reasoning_tokens": 75,
+                  "output_cap": 512
                 }
               ],
               "probe_status": {
