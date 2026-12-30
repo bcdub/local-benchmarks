@@ -408,6 +408,28 @@
           "p95_ttft": 2.1452699430083157,
           "errors": 0
         }
+      ],
+      "retrieval": [
+        {
+          "target": 128000,
+          "prompt_tokens": 128001,
+          "validated_length": true,
+          "correct": true,
+          "strict": true,
+          "wall_s": 47.855587141006254,
+          "ttft": 47.24603199500416,
+          "error": null
+        },
+        {
+          "target": 400000,
+          "prompt_tokens": 400001,
+          "validated_length": true,
+          "correct": true,
+          "strict": true,
+          "wall_s": 152.205981445004,
+          "ttft": 151.5989898179978,
+          "error": null
+        }
       ]
     },
     "part13-strata-validation/qwen-strata-1048576": {

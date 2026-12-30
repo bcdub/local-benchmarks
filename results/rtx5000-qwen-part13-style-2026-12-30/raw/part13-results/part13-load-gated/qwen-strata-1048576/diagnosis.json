@@ -1,0 +1,5 @@
+{
+  "status": "stopped_before_service_ready",
+  "configured_context": 1048576,
+  "reason": "Prioritized benchmark of the supported Strata catalog pack after the same original GGUF and engine failed on RTX 5090. No RTX PRO 5000 inference measurement for this attempt."
+}

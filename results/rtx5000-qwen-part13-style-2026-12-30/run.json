@@ -57,6 +57,9 @@
       "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/status.json"
     },
     "artifact_015": {
+      "path": "raw/part13-results/part13-load-gated/qwen-strata-1048576/diagnosis.json"
+    },
+    "artifact_016": {
       "path": "raw/part13-results/part13-load-gated/qwen-strata-1048576/launch.json"
     },
     "snapshot": {
