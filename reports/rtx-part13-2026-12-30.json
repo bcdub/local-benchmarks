@@ -190,7 +190,7 @@
         "strata": {
           "run": "part13-native-strata/glimmer-strata-1048576",
           "state": "in progress or incomplete",
-          "quality_rows_archived": 24,
+          "quality_rows_archived": 84,
           "strict_quality": null,
           "quality_fixture_sha256": null,
           "outer_bold_ignored": null,
@@ -299,7 +299,7 @@
         "strata": {
           "run": "part13-native-strata/qwen-strata-1048576",
           "state": "in progress or incomplete",
-          "quality_rows_archived": 142,
+          "quality_rows_archived": 144,
           "strict_quality": null,
           "quality_fixture_sha256": null,
           "outer_bold_ignored": null,
