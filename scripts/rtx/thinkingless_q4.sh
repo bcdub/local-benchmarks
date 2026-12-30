@@ -43,6 +43,7 @@ finish(){
  printf '{"phase":"%s","exit":%s}\n' "$stage" "$rc" > "$out/status.json"
 }
 trap finish EXIT
+printf '{"phase":"starting","exit":null}\n' > "$out/status.json"
 fetch(){
  local dest=$1 hash=$2 remote=$3
  if [[ ! -s $dest ]]; then
@@ -84,7 +85,9 @@ for ((i=0;i<120;i++)); do
  sleep 5
 done
 [[ $ready == 1 ]]
-grep -Eq 'offloaded [0-9]+/[0-9]+ layers to GPU|offloading.*layers to GPU' "$out/server.log"
+gpu_mib=$(nvidia-smi --query-compute-apps=pid,used_gpu_memory --format=csv,noheader,nounits | awk -F, -v p="$pid" '$1+0==p {total+=$2; seen=1} END{if(seen) print total}')
+[[ $gpu_mib =~ ^[0-9]+$ ]] && ((gpu_mib >= 15000))
+printf '{"gpu_process_memory_mib":%s,"minimum_mib":15000,"model_endpoint_ready":true}\n' "$gpu_mib" > "$out/runtime.json"
 stage=smoke
 timeout 180 python3 -u ./part13-probe.py "$url" "$out" 8192 --smoke
 stage=short
