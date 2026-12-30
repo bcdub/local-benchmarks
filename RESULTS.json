@@ -403,7 +403,7 @@
         },
         "artifact_001": {
           "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/localsuite/quality.jsonl",
-          "count": 105
+          "count": 134
         },
         "artifact_002": {
           "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/models.json"
@@ -436,9 +436,9 @@
           "candidate_metrics": {
             "part13-glimmer-basalt/glimmer-basalt-1048576": {
               "quality_phase_verified": false,
-              "quality_rows": 105,
+              "quality_rows": 134,
               "quality_errors": 0,
-              "quality_correct": 102,
+              "quality_correct": 131,
               "tool_exact_arguments": {
                 "n": 0,
                 "correct": 0
@@ -447,7 +447,7 @@
                 "n": 0,
                 "correct": 0
               },
-              "quality_with_outer_bold_ignored": 102,
+              "quality_with_outer_bold_ignored": 131,
               "short": [
                 {
                   "clients": 1,
@@ -786,6 +786,7 @@
                 }
               },
               "quality_phase_verified": true,
+              "quality_fixture_sha256": "8fc723eedd156e1360c01684d652659c33a993c37e2b2188156847393b355320",
               "quality_rows": 184,
               "quality_errors": 0,
               "quality_correct": 103,
@@ -1836,6 +1837,7 @@
                 }
               },
               "quality_phase_verified": true,
+              "quality_fixture_sha256": "8fc723eedd156e1360c01684d652659c33a993c37e2b2188156847393b355320",
               "quality_rows": 184,
               "quality_errors": 0,
               "quality_correct": 180,
@@ -2578,6 +2580,7 @@
                 }
               },
               "quality_phase_verified": true,
+              "quality_fixture_sha256": "8fc723eedd156e1360c01684d652659c33a993c37e2b2188156847393b355320",
               "quality_rows": 184,
               "quality_errors": 0,
               "quality_correct": 109,
@@ -2807,6 +2810,7 @@
                 }
               },
               "quality_phase_verified": true,
+              "quality_fixture_sha256": "8fc723eedd156e1360c01684d652659c33a993c37e2b2188156847393b355320",
               "quality_rows": 184,
               "quality_errors": 0,
               "quality_correct": 100,

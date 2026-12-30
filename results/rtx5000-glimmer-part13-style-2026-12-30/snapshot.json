@@ -12,9 +12,9 @@
   "candidate_metrics": {
     "part13-glimmer-basalt/glimmer-basalt-1048576": {
       "quality_phase_verified": false,
-      "quality_rows": 105,
+      "quality_rows": 134,
       "quality_errors": 0,
-      "quality_correct": 102,
+      "quality_correct": 131,
       "tool_exact_arguments": {
         "n": 0,
         "correct": 0
@@ -23,7 +23,7 @@
         "n": 0,
         "correct": 0
       },
-      "quality_with_outer_bold_ignored": 102,
+      "quality_with_outer_bold_ignored": 131,
       "short": [
         {
           "clients": 1,

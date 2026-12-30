@@ -184,6 +184,7 @@
         }
       },
       "quality_phase_verified": true,
+      "quality_fixture_sha256": "8fc723eedd156e1360c01684d652659c33a993c37e2b2188156847393b355320",
       "quality_rows": 184,
       "quality_errors": 0,
       "quality_correct": 180,

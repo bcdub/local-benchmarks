@@ -12,6 +12,7 @@
           "run": "part13-01/qwen-basalt-1048576",
           "state": "complete",
           "strict_quality": 109,
+          "quality_fixture_sha256": "8fc723eedd156e1360c01684d652659c33a993c37e2b2188156847393b355320",
           "outer_bold_ignored": 146,
           "quality_request_errors": 0,
           "tool_only_correct": 10,
@@ -48,6 +49,7 @@
           "run": "part13-native-strata/qwen-strata-1048576",
           "state": "complete",
           "strict_quality": 100,
+          "quality_fixture_sha256": "8fc723eedd156e1360c01684d652659c33a993c37e2b2188156847393b355320",
           "outer_bold_ignored": 142,
           "quality_request_errors": 0,
           "tool_only_correct": 12,
@@ -101,6 +103,7 @@
           "basalt"
         ]
       },
+      "quality_fixtures_match": true,
       "head_to_head_quality_complete": true
     },
     {
@@ -112,6 +115,7 @@
           "run": "part13-01/glimmer-basalt-1048576",
           "state": "complete",
           "strict_quality": 180,
+          "quality_fixture_sha256": "8fc723eedd156e1360c01684d652659c33a993c37e2b2188156847393b355320",
           "outer_bold_ignored": 180,
           "quality_request_errors": 0,
           "tool_only_correct": 0,
@@ -148,6 +152,7 @@
           "run": "part13-native-strata/glimmer-strata-1048576",
           "state": "in progress or incomplete",
           "strict_quality": null,
+          "quality_fixture_sha256": null,
           "outer_bold_ignored": null,
           "quality_request_errors": null,
           "tool_only_correct": null,
@@ -165,6 +170,7 @@
           "basalt"
         ]
       },
+      "quality_fixtures_match": false,
       "head_to_head_quality_complete": false
     },
     {
@@ -176,6 +182,7 @@
           "run": "part13-load-gated/qwen-basalt-1048576",
           "state": "complete",
           "strict_quality": 103,
+          "quality_fixture_sha256": "8fc723eedd156e1360c01684d652659c33a993c37e2b2188156847393b355320",
           "outer_bold_ignored": 142,
           "quality_request_errors": 0,
           "tool_only_correct": 10,
@@ -216,6 +223,7 @@
         }
       },
       "leaders": {},
+      "quality_fixtures_match": false,
       "head_to_head_quality_complete": false
     },
     {
@@ -227,6 +235,7 @@
           "run": "part13-glimmer-basalt/glimmer-basalt-1048576",
           "state": "in progress or incomplete",
           "strict_quality": null,
+          "quality_fixture_sha256": null,
           "outer_bold_ignored": null,
           "quality_request_errors": null,
           "tool_only_correct": null,
@@ -260,6 +269,7 @@
         }
       },
       "leaders": {},
+      "quality_fixtures_match": false,
       "head_to_head_quality_complete": false
     }
   ]
