@@ -70,7 +70,7 @@
     },
     "artifact_019": {
       "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/probe.jsonl",
-      "count": 2
+      "count": 5
     },
     "snapshot": {
       "path": "snapshot.json",

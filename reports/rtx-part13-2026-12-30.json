@@ -290,16 +290,20 @@
           "outer_bold_ignored": null,
           "quality_request_errors": null,
           "tool_only_correct": null,
-          "short_20_correct": null,
-          "short_20_cases": null,
-          "short_20_wall_s": null,
-          "short_20_output_tps": null,
-          "short_20_p95_ttft": null,
+          "short_20_correct": 80,
+          "short_20_cases": 80,
+          "short_20_wall_s": 10.648587555000631,
+          "short_20_output_tps": 119.64028031132852,
+          "short_20_p95_ttft": 2.32888857800026,
           "wide_16_work_validation": null,
           "retrieval": {}
         }
       },
-      "leaders": {},
+      "leaders": {
+        "fastest_20_client_short_batch": [
+          "basalt"
+        ]
+      },
       "quality_fixtures_match": false,
       "head_to_head_quality_complete": false
     },
