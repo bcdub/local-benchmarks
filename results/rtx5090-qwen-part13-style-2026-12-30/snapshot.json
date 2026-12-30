@@ -363,9 +363,9 @@
       }
     },
     "part13-native-strata/qwen-strata-1048576": {
-      "quality_rows": 22,
+      "quality_rows": 134,
       "quality_errors": 0,
-      "quality_correct": 9,
+      "quality_correct": 51,
       "tool_exact_arguments": {
         "n": 0,
         "correct": 0
@@ -374,7 +374,7 @@
         "n": 0,
         "correct": 0
       },
-      "quality_with_outer_bold_ignored": 14,
+      "quality_with_outer_bold_ignored": 93,
       "short": [
         {
           "clients": 1,

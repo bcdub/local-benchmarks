@@ -1,0 +1,222 @@
+{
+  "date": "2026-12-30",
+  "all_four_quality_comparisons_complete": false,
+  "method": "Winners are workload-specific. Quality requires the full 184-case suite on both engines. Speed rankings require correct results on both. Basalt and Strata use different weight packs.",
+  "comparisons": [
+    {
+      "gpu": "rtx5090",
+      "model": "qwen",
+      "source": "results/rtx5090-qwen-part13-style-2026-12-30/snapshot.json",
+      "engines": {
+        "basalt": {
+          "run": "part13-01/qwen-basalt-1048576",
+          "state": "complete",
+          "strict_quality": 109,
+          "outer_bold_ignored": 146,
+          "quality_request_errors": 0,
+          "tool_only_correct": 10,
+          "short_20_correct": 80,
+          "short_20_cases": 80,
+          "short_20_wall_s": 1.137619707005797,
+          "short_20_output_tps": 1184.9302466356896,
+          "short_20_p95_ttft": 0.22697160400275607,
+          "retrieval": {
+            "128000": {
+              "correct": true,
+              "prompt_tokens": 128001,
+              "wall_s": 3.7292132300062804
+            },
+            "400000": {
+              "correct": true,
+              "prompt_tokens": 400001,
+              "wall_s": 13.303004925997811
+            },
+            "800000": {
+              "correct": true,
+              "prompt_tokens": 800001,
+              "wall_s": 34.6004965500033
+            }
+          }
+        },
+        "strata": {
+          "run": "part13-native-strata/qwen-strata-1048576",
+          "state": "in progress or incomplete",
+          "strict_quality": null,
+          "outer_bold_ignored": null,
+          "quality_request_errors": null,
+          "tool_only_correct": null,
+          "short_20_correct": 80,
+          "short_20_cases": 80,
+          "short_20_wall_s": 10.161715170004754,
+          "short_20_output_tps": 127.43911616638967,
+          "short_20_p95_ttft": 2.1452699430083157,
+          "retrieval": {
+            "128000": {
+              "correct": true,
+              "prompt_tokens": 128001,
+              "wall_s": 47.855587141006254
+            },
+            "400000": {
+              "correct": true,
+              "prompt_tokens": 400001,
+              "wall_s": 152.205981445004
+            },
+            "800000": {
+              "correct": true,
+              "prompt_tokens": 800001,
+              "wall_s": 322.34808560900274
+            }
+          }
+        }
+      },
+      "leaders": {
+        "fastest_20_client_short_batch": [
+          "basalt"
+        ],
+        "fastest_correct_retrieval_128000": [
+          "basalt"
+        ],
+        "fastest_correct_retrieval_400000": [
+          "basalt"
+        ],
+        "fastest_correct_retrieval_800000": [
+          "basalt"
+        ]
+      },
+      "head_to_head_quality_complete": false
+    },
+    {
+      "gpu": "rtx5090",
+      "model": "glimmer",
+      "source": "results/rtx5090-glimmer-part13-style-2026-12-30/snapshot.json",
+      "engines": {
+        "basalt": {
+          "run": "part13-01/glimmer-basalt-1048576",
+          "state": "complete",
+          "strict_quality": 180,
+          "outer_bold_ignored": 180,
+          "quality_request_errors": 0,
+          "tool_only_correct": 0,
+          "short_20_correct": 80,
+          "short_20_cases": 80,
+          "short_20_wall_s": 6.465226422995329,
+          "short_20_output_tps": 1143.5021012883312,
+          "short_20_p95_ttft": 0.824692665002658,
+          "retrieval": {
+            "128000": {
+              "correct": true,
+              "prompt_tokens": 128088,
+              "wall_s": 16.635338063002564
+            },
+            "400000": {
+              "correct": true,
+              "prompt_tokens": 400088,
+              "wall_s": 103.38725340699602
+            },
+            "800000": {
+              "correct": true,
+              "prompt_tokens": 800088,
+              "wall_s": 360.2714337250072
+            }
+          }
+        },
+        "strata": {
+          "state": "no completed generation",
+          "attempts": [
+            "part13-01/glimmer-strata-1048576",
+            "part13-01/glimmer-strata-262144",
+            "part13-01/glimmer-strata-65536",
+            "part13-strata-validation/glimmer-strata-1048576",
+            "part13-strata-validation/glimmer-strata-262144",
+            "part13-strata-validation/glimmer-strata-65536"
+          ]
+        }
+      },
+      "leaders": {},
+      "head_to_head_quality_complete": false
+    },
+    {
+      "gpu": "rtx5000",
+      "model": "qwen",
+      "source": "results/rtx5000-qwen-part13-style-2026-12-30/snapshot.json",
+      "engines": {
+        "basalt": {
+          "run": "part13-load-gated/qwen-basalt-1048576",
+          "state": "complete",
+          "strict_quality": 103,
+          "outer_bold_ignored": 142,
+          "quality_request_errors": 0,
+          "tool_only_correct": 10,
+          "short_20_correct": 80,
+          "short_20_cases": 80,
+          "short_20_wall_s": 1.4320045459999164,
+          "short_20_output_tps": 941.33779376988,
+          "short_20_p95_ttft": 0.30175922399939736,
+          "retrieval": {
+            "128000": {
+              "correct": true,
+              "prompt_tokens": 128001,
+              "wall_s": 5.340932691000489
+            },
+            "400000": {
+              "correct": true,
+              "prompt_tokens": 400001,
+              "wall_s": 19.1991429969994
+            },
+            "800000": {
+              "correct": true,
+              "prompt_tokens": 800001,
+              "wall_s": 47.06049682899993
+            }
+          }
+        },
+        "strata": {
+          "state": "no completed generation",
+          "attempts": [
+            "part13-load-gated/qwen-strata-1048576"
+          ]
+        }
+      },
+      "leaders": {},
+      "head_to_head_quality_complete": false
+    },
+    {
+      "gpu": "rtx5000",
+      "model": "glimmer",
+      "source": "results/rtx5000-glimmer-part13-style-2026-12-30/snapshot.json",
+      "engines": {
+        "basalt": {
+          "run": "part13-glimmer-basalt/glimmer-basalt-1048576",
+          "state": "in progress or incomplete",
+          "strict_quality": null,
+          "outer_bold_ignored": null,
+          "quality_request_errors": null,
+          "tool_only_correct": null,
+          "short_20_correct": 80,
+          "short_20_cases": 80,
+          "short_20_wall_s": 8.438218127000255,
+          "short_20_output_tps": 877.9104650419256,
+          "short_20_p95_ttft": 1.0562297740007125,
+          "retrieval": {
+            "128000": {
+              "correct": true,
+              "prompt_tokens": 128088,
+              "wall_s": 21.15298434000033
+            },
+            "400000": {
+              "correct": true,
+              "prompt_tokens": 400088,
+              "wall_s": 126.23759680500007
+            }
+          }
+        },
+        "strata": {
+          "state": "unmeasured",
+          "attempts": []
+        }
+      },
+      "leaders": {},
+      "head_to_head_quality_complete": false
+    }
+  ]
+}

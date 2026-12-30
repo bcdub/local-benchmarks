@@ -66,6 +66,16 @@
           "wall_s": 21.15298434000033,
           "ttft": 20.201756565000323,
           "error": null
+        },
+        {
+          "target": 400000,
+          "prompt_tokens": 400088,
+          "validated_length": true,
+          "correct": true,
+          "strict": true,
+          "wall_s": 126.23759680500007,
+          "ttft": 124.91040002600039,
+          "error": null
         }
       ]
     }
