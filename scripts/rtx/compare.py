@@ -54,8 +54,10 @@ def summarize(root, date):
             if all(v['short_20_correct'] == 80 for v in scores.values()):
                 leaders('fastest_20_client_short_batch', {e: v['short_20_wall_s'] for e, v in scores.items()}, True)
             for depth in (128000, 400000, 800000):
-                if all((v['retrieval'].get(depth) or {}).get('correct') is True for v in scores.values()):
-                    leaders(f'fastest_correct_retrieval_{depth}', {e: v['retrieval'][depth]['wall_s'] for e, v in scores.items()}, True)
+                probes = {e: v['retrieval'].get(depth) or {} for e, v in scores.items()}
+                caps = {p.get('output_cap') for p in probes.values()}
+                if len(caps) == 1 and None not in caps and all(p.get('correct') is True and p.get('finish') == 'stop' and p.get('visible_answer') is True for p in probes.values()):
+                    leaders(f'fastest_correct_retrieval_{depth}', {e: p['wall_s'] for e, p in probes.items()}, True)
             c['head_to_head_quality_complete'] = 'strict_wide_quality' in c['leaders']
             cells.append(c)
     return {'date': date, 'all_four_quality_comparisons_complete': all(x['head_to_head_quality_complete'] for x in cells),
