@@ -714,6 +714,7 @@
             },
             "part13-final/qwen-basalt-262144": {},
             "part13-load-gated/qwen-basalt-1048576": {
+              "quality_phase_verified": true,
               "quality_rows": 184,
               "quality_errors": 0,
               "quality_correct": 103,
@@ -1718,6 +1719,7 @@
           },
           "candidate_metrics": {
             "part13-01/glimmer-basalt-1048576": {
+              "quality_phase_verified": true,
               "quality_rows": 184,
               "quality_errors": 0,
               "quality_correct": 180,
@@ -2030,44 +2032,48 @@
           "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/launch.json"
         },
         "artifact_025": {
-          "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/localsuite/quality.jsonl",
-          "count": 134
+          "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/localsuite/prefill.jsonl",
+          "count": 12
         },
         "artifact_026": {
-          "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/models.json"
+          "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/localsuite/quality.jsonl",
+          "count": 184
         },
         "artifact_027": {
+          "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/models.json"
+        },
+        "artifact_028": {
           "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/probe.jsonl",
           "count": 8
         },
-        "artifact_028": {
+        "artifact_029": {
           "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/status.json"
         },
-        "artifact_029": {
+        "artifact_030": {
           "path": "raw/part13-results/part13-strata-validation/qwen-strata-1048576/diagnosis.json"
         },
-        "artifact_030": {
+        "artifact_031": {
           "path": "raw/part13-results/part13-strata-validation/qwen-strata-1048576/launch.json"
         },
-        "artifact_031": {
+        "artifact_032": {
           "path": "raw/part13-results/part13-strata-validation/qwen-strata-1048576/status.json"
         },
-        "artifact_032": {
+        "artifact_033": {
           "path": "raw/part13-results/part13-strata-validation/qwen-strata-262144/diagnosis.json"
         },
-        "artifact_033": {
+        "artifact_034": {
           "path": "raw/part13-results/part13-strata-validation/qwen-strata-262144/launch.json"
         },
-        "artifact_034": {
+        "artifact_035": {
           "path": "raw/part13-results/part13-strata-validation/qwen-strata-262144/status.json"
         },
-        "artifact_035": {
+        "artifact_036": {
           "path": "raw/part13-results/part13-strata-validation/qwen-strata-65536/diagnosis.json"
         },
-        "artifact_036": {
+        "artifact_037": {
           "path": "raw/part13-results/part13-strata-validation/qwen-strata-65536/launch.json"
         },
-        "artifact_037": {
+        "artifact_038": {
           "path": "raw/part13-results/part13-strata-validation/qwen-strata-65536/status.json"
         },
         "snapshot": {
@@ -2079,7 +2085,7 @@
       "metrics": {
         "snapshot": {
           "snapshot_date": "2026-12-30",
-          "artifact_count": 38,
+          "artifact_count": 39,
           "incomplete_record_notes": [],
           "suite_summaries": {
             "part13-results/part13-01/qwen-basalt-1048576/localsuite/summary.json": {
@@ -2246,6 +2252,7 @@
           },
           "candidate_metrics": {
             "part13-01/qwen-basalt-1048576": {
+              "quality_phase_verified": true,
               "quality_rows": 184,
               "quality_errors": 0,
               "quality_correct": 109,
@@ -2442,18 +2449,19 @@
               }
             },
             "part13-native-strata/qwen-strata-1048576": {
-              "quality_rows": 134,
+              "quality_phase_verified": true,
+              "quality_rows": 184,
               "quality_errors": 0,
-              "quality_correct": 51,
+              "quality_correct": 100,
               "tool_exact_arguments": {
-                "n": 0,
-                "correct": 0
+                "n": 12,
+                "correct": 12
               },
               "tool_no_answer_text": {
-                "n": 0,
-                "correct": 0
+                "n": 12,
+                "correct": 12
               },
-              "quality_with_outer_bold_ignored": 93,
+              "quality_with_outer_bold_ignored": 142,
               "short": [
                 {
                   "clients": 1,

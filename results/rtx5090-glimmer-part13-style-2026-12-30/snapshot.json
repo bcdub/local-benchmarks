@@ -151,6 +151,7 @@
   },
   "candidate_metrics": {
     "part13-01/glimmer-basalt-1048576": {
+      "quality_phase_verified": true,
       "quality_rows": 184,
       "quality_errors": 0,
       "quality_correct": 180,
