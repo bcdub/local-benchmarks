@@ -498,6 +498,15 @@
               "finish": "length",
               "visible_answer": false,
               "reasoning_tokens": 509
+            },
+            "400000": {
+              "correct": false,
+              "prompt_tokens": 400077,
+              "wall_s": 1704.827422602999,
+              "output_cap": 512,
+              "finish": "length",
+              "visible_answer": false,
+              "reasoning_tokens": 509
             }
           }
         }

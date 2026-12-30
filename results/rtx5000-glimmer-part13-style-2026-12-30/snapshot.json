@@ -415,6 +415,20 @@
           "visible_answer": false,
           "reasoning_tokens": 509,
           "output_cap": 512
+        },
+        {
+          "target": 400000,
+          "prompt_tokens": 400077,
+          "validated_length": true,
+          "correct": false,
+          "strict": false,
+          "wall_s": 1704.827422602999,
+          "ttft": 1672.9034123290003,
+          "error": null,
+          "finish": "length",
+          "visible_answer": false,
+          "reasoning_tokens": 509,
+          "output_cap": 512
         }
       ]
     }
