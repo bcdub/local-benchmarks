@@ -1,0 +1,61 @@
+#!/bin/bash
+set -euo pipefail
+root=$HOME/glimmer-tests
+cd "$root"
+# Wait only for a pre-existing exclusive campaign; do not start another Strata run.
+exec 9>campaign.lock
+flock -w 21600 9
+src=$root/portable-bench-c93455d
+out=$root/portable-basalt-c93455d
+base=$root/part13
+mkdir -p "$out"
+[[ $(hostname -s) == rtx5090 || $(hostname -s) == rtx5000 ]]
+b=$(<"$base/basalt-bin.path")
+project=$(dirname "$(dirname "$b")")
+pack=$base/models/basalt-glimmer/Muse-Glimmer-1.5-30B-NVFP4.basalt
+[[ -s $pack && -x $b ]]
+D=(sudo -kn docker)
+image='vllm/vllm-openai@sha256:e760a86e1dff59a3d62292d82cc288d695aa5841789623a5ceee746b68649385'
+name=portable-bench-basalt
+port=8021
+endpoint=http://127.0.0.1:$port/v1
+context=65536
+restore=0
+owned=0
+cleanup_engine(){ if ((owned)); then "${D[@]}" rm -f "$name" >/dev/null 2>&1 || :; owned=0; fi; }
+finish(){ rc=$?; cleanup_engine; if ((restore)); then "${D[@]}" start glimmer-throughput >/dev/null || rc=2; fi; printf '{"exit":%s}\n' "$rc" > "$out/status.json"; }
+trap finish EXIT
+trap 'exit 143' INT TERM
+[[ -z $(ss -H -ltn "sport = :$port") ]]
+! "${D[@]}" inspect "$name" >/dev/null 2>&1
+cd "$src"
+py=$(command -v python3.12)
+"$py" --version | tee "$out/python.txt"
+"$py" bench list
+if [[ $(hostname -s) == rtx5090 ]] && [[ $("${D[@]}" inspect -f '{{.State.Running}}' glimmer-throughput) == true ]]; then
+ restore=1
+ "${D[@]}" stop -t 30 glimmer-throughput
+fi
+for count in 20 1; do
+ dir=$out/slots-$count
+ mkdir -p "$dir"
+ args=(serve --model "$pack" --alias glimmer --gpu 0 --host 0.0.0.0 --port 8080 --max-running "$count" --max-context "$context" --kv int8)
+ "$py" -c 'import json,sys; print(json.dumps(sys.argv[1:]))' "$b" "${args[@]}" > "$dir/runtime.json"
+ "${D[@]}" run -d --pull never --name "$name" --gpus device=0 --shm-size=4g --ulimit memlock=-1:-1 --user "$(id -u):$(id -g)" -e "HOME=$base/basalt-home" -v "$base:$base" -w "$project" -p "127.0.0.1:$port:8080" --entrypoint "$b" "$image" "${args[@]}"
+ owned=1
+ ok=0
+ for ((i=0;i<120;i++)); do
+  if curl -fsS --max-time 4 "$endpoint/models" > "$dir/models.json" 2>/dev/null && grep -q 'glimmer' "$dir/models.json"; then ok=1; break; fi
+  sleep 5
+ done
+ [[ $ok == 1 ]] || { "${D[@]}" logs --tail 35 "$name"; exit 3; }
+ timeout 180 "$py" "$root/part13-probe.py" "${endpoint%/v1}" "$dir" "$context" --smoke
+ common=(--endpoint "$endpoint" --model glimmer --revision cc9927ff66a17699b784c3840ca2537e61a841d3 --context "$context" --widths 1,2,4,8,16 --timeout 240)
+ "$py" bench run "${common[@]}" --suite concurrency --out "$dir/concurrency"
+ "$py" bench verify --out "$dir/concurrency"
+ if [[ $count == 20 ]]; then
+  "$py" bench run "${common[@]}" --suite battery --out "$dir/battery"
+  "$py" bench verify --out "$dir/battery"
+ fi
+ cleanup_engine
+done
