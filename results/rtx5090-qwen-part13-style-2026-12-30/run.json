@@ -8,14 +8,38 @@
   "protocol": "Part 13-style reproduction, not exact fixtures or hardware. Fixed local short prompts at concurrency 1/4/8/20; metered current-vs-stale retrieval; selected candidate runs the local wide-suite derivative.",
   "artifacts": {
     "artifact_000": {
-      "path": "raw/part13-results/part13-01/qwen-basalt-1048576/models.json"
+      "path": "raw/part13-results/part13-01/qwen-basalt-1048576/localsuite/concurrency.jsonl",
+      "count": 28
     },
     "artifact_001": {
+      "path": "raw/part13-results/part13-01/qwen-basalt-1048576/localsuite/models.json"
+    },
+    "artifact_002": {
+      "path": "raw/part13-results/part13-01/qwen-basalt-1048576/localsuite/prefill.jsonl",
+      "count": 16
+    },
+    "artifact_003": {
+      "path": "raw/part13-results/part13-01/qwen-basalt-1048576/localsuite/quality.jsonl",
+      "count": 184
+    },
+    "artifact_004": {
+      "path": "raw/part13-results/part13-01/qwen-basalt-1048576/models.json"
+    },
+    "artifact_005": {
       "path": "raw/part13-results/part13-01/qwen-basalt-1048576/probe.jsonl",
       "count": 8
     },
-    "artifact_002": {
+    "artifact_006": {
       "path": "raw/part13-results/part13-01/qwen-basalt-1048576/status.json"
+    },
+    "artifact_007": {
+      "path": "raw/part13-results/part13-01/qwen-strata-1048576/status.json"
+    },
+    "artifact_008": {
+      "path": "raw/part13-results/part13-01/qwen-strata-262144/status.json"
+    },
+    "artifact_009": {
+      "path": "raw/part13-results/part13-01/qwen-strata-65536/status.json"
     },
     "snapshot": {
       "path": "snapshot.json",

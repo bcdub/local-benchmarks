@@ -1,0 +1,113 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "qwen",
+      "object": "model",
+      "created": 1798596948,
+      "owned_by": "basalt",
+      "source": "preset",
+      "status": {
+        "value": "loading"
+      },
+      "asleep": false,
+      "meta": {
+        "n_ctx": 1048576
+      },
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "supported_efforts": [
+          "xhigh",
+          "high",
+          "low",
+          "none"
+        ],
+        "default_effort": "high"
+      },
+      "kv": {
+        "supported": [
+          "fp16",
+          "int8",
+          "nvfp4",
+          "k8v4",
+          "k8v5"
+        ],
+        "default": "fp16",
+        "experimental": [
+          "k8v5"
+        ]
+      },
+      "basalt": {
+        "gpus": 1,
+        "gpu_ids": [
+          0
+        ],
+        "kv": "int8",
+        "slots": 20
+      },
+      "context_length": 1048576
+    }
+  ],
+  "models": [
+    {
+      "id": "qwen",
+      "object": "model",
+      "created": 1798596948,
+      "owned_by": "basalt",
+      "source": "preset",
+      "status": {
+        "value": "loading"
+      },
+      "asleep": false,
+      "meta": {
+        "n_ctx": 1048576
+      },
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      },
+      "reasoning": {
+        "supported_efforts": [
+          "xhigh",
+          "high",
+          "low",
+          "none"
+        ],
+        "default_effort": "high"
+      },
+      "kv": {
+        "supported": [
+          "fp16",
+          "int8",
+          "nvfp4",
+          "k8v4",
+          "k8v5"
+        ],
+        "default": "fp16",
+        "experimental": [
+          "k8v5"
+        ]
+      },
+      "basalt": {
+        "gpus": 1,
+        "gpu_ids": [
+          0
+        ],
+        "kv": "int8",
+        "slots": 20
+      },
+      "context_length": 1048576
+    }
+  ]
+}

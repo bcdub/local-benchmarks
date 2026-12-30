@@ -1,12 +1,137 @@
 {
   "snapshot_date": "2026-12-30",
-  "artifact_count": 3,
+  "artifact_count": 10,
   "incomplete_record_notes": [],
   "suite_summaries": {},
   "status_records": {
     "part13-results/part13-01/qwen-basalt-1048576/status.json": {
       "probe_exit": 0,
       "limit": 1048576
+    },
+    "part13-results/part13-01/qwen-strata-1048576/status.json": {
+      "start_or_smoke_exit": 3,
+      "limit": 1048576
+    },
+    "part13-results/part13-01/qwen-strata-262144/status.json": {
+      "start_or_smoke_exit": 3,
+      "limit": 262144
+    },
+    "part13-results/part13-01/qwen-strata-65536/status.json": {
+      "start_or_smoke_exit": 3,
+      "limit": 65536
     }
-  }
+  },
+  "candidate_metrics": {
+    "part13-01/qwen-basalt-1048576": {
+      "quality_rows": 184,
+      "quality_errors": 0,
+      "quality_correct": 109,
+      "short": [
+        {
+          "clients": 1,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 1348,
+          "wall_s": 4.128070165999816,
+          "aggregate_tps": 326.5448371257312,
+          "p95_ttft": 0.042552630009595305,
+          "errors": 0
+        },
+        {
+          "clients": 4,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 1348,
+          "wall_s": 2.158480807993328,
+          "aggregate_tps": 624.5133127929886,
+          "p95_ttft": 0.10016968900163192,
+          "errors": 0
+        },
+        {
+          "clients": 8,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 1348,
+          "wall_s": 1.4663814509985968,
+          "aggregate_tps": 919.2696750780775,
+          "p95_ttft": 0.12713531599729322,
+          "errors": 0
+        },
+        {
+          "clients": 20,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 1348,
+          "wall_s": 1.137619707005797,
+          "aggregate_tps": 1184.9302466356896,
+          "p95_ttft": 0.22697160400275607,
+          "errors": 0
+        }
+      ],
+      "retrieval": [
+        {
+          "target": 128000,
+          "prompt_tokens": 128001,
+          "validated_length": true,
+          "correct": true,
+          "strict": true,
+          "wall_s": 3.7292132300062804,
+          "ttft": 3.6308628960105125,
+          "error": null
+        },
+        {
+          "target": 400000,
+          "prompt_tokens": 400001,
+          "validated_length": true,
+          "correct": true,
+          "strict": true,
+          "wall_s": 13.303004925997811,
+          "ttft": 13.20783191199007,
+          "error": null
+        },
+        {
+          "target": 800000,
+          "prompt_tokens": 800001,
+          "validated_length": true,
+          "correct": true,
+          "strict": true,
+          "wall_s": 34.6004965500033,
+          "ttft": 34.469178533006925,
+          "error": null
+        }
+      ],
+      "probe_status": {
+        "probe_exit": 0,
+        "limit": 1048576
+      }
+    },
+    "part13-01/qwen-strata-1048576": {
+      "probe_status": {
+        "start_or_smoke_exit": 3,
+        "limit": 1048576
+      }
+    },
+    "part13-01/qwen-strata-262144": {
+      "probe_status": {
+        "start_or_smoke_exit": 3,
+        "limit": 262144
+      }
+    },
+    "part13-01/qwen-strata-65536": {
+      "probe_status": {
+        "start_or_smoke_exit": 3,
+        "limit": 65536
+      }
+    }
+  },
+  "quality_leaders": null,
+  "quality_leader_rule": "Highest total on 184 completed local cases, only when both candidates completed. Equal totals remain tied. See strict tool, retrieval and latency metrics separately."
 }
