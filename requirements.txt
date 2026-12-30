@@ -1,0 +1,5 @@
+Pillow==13.0.0
+-r localbench/context/requirements.txt
+-r localbench/knowledge/requirements.txt
+-r localbench/coding/requirements.txt
+-r localbench/operations/requirements.txt

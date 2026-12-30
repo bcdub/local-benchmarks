@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.bench-data/
+runs/
+.env
+.ruff_cache/

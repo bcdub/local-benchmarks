@@ -1,0 +1,3 @@
+# Python 3.12 (tested with 3.12.16)
+wasmtime==51.0.0
+duckdb==2.0.1

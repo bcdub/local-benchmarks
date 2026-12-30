@@ -1,0 +1,4 @@
+# Preserve upstream checker and tokenizer bytes.
+localbench/knowledge/instruction_following_eval/evaluation_lib.py -whitespace
+localbench/knowledge/instruction_following_eval/nltk_data/** -text -whitespace
+mac/*.csv text eol=lf
