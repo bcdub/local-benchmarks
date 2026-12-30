@@ -305,13 +305,13 @@
         },
         "strata": {
           "run": "part13-native-strata/qwen-strata-1048576",
-          "state": "in progress or incomplete",
-          "quality_rows_archived": 149,
-          "strict_quality": null,
-          "quality_fixture_sha256": null,
-          "outer_bold_ignored": null,
-          "quality_request_errors": null,
-          "tool_only_correct": null,
+          "state": "quality phase complete",
+          "quality_rows_archived": 184,
+          "strict_quality": 97,
+          "quality_fixture_sha256": "8fc723eedd156e1360c01684d652659c33a993c37e2b2188156847393b355320",
+          "outer_bold_ignored": 139,
+          "quality_request_errors": 0,
+          "tool_only_correct": 12,
           "short_20_correct": 80,
           "short_20_cases": 80,
           "short_20_wall_s": 10.648587555000631,
@@ -350,6 +350,12 @@
         }
       },
       "leaders": {
+        "strict_wide_quality": [
+          "basalt"
+        ],
+        "tool_calls_without_extra_answer": [
+          "strata"
+        ],
         "fastest_20_client_short_batch": [
           "basalt"
         ],
@@ -363,8 +369,8 @@
           "basalt"
         ]
       },
-      "quality_fixtures_match": false,
-      "head_to_head_quality_complete": false
+      "quality_fixtures_match": true,
+      "head_to_head_quality_complete": true
     },
     {
       "gpu": "rtx5000",

@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-12-30",
-  "artifact_count": 22,
+  "artifact_count": 23,
   "incomplete_record_notes": [],
   "suite_summaries": {
     "part13-results/part13-load-gated/qwen-basalt-1048576/localsuite/summary.json": {
@@ -367,19 +367,20 @@
     },
     "part13-load-gated/qwen-strata-1048576": {},
     "part13-native-strata/qwen-strata-1048576": {
-      "quality_phase_verified": false,
-      "quality_rows": 149,
+      "quality_phase_verified": true,
+      "quality_fixture_sha256": "8fc723eedd156e1360c01684d652659c33a993c37e2b2188156847393b355320",
+      "quality_rows": 184,
       "quality_errors": 0,
-      "quality_correct": 63,
+      "quality_correct": 97,
       "tool_exact_arguments": {
-        "n": 0,
-        "correct": 0
+        "n": 12,
+        "correct": 12
       },
       "tool_no_answer_text": {
-        "n": 0,
-        "correct": 0
+        "n": 12,
+        "correct": 12
       },
-      "quality_with_outer_bold_ignored": 105,
+      "quality_with_outer_bold_ignored": 139,
       "short": [
         {
           "clients": 1,
