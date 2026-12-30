@@ -9,7 +9,7 @@
   "artifacts": {
     "artifact_000": {
       "path": "raw/part13-results/part13-01/qwen-basalt-1048576/localsuite/concurrency.jsonl",
-      "count": 28
+      "count": 124
     },
     "artifact_001": {
       "path": "raw/part13-results/part13-01/qwen-basalt-1048576/localsuite/models.json"
@@ -23,22 +23,28 @@
       "count": 184
     },
     "artifact_004": {
-      "path": "raw/part13-results/part13-01/qwen-basalt-1048576/models.json"
+      "path": "raw/part13-results/part13-01/qwen-basalt-1048576/localsuite/status.json"
     },
     "artifact_005": {
+      "path": "raw/part13-results/part13-01/qwen-basalt-1048576/localsuite/summary.json"
+    },
+    "artifact_006": {
+      "path": "raw/part13-results/part13-01/qwen-basalt-1048576/models.json"
+    },
+    "artifact_007": {
       "path": "raw/part13-results/part13-01/qwen-basalt-1048576/probe.jsonl",
       "count": 8
     },
-    "artifact_006": {
+    "artifact_008": {
       "path": "raw/part13-results/part13-01/qwen-basalt-1048576/status.json"
     },
-    "artifact_007": {
+    "artifact_009": {
       "path": "raw/part13-results/part13-01/qwen-strata-1048576/status.json"
     },
-    "artifact_008": {
+    "artifact_010": {
       "path": "raw/part13-results/part13-01/qwen-strata-262144/status.json"
     },
-    "artifact_009": {
+    "artifact_011": {
       "path": "raw/part13-results/part13-01/qwen-strata-65536/status.json"
     },
     "snapshot": {

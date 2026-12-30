@@ -325,11 +325,11 @@
         },
         "artifact_001": {
           "path": "raw/5000-results/glimmer-01/vllm-base-1048576/sweep-raw.jsonl",
-          "count": 30
+          "count": 31
         },
         "artifact_002": {
           "path": "raw/5000-results/glimmer-01/vllm-base-1048576/sweep.jsonl",
-          "count": 32
+          "count": 33
         },
         "artifact_003": {
           "path": "raw/suite/gsm.jsonl",
@@ -930,6 +930,106 @@
       }
     },
     {
+      "id": "rtx5090-glimmer-part13-style-2026-12-30",
+      "date": "2026-12-30",
+      "model": "Muse Glimmer 1.5 30B",
+      "model_revision": "Basalt cc9927ff66a17699b784c3840ca2537e61a841d3; Strata GGUF 3fd47b689ebdc2e160b537717cae869a85e1811a",
+      "runtime": "Basalt 0.12.0 NVFP4; Strata 0.2.46 with UD-Q4_K_XL",
+      "hardware": "RTX 5090 32 GiB, Core Ultra 9 285K, 62 GiB usable host RAM",
+      "protocol": "Part 13-style reproduction, not exact fixtures or hardware. Fixed local short prompts at concurrency 1/4/8/20; metered current-vs-stale retrieval; selected candidate runs the local wide-suite derivative.",
+      "artifacts": {
+        "artifact_000": {
+          "path": "raw/part13-results/part13-01/glimmer-basalt-1048576/models.json"
+        },
+        "artifact_001": {
+          "path": "raw/part13-results/part13-01/glimmer-basalt-1048576/probe.jsonl",
+          "count": 6
+        },
+        "snapshot": {
+          "path": "snapshot.json",
+          "index": true
+        }
+      },
+      "directory": "results/rtx5090-glimmer-part13-style-2026-12-30",
+      "metrics": {
+        "snapshot": {
+          "snapshot_date": "2026-12-30",
+          "artifact_count": 2,
+          "incomplete_record_notes": [],
+          "suite_summaries": {},
+          "status_records": {},
+          "candidate_metrics": {
+            "part13-01/glimmer-basalt-1048576": {
+              "short": [
+                {
+                  "clients": 1,
+                  "cases": 80,
+                  "correct": 80,
+                  "strict": 80,
+                  "usage_rows": 80,
+                  "tokens": 7393,
+                  "wall_s": 15.181202734005637,
+                  "aggregate_tps": 486.9838134392215,
+                  "p95_ttft": 0.056783307998557575,
+                  "errors": 0
+                },
+                {
+                  "clients": 4,
+                  "cases": 80,
+                  "correct": 80,
+                  "strict": 80,
+                  "usage_rows": 80,
+                  "tokens": 7393,
+                  "wall_s": 8.794519088987727,
+                  "aggregate_tps": 840.6372111076917,
+                  "p95_ttft": 0.19054901399067603,
+                  "errors": 0
+                },
+                {
+                  "clients": 8,
+                  "cases": 80,
+                  "correct": 80,
+                  "strict": 80,
+                  "usage_rows": 80,
+                  "tokens": 7393,
+                  "wall_s": 6.923738882993348,
+                  "aggregate_tps": 1067.7756808765982,
+                  "p95_ttft": 0.33064134400046896,
+                  "errors": 0
+                },
+                {
+                  "clients": 20,
+                  "cases": 80,
+                  "correct": 80,
+                  "strict": 80,
+                  "usage_rows": 80,
+                  "tokens": 7393,
+                  "wall_s": 6.465226422995329,
+                  "aggregate_tps": 1143.5021012883312,
+                  "p95_ttft": 0.824692665002658,
+                  "errors": 0
+                }
+              ],
+              "retrieval": [
+                {
+                  "target": 128000,
+                  "prompt_tokens": 128088,
+                  "validated_length": true,
+                  "correct": true,
+                  "strict": true,
+                  "wall_s": 16.635338063002564,
+                  "ttft": 15.901865091000218,
+                  "error": null
+                }
+              ]
+            }
+          },
+          "quality_leaders": null,
+          "quality_leader_rule": "Highest total on 184 completed local cases, only when both candidates completed. Equal totals remain tied. See strict tool, retrieval and latency metrics separately."
+        }
+      }
+    },
+    {
       "id": "rtx5090-qwen-part13-style-2026-12-30",
       "date": "2026-12-30",
       "model": "Qwen4-35B-A3B",
@@ -940,7 +1040,7 @@
       "artifacts": {
         "artifact_000": {
           "path": "raw/part13-results/part13-01/qwen-basalt-1048576/localsuite/concurrency.jsonl",
-          "count": 28
+          "count": 124
         },
         "artifact_001": {
           "path": "raw/part13-results/part13-01/qwen-basalt-1048576/localsuite/models.json"
@@ -954,22 +1054,28 @@
           "count": 184
         },
         "artifact_004": {
-          "path": "raw/part13-results/part13-01/qwen-basalt-1048576/models.json"
+          "path": "raw/part13-results/part13-01/qwen-basalt-1048576/localsuite/status.json"
         },
         "artifact_005": {
+          "path": "raw/part13-results/part13-01/qwen-basalt-1048576/localsuite/summary.json"
+        },
+        "artifact_006": {
+          "path": "raw/part13-results/part13-01/qwen-basalt-1048576/models.json"
+        },
+        "artifact_007": {
           "path": "raw/part13-results/part13-01/qwen-basalt-1048576/probe.jsonl",
           "count": 8
         },
-        "artifact_006": {
+        "artifact_008": {
           "path": "raw/part13-results/part13-01/qwen-basalt-1048576/status.json"
         },
-        "artifact_007": {
+        "artifact_009": {
           "path": "raw/part13-results/part13-01/qwen-strata-1048576/status.json"
         },
-        "artifact_008": {
+        "artifact_010": {
           "path": "raw/part13-results/part13-01/qwen-strata-262144/status.json"
         },
-        "artifact_009": {
+        "artifact_011": {
           "path": "raw/part13-results/part13-01/qwen-strata-65536/status.json"
         },
         "snapshot": {
@@ -981,10 +1087,126 @@
       "metrics": {
         "snapshot": {
           "snapshot_date": "2026-12-30",
-          "artifact_count": 10,
+          "artifact_count": 12,
           "incomplete_record_notes": [],
-          "suite_summaries": {},
+          "suite_summaries": {
+            "part13-results/part13-01/qwen-basalt-1048576/localsuite/summary.json": {
+              "model": "qwen",
+              "base": "http://127.0.0.1:8018",
+              "max_context": 1048576,
+              "quality": {
+                "total": 184,
+                "correct": 109,
+                "by_group": {
+                  "GSM8K": {
+                    "n": 50,
+                    "correct": 23
+                  },
+                  "BBH logical deduction": {
+                    "n": 25,
+                    "correct": 24
+                  },
+                  "BBH dates": {
+                    "n": 25,
+                    "correct": 6
+                  },
+                  "BBH Boolean": {
+                    "n": 25,
+                    "correct": 0
+                  },
+                  "IFEval subset custom grader": {
+                    "n": 25,
+                    "correct": 23
+                  },
+                  "Python code tracing": {
+                    "n": 12,
+                    "correct": 11
+                  },
+                  "Tool selection and arguments": {
+                    "n": 12,
+                    "correct": 12
+                  },
+                  "Structured extraction": {
+                    "n": 10,
+                    "correct": 10
+                  }
+                }
+              },
+              "prefill": {
+                "512": {
+                  "n": 3,
+                  "correct": 1,
+                  "median_ttft": 0.08501170499948785
+                },
+                "2048": {
+                  "n": 3,
+                  "correct": 3,
+                  "median_ttft": 0.07753091699851211
+                },
+                "8192": {
+                  "n": 3,
+                  "correct": 1,
+                  "median_ttft": 0.21259220600768458
+                },
+                "32768": {
+                  "n": 3,
+                  "correct": 1,
+                  "median_ttft": 0.8830212870088872
+                },
+                "65536": {
+                  "n": 2,
+                  "correct": 0,
+                  "median_ttft": 1.8254369359929115
+                },
+                "131072": {
+                  "n": 2,
+                  "correct": 1,
+                  "median_ttft": 3.840306184007204
+                }
+              },
+              "concurrency": {
+                "1": {
+                  "requests": 4,
+                  "output_tokens": 1024,
+                  "wall_s": 2.36,
+                  "aggregate_tps": 433.55,
+                  "errors": 0
+                },
+                "2": {
+                  "requests": 8,
+                  "output_tokens": 2048,
+                  "wall_s": 3.69,
+                  "aggregate_tps": 555.19,
+                  "errors": 0
+                },
+                "4": {
+                  "requests": 16,
+                  "output_tokens": 4002,
+                  "wall_s": 4.47,
+                  "aggregate_tps": 895.73,
+                  "errors": 0
+                },
+                "8": {
+                  "requests": 32,
+                  "output_tokens": 8192,
+                  "wall_s": 6.76,
+                  "aggregate_tps": 1212.57,
+                  "errors": 0
+                },
+                "16": {
+                  "requests": 64,
+                  "output_tokens": 16384,
+                  "wall_s": 10.9,
+                  "aggregate_tps": 1503.8,
+                  "errors": 0
+                }
+              }
+            }
+          },
           "status_records": {
+            "part13-results/part13-01/qwen-basalt-1048576/localsuite/status.json": {
+              "suite_exit": 0
+            },
             "part13-results/part13-01/qwen-basalt-1048576/status.json": {
               "probe_exit": 0,
               "limit": 1048576
@@ -1007,6 +1229,93 @@
               "quality_rows": 184,
               "quality_errors": 0,
               "quality_correct": 109,
+              "tool_exact_arguments": {
+                "n": 12,
+                "correct": 12
+              },
+              "tool_no_answer_text": {
+                "n": 12,
+                "correct": 10
+              },
+              "quality_with_outer_bold_ignored": 146,
+              "suite_status": {
+                "suite_exit": 0
+              },
+              "wide_suite": {
+                "total": 184,
+                "correct": 109,
+                "by_group": {
+                  "GSM8K": {
+                    "n": 50,
+                    "correct": 23
+                  },
+                  "BBH logical deduction": {
+                    "n": 25,
+                    "correct": 24
+                  },
+                  "BBH dates": {
+                    "n": 25,
+                    "correct": 6
+                  },
+                  "BBH Boolean": {
+                    "n": 25,
+                    "correct": 0
+                  },
+                  "IFEval subset custom grader": {
+                    "n": 25,
+                    "correct": 23
+                  },
+                  "Python code tracing": {
+                    "n": 12,
+                    "correct": 11
+                  },
+                  "Tool selection and arguments": {
+                    "n": 12,
+                    "correct": 12
+                  },
+                  "Structured extraction": {
+                    "n": 10,
+                    "correct": 10
+                  }
+                }
+              },
+              "wide_concurrency": {
+                "1": {
+                  "requests": 4,
+                  "output_tokens": 1024,
+                  "wall_s": 2.36,
+                  "aggregate_tps": 433.55,
+                  "errors": 0
+                },
+                "2": {
+                  "requests": 8,
+                  "output_tokens": 2048,
+                  "wall_s": 3.69,
+                  "aggregate_tps": 555.19,
+                  "errors": 0
+                },
+                "4": {
+                  "requests": 16,
+                  "output_tokens": 4002,
+                  "wall_s": 4.47,
+                  "aggregate_tps": 895.73,
+                  "errors": 0
+                },
+                "8": {
+                  "requests": 32,
+                  "output_tokens": 8192,
+                  "wall_s": 6.76,
+                  "aggregate_tps": 1212.57,
+                  "errors": 0
+                },
+                "16": {
+                  "requests": 64,
+                  "output_tokens": 16384,
+                  "wall_s": 10.9,
+                  "aggregate_tps": 1503.8,
+                  "errors": 0
+                }
+              },
               "short": [
                 {
                   "clients": 1,

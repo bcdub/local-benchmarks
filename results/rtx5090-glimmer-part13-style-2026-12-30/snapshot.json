@@ -1,0 +1,75 @@
+{
+  "snapshot_date": "2026-12-30",
+  "artifact_count": 2,
+  "incomplete_record_notes": [],
+  "suite_summaries": {},
+  "status_records": {},
+  "candidate_metrics": {
+    "part13-01/glimmer-basalt-1048576": {
+      "short": [
+        {
+          "clients": 1,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 7393,
+          "wall_s": 15.181202734005637,
+          "aggregate_tps": 486.9838134392215,
+          "p95_ttft": 0.056783307998557575,
+          "errors": 0
+        },
+        {
+          "clients": 4,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 7393,
+          "wall_s": 8.794519088987727,
+          "aggregate_tps": 840.6372111076917,
+          "p95_ttft": 0.19054901399067603,
+          "errors": 0
+        },
+        {
+          "clients": 8,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 7393,
+          "wall_s": 6.923738882993348,
+          "aggregate_tps": 1067.7756808765982,
+          "p95_ttft": 0.33064134400046896,
+          "errors": 0
+        },
+        {
+          "clients": 20,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 7393,
+          "wall_s": 6.465226422995329,
+          "aggregate_tps": 1143.5021012883312,
+          "p95_ttft": 0.824692665002658,
+          "errors": 0
+        }
+      ],
+      "retrieval": [
+        {
+          "target": 128000,
+          "prompt_tokens": 128088,
+          "validated_length": true,
+          "correct": true,
+          "strict": true,
+          "wall_s": 16.635338063002564,
+          "ttft": 15.901865091000218,
+          "error": null
+        }
+      ]
+    }
+  },
+  "quality_leaders": null,
+  "quality_leader_rule": "Highest total on 184 completed local cases, only when both candidates completed. Equal totals remain tied. See strict tool, retrieval and latency metrics separately."
+}

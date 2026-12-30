@@ -12,11 +12,11 @@
     },
     "artifact_001": {
       "path": "raw/5000-results/glimmer-01/vllm-base-1048576/sweep-raw.jsonl",
-      "count": 30
+      "count": 31
     },
     "artifact_002": {
       "path": "raw/5000-results/glimmer-01/vllm-base-1048576/sweep.jsonl",
-      "count": 32
+      "count": 33
     },
     "artifact_003": {
       "path": "raw/suite/gsm.jsonl",

@@ -1,9 +1,125 @@
 {
   "snapshot_date": "2026-12-30",
-  "artifact_count": 10,
+  "artifact_count": 12,
   "incomplete_record_notes": [],
-  "suite_summaries": {},
+  "suite_summaries": {
+    "part13-results/part13-01/qwen-basalt-1048576/localsuite/summary.json": {
+      "model": "qwen",
+      "base": "http://127.0.0.1:8018",
+      "max_context": 1048576,
+      "quality": {
+        "total": 184,
+        "correct": 109,
+        "by_group": {
+          "GSM8K": {
+            "n": 50,
+            "correct": 23
+          },
+          "BBH logical deduction": {
+            "n": 25,
+            "correct": 24
+          },
+          "BBH dates": {
+            "n": 25,
+            "correct": 6
+          },
+          "BBH Boolean": {
+            "n": 25,
+            "correct": 0
+          },
+          "IFEval subset custom grader": {
+            "n": 25,
+            "correct": 23
+          },
+          "Python code tracing": {
+            "n": 12,
+            "correct": 11
+          },
+          "Tool selection and arguments": {
+            "n": 12,
+            "correct": 12
+          },
+          "Structured extraction": {
+            "n": 10,
+            "correct": 10
+          }
+        }
+      },
+      "prefill": {
+        "512": {
+          "n": 3,
+          "correct": 1,
+          "median_ttft": 0.08501170499948785
+        },
+        "2048": {
+          "n": 3,
+          "correct": 3,
+          "median_ttft": 0.07753091699851211
+        },
+        "8192": {
+          "n": 3,
+          "correct": 1,
+          "median_ttft": 0.21259220600768458
+        },
+        "32768": {
+          "n": 3,
+          "correct": 1,
+          "median_ttft": 0.8830212870088872
+        },
+        "65536": {
+          "n": 2,
+          "correct": 0,
+          "median_ttft": 1.8254369359929115
+        },
+        "131072": {
+          "n": 2,
+          "correct": 1,
+          "median_ttft": 3.840306184007204
+        }
+      },
+      "concurrency": {
+        "1": {
+          "requests": 4,
+          "output_tokens": 1024,
+          "wall_s": 2.36,
+          "aggregate_tps": 433.55,
+          "errors": 0
+        },
+        "2": {
+          "requests": 8,
+          "output_tokens": 2048,
+          "wall_s": 3.69,
+          "aggregate_tps": 555.19,
+          "errors": 0
+        },
+        "4": {
+          "requests": 16,
+          "output_tokens": 4002,
+          "wall_s": 4.47,
+          "aggregate_tps": 895.73,
+          "errors": 0
+        },
+        "8": {
+          "requests": 32,
+          "output_tokens": 8192,
+          "wall_s": 6.76,
+          "aggregate_tps": 1212.57,
+          "errors": 0
+        },
+        "16": {
+          "requests": 64,
+          "output_tokens": 16384,
+          "wall_s": 10.9,
+          "aggregate_tps": 1503.8,
+          "errors": 0
+        }
+      }
+    }
+  },
   "status_records": {
+    "part13-results/part13-01/qwen-basalt-1048576/localsuite/status.json": {
+      "suite_exit": 0
+    },
     "part13-results/part13-01/qwen-basalt-1048576/status.json": {
       "probe_exit": 0,
       "limit": 1048576
@@ -26,6 +142,93 @@
       "quality_rows": 184,
       "quality_errors": 0,
       "quality_correct": 109,
+      "tool_exact_arguments": {
+        "n": 12,
+        "correct": 12
+      },
+      "tool_no_answer_text": {
+        "n": 12,
+        "correct": 10
+      },
+      "quality_with_outer_bold_ignored": 146,
+      "suite_status": {
+        "suite_exit": 0
+      },
+      "wide_suite": {
+        "total": 184,
+        "correct": 109,
+        "by_group": {
+          "GSM8K": {
+            "n": 50,
+            "correct": 23
+          },
+          "BBH logical deduction": {
+            "n": 25,
+            "correct": 24
+          },
+          "BBH dates": {
+            "n": 25,
+            "correct": 6
+          },
+          "BBH Boolean": {
+            "n": 25,
+            "correct": 0
+          },
+          "IFEval subset custom grader": {
+            "n": 25,
+            "correct": 23
+          },
+          "Python code tracing": {
+            "n": 12,
+            "correct": 11
+          },
+          "Tool selection and arguments": {
+            "n": 12,
+            "correct": 12
+          },
+          "Structured extraction": {
+            "n": 10,
+            "correct": 10
+          }
+        }
+      },
+      "wide_concurrency": {
+        "1": {
+          "requests": 4,
+          "output_tokens": 1024,
+          "wall_s": 2.36,
+          "aggregate_tps": 433.55,
+          "errors": 0
+        },
+        "2": {
+          "requests": 8,
+          "output_tokens": 2048,
+          "wall_s": 3.69,
+          "aggregate_tps": 555.19,
+          "errors": 0
+        },
+        "4": {
+          "requests": 16,
+          "output_tokens": 4002,
+          "wall_s": 4.47,
+          "aggregate_tps": 895.73,
+          "errors": 0
+        },
+        "8": {
+          "requests": 32,
+          "output_tokens": 8192,
+          "wall_s": 6.76,
+          "aggregate_tps": 1212.57,
+          "errors": 0
+        },
+        "16": {
+          "requests": 64,
+          "output_tokens": 16384,
+          "wall_s": 10.9,
+          "aggregate_tps": 1503.8,
+          "errors": 0
+        }
+      },
       "short": [
         {
           "clients": 1,
