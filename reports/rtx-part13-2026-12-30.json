@@ -20,6 +20,12 @@
           "short_20_wall_s": 1.137619707005797,
           "short_20_output_tps": 1184.9302466356896,
           "short_20_p95_ttft": 0.22697160400275607,
+          "wide_16_work_validation": {
+            "requests": 64,
+            "visible_answer": 64,
+            "at_256_token_cap": 64,
+            "errors": 0
+          },
           "retrieval": {
             "128000": {
               "correct": true,
@@ -50,6 +56,12 @@
           "short_20_wall_s": 10.161715170004754,
           "short_20_output_tps": 127.43911616638967,
           "short_20_p95_ttft": 2.1452699430083157,
+          "wide_16_work_validation": {
+            "requests": 64,
+            "visible_answer": 2,
+            "at_256_token_cap": 4,
+            "errors": 0
+          },
           "retrieval": {
             "128000": {
               "correct": true,
@@ -108,6 +120,12 @@
           "short_20_wall_s": 6.465226422995329,
           "short_20_output_tps": 1143.5021012883312,
           "short_20_p95_ttft": 0.824692665002658,
+          "wide_16_work_validation": {
+            "requests": 64,
+            "visible_answer": 64,
+            "at_256_token_cap": 64,
+            "errors": 0
+          },
           "retrieval": {
             "128000": {
               "correct": true,
@@ -132,6 +150,7 @@
             "part13-01/glimmer-strata-1048576",
             "part13-01/glimmer-strata-262144",
             "part13-01/glimmer-strata-65536",
+            "part13-native-strata/glimmer-strata-1048576",
             "part13-strata-validation/glimmer-strata-1048576",
             "part13-strata-validation/glimmer-strata-262144",
             "part13-strata-validation/glimmer-strata-65536"
@@ -158,6 +177,12 @@
           "short_20_wall_s": 1.4320045459999164,
           "short_20_output_tps": 941.33779376988,
           "short_20_p95_ttft": 0.30175922399939736,
+          "wide_16_work_validation": {
+            "requests": 64,
+            "visible_answer": 64,
+            "at_256_token_cap": 64,
+            "errors": 0
+          },
           "retrieval": {
             "128000": {
               "correct": true,
@@ -203,6 +228,7 @@
           "short_20_wall_s": 8.438218127000255,
           "short_20_output_tps": 877.9104650419256,
           "short_20_p95_ttft": 1.0562297740007125,
+          "wide_16_work_validation": null,
           "retrieval": {
             "128000": {
               "correct": true,

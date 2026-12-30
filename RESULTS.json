@@ -403,7 +403,7 @@
         },
         "artifact_001": {
           "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/localsuite/quality.jsonl",
-          "count": 14
+          "count": 46
         },
         "artifact_002": {
           "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/models.json"
@@ -436,9 +436,9 @@
           "candidate_metrics": {
             "part13-glimmer-basalt/glimmer-basalt-1048576": {
               "quality_phase_verified": false,
-              "quality_rows": 14,
+              "quality_rows": 46,
               "quality_errors": 0,
-              "quality_correct": 14,
+              "quality_correct": 44,
               "tool_exact_arguments": {
                 "n": 0,
                 "correct": 0
@@ -447,7 +447,7 @@
                 "n": 0,
                 "correct": 0
               },
-              "quality_with_outer_bold_ignored": 14,
+              "quality_with_outer_bold_ignored": 44,
               "short": [
                 {
                   "clients": 1,
@@ -753,6 +753,38 @@
             },
             "part13-final/qwen-basalt-262144": {},
             "part13-load-gated/qwen-basalt-1048576": {
+              "wide_concurrency_validation": {
+                "1": {
+                  "requests": 4,
+                  "visible_answer": 4,
+                  "at_256_token_cap": 4,
+                  "errors": 0
+                },
+                "2": {
+                  "requests": 8,
+                  "visible_answer": 8,
+                  "at_256_token_cap": 8,
+                  "errors": 0
+                },
+                "4": {
+                  "requests": 16,
+                  "visible_answer": 16,
+                  "at_256_token_cap": 16,
+                  "errors": 0
+                },
+                "8": {
+                  "requests": 32,
+                  "visible_answer": 32,
+                  "at_256_token_cap": 32,
+                  "errors": 0
+                },
+                "16": {
+                  "requests": 64,
+                  "visible_answer": 64,
+                  "at_256_token_cap": 64,
+                  "errors": 0
+                }
+              },
               "quality_phase_verified": true,
               "quality_rows": 184,
               "quality_errors": 0,
@@ -1572,30 +1604,33 @@
           "path": "raw/part13-results/part13-01/glimmer-strata-65536/status.json"
         },
         "artifact_015": {
-          "path": "raw/part13-results/part13-strata-validation/glimmer-strata-1048576/diagnosis.json"
+          "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/launch.json"
         },
         "artifact_016": {
-          "path": "raw/part13-results/part13-strata-validation/glimmer-strata-1048576/launch.json"
+          "path": "raw/part13-results/part13-strata-validation/glimmer-strata-1048576/diagnosis.json"
         },
         "artifact_017": {
-          "path": "raw/part13-results/part13-strata-validation/glimmer-strata-1048576/status.json"
+          "path": "raw/part13-results/part13-strata-validation/glimmer-strata-1048576/launch.json"
         },
         "artifact_018": {
-          "path": "raw/part13-results/part13-strata-validation/glimmer-strata-262144/diagnosis.json"
+          "path": "raw/part13-results/part13-strata-validation/glimmer-strata-1048576/status.json"
         },
         "artifact_019": {
-          "path": "raw/part13-results/part13-strata-validation/glimmer-strata-262144/launch.json"
+          "path": "raw/part13-results/part13-strata-validation/glimmer-strata-262144/diagnosis.json"
         },
         "artifact_020": {
-          "path": "raw/part13-results/part13-strata-validation/glimmer-strata-262144/status.json"
+          "path": "raw/part13-results/part13-strata-validation/glimmer-strata-262144/launch.json"
         },
         "artifact_021": {
-          "path": "raw/part13-results/part13-strata-validation/glimmer-strata-65536/diagnosis.json"
+          "path": "raw/part13-results/part13-strata-validation/glimmer-strata-262144/status.json"
         },
         "artifact_022": {
-          "path": "raw/part13-results/part13-strata-validation/glimmer-strata-65536/launch.json"
+          "path": "raw/part13-results/part13-strata-validation/glimmer-strata-65536/diagnosis.json"
         },
         "artifact_023": {
+          "path": "raw/part13-results/part13-strata-validation/glimmer-strata-65536/launch.json"
+        },
+        "artifact_024": {
           "path": "raw/part13-results/part13-strata-validation/glimmer-strata-65536/status.json"
         },
         "snapshot": {
@@ -1607,7 +1642,7 @@
       "metrics": {
         "snapshot": {
           "snapshot_date": "2026-12-30",
-          "artifact_count": 24,
+          "artifact_count": 25,
           "incomplete_record_notes": [],
           "suite_summaries": {
             "part13-results/part13-01/glimmer-basalt-1048576/localsuite/summary.json": {
@@ -1758,6 +1793,38 @@
           },
           "candidate_metrics": {
             "part13-01/glimmer-basalt-1048576": {
+              "wide_concurrency_validation": {
+                "1": {
+                  "requests": 4,
+                  "visible_answer": 4,
+                  "at_256_token_cap": 4,
+                  "errors": 0
+                },
+                "2": {
+                  "requests": 8,
+                  "visible_answer": 8,
+                  "at_256_token_cap": 8,
+                  "errors": 0
+                },
+                "4": {
+                  "requests": 16,
+                  "visible_answer": 16,
+                  "at_256_token_cap": 16,
+                  "errors": 0
+                },
+                "8": {
+                  "requests": 32,
+                  "visible_answer": 32,
+                  "at_256_token_cap": 32,
+                  "errors": 0
+                },
+                "16": {
+                  "requests": 64,
+                  "visible_answer": 64,
+                  "at_256_token_cap": 64,
+                  "errors": 0
+                }
+              },
               "quality_phase_verified": true,
               "quality_rows": 184,
               "quality_errors": 0,
@@ -1954,6 +2021,7 @@
                 "limit": 65536
               }
             },
+            "part13-native-strata/glimmer-strata-1048576": {},
             "part13-strata-validation/glimmer-strata-1048576": {
               "probe_status": {
                 "start_or_smoke_exit": 3,
@@ -2416,6 +2484,38 @@
           },
           "candidate_metrics": {
             "part13-01/qwen-basalt-1048576": {
+              "wide_concurrency_validation": {
+                "1": {
+                  "requests": 4,
+                  "visible_answer": 4,
+                  "at_256_token_cap": 4,
+                  "errors": 0
+                },
+                "2": {
+                  "requests": 8,
+                  "visible_answer": 8,
+                  "at_256_token_cap": 8,
+                  "errors": 0
+                },
+                "4": {
+                  "requests": 16,
+                  "visible_answer": 16,
+                  "at_256_token_cap": 15,
+                  "errors": 0
+                },
+                "8": {
+                  "requests": 32,
+                  "visible_answer": 32,
+                  "at_256_token_cap": 32,
+                  "errors": 0
+                },
+                "16": {
+                  "requests": 64,
+                  "visible_answer": 64,
+                  "at_256_token_cap": 64,
+                  "errors": 0
+                }
+              },
               "quality_phase_verified": true,
               "quality_rows": 184,
               "quality_errors": 0,
@@ -2613,6 +2713,38 @@
               }
             },
             "part13-native-strata/qwen-strata-1048576": {
+              "wide_concurrency_validation": {
+                "1": {
+                  "requests": 4,
+                  "visible_answer": 2,
+                  "at_256_token_cap": 4,
+                  "errors": 0
+                },
+                "2": {
+                  "requests": 8,
+                  "visible_answer": 3,
+                  "at_256_token_cap": 8,
+                  "errors": 0
+                },
+                "4": {
+                  "requests": 16,
+                  "visible_answer": 2,
+                  "at_256_token_cap": 5,
+                  "errors": 0
+                },
+                "8": {
+                  "requests": 32,
+                  "visible_answer": 3,
+                  "at_256_token_cap": 4,
+                  "errors": 0
+                },
+                "16": {
+                  "requests": 64,
+                  "visible_answer": 2,
+                  "at_256_token_cap": 4,
+                  "errors": 0
+                }
+              },
               "quality_phase_verified": true,
               "quality_rows": 184,
               "quality_errors": 0,
