@@ -67,7 +67,7 @@
     },
     "artifact_018": {
       "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/localsuite/quality.jsonl",
-      "count": 95
+      "count": 117
     },
     "artifact_019": {
       "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/models.json"
