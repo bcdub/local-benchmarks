@@ -291,7 +291,7 @@
       "engines": {
         "basalt": {
           "run": "part13-glimmer-basalt/glimmer-basalt-1048576",
-          "state": "quality phase complete",
+          "state": "complete",
           "strict_quality": 179,
           "quality_fixture_sha256": "8fc723eedd156e1360c01684d652659c33a993c37e2b2188156847393b355320",
           "outer_bold_ignored": 179,
@@ -302,7 +302,12 @@
           "short_20_wall_s": 8.438218127000255,
           "short_20_output_tps": 877.9104650419256,
           "short_20_p95_ttft": 1.0562297740007125,
-          "wide_16_work_validation": null,
+          "wide_16_work_validation": {
+            "requests": 64,
+            "visible_answer": 64,
+            "at_256_token_cap": 64,
+            "errors": 0
+          },
           "retrieval": {
             "128000": {
               "correct": true,

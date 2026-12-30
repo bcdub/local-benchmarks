@@ -12,7 +12,7 @@
     },
     "artifact_001": {
       "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/localsuite/concurrency.jsonl",
-      "count": 51
+      "count": 124
     },
     "artifact_002": {
       "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/localsuite/prefill.jsonl",
@@ -23,13 +23,19 @@
       "count": 184
     },
     "artifact_004": {
-      "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/models.json"
+      "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/localsuite/status.json"
     },
     "artifact_005": {
+      "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/localsuite/summary.json"
+    },
+    "artifact_006": {
+      "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/models.json"
+    },
+    "artifact_007": {
       "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/probe.jsonl",
       "count": 8
     },
-    "artifact_006": {
+    "artifact_008": {
       "path": "raw/part13-results/part13-glimmer-basalt/glimmer-basalt-1048576/status.json"
     },
     "snapshot": {
