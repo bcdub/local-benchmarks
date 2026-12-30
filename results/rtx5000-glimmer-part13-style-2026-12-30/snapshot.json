@@ -55,6 +55,18 @@
           "p95_ttft": 1.0562297740007125,
           "errors": 0
         }
+      ],
+      "retrieval": [
+        {
+          "target": 128000,
+          "prompt_tokens": 128088,
+          "validated_length": true,
+          "correct": true,
+          "strict": true,
+          "wall_s": 21.15298434000033,
+          "ttft": 20.201756565000323,
+          "error": null
+        }
       ]
     }
   },

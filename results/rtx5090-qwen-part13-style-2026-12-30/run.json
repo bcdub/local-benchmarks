@@ -90,37 +90,44 @@
       "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/launch.json"
     },
     "artifact_025": {
-      "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/models.json"
+      "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/localsuite/quality.jsonl",
+      "count": 22
     },
     "artifact_026": {
-      "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/probe.jsonl",
-      "count": 7
+      "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/models.json"
     },
     "artifact_027": {
-      "path": "raw/part13-results/part13-strata-validation/qwen-strata-1048576/diagnosis.json"
+      "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/probe.jsonl",
+      "count": 8
     },
     "artifact_028": {
-      "path": "raw/part13-results/part13-strata-validation/qwen-strata-1048576/launch.json"
+      "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/status.json"
     },
     "artifact_029": {
-      "path": "raw/part13-results/part13-strata-validation/qwen-strata-1048576/status.json"
+      "path": "raw/part13-results/part13-strata-validation/qwen-strata-1048576/diagnosis.json"
     },
     "artifact_030": {
-      "path": "raw/part13-results/part13-strata-validation/qwen-strata-262144/diagnosis.json"
+      "path": "raw/part13-results/part13-strata-validation/qwen-strata-1048576/launch.json"
     },
     "artifact_031": {
-      "path": "raw/part13-results/part13-strata-validation/qwen-strata-262144/launch.json"
+      "path": "raw/part13-results/part13-strata-validation/qwen-strata-1048576/status.json"
     },
     "artifact_032": {
-      "path": "raw/part13-results/part13-strata-validation/qwen-strata-262144/status.json"
+      "path": "raw/part13-results/part13-strata-validation/qwen-strata-262144/diagnosis.json"
     },
     "artifact_033": {
-      "path": "raw/part13-results/part13-strata-validation/qwen-strata-65536/diagnosis.json"
+      "path": "raw/part13-results/part13-strata-validation/qwen-strata-262144/launch.json"
     },
     "artifact_034": {
-      "path": "raw/part13-results/part13-strata-validation/qwen-strata-65536/launch.json"
+      "path": "raw/part13-results/part13-strata-validation/qwen-strata-262144/status.json"
     },
     "artifact_035": {
+      "path": "raw/part13-results/part13-strata-validation/qwen-strata-65536/diagnosis.json"
+    },
+    "artifact_036": {
+      "path": "raw/part13-results/part13-strata-validation/qwen-strata-65536/launch.json"
+    },
+    "artifact_037": {
       "path": "raw/part13-results/part13-strata-validation/qwen-strata-65536/status.json"
     },
     "snapshot": {
