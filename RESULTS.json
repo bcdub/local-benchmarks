@@ -864,7 +864,7 @@
         },
         "artifact_018": {
           "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/localsuite/quality.jsonl",
-          "count": 133
+          "count": 134
         },
         "artifact_019": {
           "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/models.json"
@@ -1253,7 +1253,7 @@
             "part13-load-gated/qwen-strata-1048576": {},
             "part13-native-strata/qwen-strata-1048576": {
               "quality_phase_verified": false,
-              "quality_rows": 133,
+              "quality_rows": 134,
               "quality_errors": 0,
               "quality_correct": 51,
               "tool_exact_arguments": {

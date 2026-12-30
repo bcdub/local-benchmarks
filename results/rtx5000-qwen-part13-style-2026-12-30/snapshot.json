@@ -368,7 +368,7 @@
     "part13-load-gated/qwen-strata-1048576": {},
     "part13-native-strata/qwen-strata-1048576": {
       "quality_phase_verified": false,
-      "quality_rows": 133,
+      "quality_rows": 134,
       "quality_errors": 0,
       "quality_correct": 51,
       "tool_exact_arguments": {
