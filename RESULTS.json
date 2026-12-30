@@ -863,11 +863,18 @@
           "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/launch.json"
         },
         "artifact_018": {
-          "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/models.json"
+          "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/localsuite/quality.jsonl",
+          "count": 7
         },
         "artifact_019": {
+          "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/models.json"
+        },
+        "artifact_020": {
           "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/probe.jsonl",
-          "count": 7
+          "count": 8
+        },
+        "artifact_021": {
+          "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/status.json"
         },
         "snapshot": {
           "path": "snapshot.json",
@@ -878,7 +885,7 @@
       "metrics": {
         "snapshot": {
           "snapshot_date": "2026-12-30",
-          "artifact_count": 20,
+          "artifact_count": 22,
           "incomplete_record_notes": [],
           "suite_summaries": {
             "part13-results/part13-load-gated/qwen-basalt-1048576/localsuite/summary.json": {
@@ -1003,6 +1010,10 @@
               "suite_exit": 0
             },
             "part13-results/part13-load-gated/qwen-basalt-1048576/status.json": {
+              "probe_exit": 0,
+              "limit": 1048576
+            },
+            "part13-results/part13-native-strata/qwen-strata-1048576/status.json": {
               "probe_exit": 0,
               "limit": 1048576
             }
@@ -1241,6 +1252,19 @@
             },
             "part13-load-gated/qwen-strata-1048576": {},
             "part13-native-strata/qwen-strata-1048576": {
+              "quality_phase_verified": false,
+              "quality_rows": 7,
+              "quality_errors": 0,
+              "quality_correct": 5,
+              "tool_exact_arguments": {
+                "n": 0,
+                "correct": 0
+              },
+              "tool_no_answer_text": {
+                "n": 0,
+                "correct": 0
+              },
+              "quality_with_outer_bold_ignored": 5,
               "short": [
                 {
                   "clients": 1,
@@ -1319,8 +1343,26 @@
                   "visible_answer": true,
                   "reasoning_tokens": 77,
                   "output_cap": 512
+                },
+                {
+                  "target": 800000,
+                  "prompt_tokens": 800001,
+                  "validated_length": true,
+                  "correct": true,
+                  "strict": true,
+                  "wall_s": 114.20228972699988,
+                  "ttft": 113.1179623700009,
+                  "error": null,
+                  "finish": "stop",
+                  "visible_answer": true,
+                  "reasoning_tokens": 75,
+                  "output_cap": 512
                 }
-              ]
+              ],
+              "probe_status": {
+                "probe_exit": 0,
+                "limit": 1048576
+              }
             }
           },
           "qwen_placement_controls": {},
