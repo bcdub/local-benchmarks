@@ -335,6 +335,7 @@
       }
     }
   },
+  "qwen_placement_controls": {},
   "quality_leaders": null,
   "quality_leader_rule": "Highest total on 184 completed local cases, only when both candidates completed. Equal totals remain tied. See strict tool, retrieval and latency metrics separately."
 }

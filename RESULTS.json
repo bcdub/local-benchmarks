@@ -417,17 +417,21 @@
           "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/launch.json"
         },
         "artifact_006": {
-          "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/localsuite/quality.jsonl",
-          "count": 14
+          "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/localsuite/prefill.jsonl",
+          "count": 15
         },
         "artifact_007": {
-          "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/models.json"
+          "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/localsuite/quality.jsonl",
+          "count": 184
         },
         "artifact_008": {
+          "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/models.json"
+        },
+        "artifact_009": {
           "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/probe.jsonl",
           "count": 8
         },
-        "artifact_009": {
+        "artifact_010": {
           "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/status.json"
         },
         "snapshot": {
@@ -439,7 +443,7 @@
       "metrics": {
         "snapshot": {
           "snapshot_date": "2026-12-30",
-          "artifact_count": 10,
+          "artifact_count": 11,
           "incomplete_record_notes": [],
           "suite_summaries": {},
           "status_records": {
@@ -461,18 +465,18 @@
             },
             "part13-final/qwen-basalt-262144": {},
             "part13-load-gated/qwen-basalt-1048576": {
-              "quality_rows": 14,
+              "quality_rows": 184,
               "quality_errors": 0,
-              "quality_correct": 7,
+              "quality_correct": 103,
               "tool_exact_arguments": {
-                "n": 0,
-                "correct": 0
+                "n": 12,
+                "correct": 12
               },
               "tool_no_answer_text": {
-                "n": 0,
-                "correct": 0
+                "n": 12,
+                "correct": 10
               },
-              "quality_with_outer_bold_ignored": 9,
+              "quality_with_outer_bold_ignored": 142,
               "short": [
                 {
                   "clients": 1,
@@ -561,6 +565,7 @@
               }
             }
           },
+          "qwen_placement_controls": {},
           "quality_leaders": null,
           "quality_leader_rule": "Highest total on 184 completed local cases, only when both candidates completed. Equal totals remain tied. See strict tool, retrieval and latency metrics separately."
         }
@@ -1533,6 +1538,7 @@
               }
             }
           },
+          "qwen_placement_controls": {},
           "quality_leaders": null,
           "quality_leader_rule": "Highest total on 184 completed local cases, only when both candidates completed. Equal totals remain tied. See strict tool, retrieval and latency metrics separately."
         }
@@ -1602,13 +1608,29 @@
           "path": "raw/part13-results/part13-01/qwen-basalt-ab-ram-cap64/models.json"
         },
         "artifact_016": {
-          "path": "raw/part13-results/part13-01/qwen-strata-1048576/status.json"
+          "path": "raw/part13-results/part13-01/qwen-basalt-ab-ram-cap64/probe.jsonl",
+          "count": 4
         },
         "artifact_017": {
-          "path": "raw/part13-results/part13-01/qwen-strata-262144/status.json"
+          "path": "raw/part13-results/part13-01/qwen-basalt-ab-ram-cap64/status.json"
         },
         "artifact_018": {
+          "path": "raw/part13-results/part13-01/qwen-strata-1048576/status.json"
+        },
+        "artifact_019": {
+          "path": "raw/part13-results/part13-01/qwen-strata-262144/status.json"
+        },
+        "artifact_020": {
           "path": "raw/part13-results/part13-01/qwen-strata-65536/status.json"
+        },
+        "artifact_021": {
+          "path": "raw/part13-results/part13-strata-validation/qwen-strata-1048576/launch.json"
+        },
+        "artifact_022": {
+          "path": "raw/part13-results/part13-strata-validation/qwen-strata-1048576/status.json"
+        },
+        "artifact_023": {
+          "path": "raw/part13-results/part13-strata-validation/qwen-strata-262144/launch.json"
         },
         "snapshot": {
           "path": "snapshot.json",
@@ -1619,7 +1641,7 @@
       "metrics": {
         "snapshot": {
           "snapshot_date": "2026-12-30",
-          "artifact_count": 19,
+          "artifact_count": 24,
           "incomplete_record_notes": [],
           "suite_summaries": {
             "part13-results/part13-01/qwen-basalt-1048576/localsuite/summary.json": {
@@ -1751,6 +1773,10 @@
               "probe_exit": 0,
               "limit": 16384
             },
+            "part13-results/part13-01/qwen-basalt-ab-ram-cap64/status.json": {
+              "probe_exit": 0,
+              "limit": 16384
+            },
             "part13-results/part13-01/qwen-strata-1048576/status.json": {
               "start_or_smoke_exit": 3,
               "limit": 1048576
@@ -1762,6 +1788,10 @@
             "part13-results/part13-01/qwen-strata-65536/status.json": {
               "start_or_smoke_exit": 3,
               "limit": 65536
+            },
+            "part13-results/part13-strata-validation/qwen-strata-1048576/status.json": {
+              "start_or_smoke_exit": 3,
+              "limit": 1048576
             }
           },
           "candidate_metrics": {
@@ -1959,6 +1989,66 @@
               "probe_status": {
                 "start_or_smoke_exit": 3,
                 "limit": 65536
+              }
+            },
+            "part13-strata-validation/qwen-strata-1048576": {
+              "probe_status": {
+                "start_or_smoke_exit": 3,
+                "limit": 1048576
+              }
+            },
+            "part13-strata-validation/qwen-strata-262144": {}
+          },
+          "qwen_placement_controls": {
+            "part13-01/qwen-basalt-ab-direct-auto": {
+              "ple_io": "direct",
+              "expert_cache_cap": null,
+              "configured_context": 16384,
+              "sample": {
+                "clients": 1,
+                "cases": 80,
+                "correct": 80,
+                "strict": 80,
+                "usage_rows": 80,
+                "tokens": 1348,
+                "wall_s": 10.34843657098827,
+                "aggregate_tps": 130.261222625561,
+                "p95_ttft": 0.04462247200717684,
+                "errors": 0
+              }
+            },
+            "part13-01/qwen-basalt-ab-ram-auto": {
+              "ple_io": "ram",
+              "expert_cache_cap": null,
+              "configured_context": 16384,
+              "sample": {
+                "clients": 1,
+                "cases": 80,
+                "correct": 80,
+                "strict": 80,
+                "usage_rows": 80,
+                "tokens": 1348,
+                "wall_s": 11.39674124699377,
+                "aggregate_tps": 118.27942486239873,
+                "p95_ttft": 0.0435674970067339,
+                "errors": 0
+              }
+            },
+            "part13-01/qwen-basalt-ab-ram-cap64": {
+              "ple_io": "ram",
+              "expert_cache_cap": 64,
+              "configured_context": 16384,
+              "sample": {
+                "clients": 1,
+                "cases": 80,
+                "correct": 80,
+                "strict": 80,
+                "usage_rows": 80,
+                "tokens": 1350,
+                "wall_s": 26.087728220009012,
+                "aggregate_tps": 51.74846918884122,
+                "p95_ttft": 0.18618787500599865,
+                "errors": 0
               }
             }
           },

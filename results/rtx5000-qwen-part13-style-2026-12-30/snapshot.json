@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-12-30",
-  "artifact_count": 10,
+  "artifact_count": 11,
   "incomplete_record_notes": [],
   "suite_summaries": {},
   "status_records": {
@@ -22,18 +22,18 @@
     },
     "part13-final/qwen-basalt-262144": {},
     "part13-load-gated/qwen-basalt-1048576": {
-      "quality_rows": 14,
+      "quality_rows": 184,
       "quality_errors": 0,
-      "quality_correct": 7,
+      "quality_correct": 103,
       "tool_exact_arguments": {
-        "n": 0,
-        "correct": 0
+        "n": 12,
+        "correct": 12
       },
       "tool_no_answer_text": {
-        "n": 0,
-        "correct": 0
+        "n": 12,
+        "correct": 10
       },
-      "quality_with_outer_bold_ignored": 9,
+      "quality_with_outer_bold_ignored": 142,
       "short": [
         {
           "clients": 1,
@@ -122,6 +122,7 @@
       }
     }
   },
+  "qwen_placement_controls": {},
   "quality_leaders": null,
   "quality_leader_rule": "Highest total on 184 completed local cases, only when both candidates completed. Equal totals remain tied. See strict tool, retrieval and latency metrics separately."
 }

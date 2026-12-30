@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-12-30",
-  "artifact_count": 19,
+  "artifact_count": 24,
   "incomplete_record_notes": [],
   "suite_summaries": {
     "part13-results/part13-01/qwen-basalt-1048576/localsuite/summary.json": {
@@ -132,6 +132,10 @@
       "probe_exit": 0,
       "limit": 16384
     },
+    "part13-results/part13-01/qwen-basalt-ab-ram-cap64/status.json": {
+      "probe_exit": 0,
+      "limit": 16384
+    },
     "part13-results/part13-01/qwen-strata-1048576/status.json": {
       "start_or_smoke_exit": 3,
       "limit": 1048576
@@ -143,6 +147,10 @@
     "part13-results/part13-01/qwen-strata-65536/status.json": {
       "start_or_smoke_exit": 3,
       "limit": 65536
+    },
+    "part13-results/part13-strata-validation/qwen-strata-1048576/status.json": {
+      "start_or_smoke_exit": 3,
+      "limit": 1048576
     }
   },
   "candidate_metrics": {
@@ -340,6 +348,66 @@
       "probe_status": {
         "start_or_smoke_exit": 3,
         "limit": 65536
+      }
+    },
+    "part13-strata-validation/qwen-strata-1048576": {
+      "probe_status": {
+        "start_or_smoke_exit": 3,
+        "limit": 1048576
+      }
+    },
+    "part13-strata-validation/qwen-strata-262144": {}
+  },
+  "qwen_placement_controls": {
+    "part13-01/qwen-basalt-ab-direct-auto": {
+      "ple_io": "direct",
+      "expert_cache_cap": null,
+      "configured_context": 16384,
+      "sample": {
+        "clients": 1,
+        "cases": 80,
+        "correct": 80,
+        "strict": 80,
+        "usage_rows": 80,
+        "tokens": 1348,
+        "wall_s": 10.34843657098827,
+        "aggregate_tps": 130.261222625561,
+        "p95_ttft": 0.04462247200717684,
+        "errors": 0
+      }
+    },
+    "part13-01/qwen-basalt-ab-ram-auto": {
+      "ple_io": "ram",
+      "expert_cache_cap": null,
+      "configured_context": 16384,
+      "sample": {
+        "clients": 1,
+        "cases": 80,
+        "correct": 80,
+        "strict": 80,
+        "usage_rows": 80,
+        "tokens": 1348,
+        "wall_s": 11.39674124699377,
+        "aggregate_tps": 118.27942486239873,
+        "p95_ttft": 0.0435674970067339,
+        "errors": 0
+      }
+    },
+    "part13-01/qwen-basalt-ab-ram-cap64": {
+      "ple_io": "ram",
+      "expert_cache_cap": 64,
+      "configured_context": 16384,
+      "sample": {
+        "clients": 1,
+        "cases": 80,
+        "correct": 80,
+        "strict": 80,
+        "usage_rows": 80,
+        "tokens": 1350,
+        "wall_s": 26.087728220009012,
+        "aggregate_tps": 51.74846918884122,
+        "p95_ttft": 0.18618787500599865,
+        "errors": 0
       }
     }
   },
