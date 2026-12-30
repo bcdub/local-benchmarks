@@ -51,16 +51,7 @@ def render(report):
         for depth in ('128000', '400000', '800000'):
             lines.append(f'| {GPU[c["gpu"]]} | {MODEL[c["model"]]} | {int(depth)//1000}K | {retrieval(b, depth)} | {retrieval(s, depth)} |')
     lines += ['', 'The table shows the original matched retrieval runs. A separate higher-cap diagnostic is not used to rank them.', '',
-              '## Thinkingless Q4_K_M', '', '| GPU | Local quality | 1-client short batch |', '| --- | --- | --- |']
-    for c in cells:
-        if c['model'] != 'glimmer':
-            continue
-        q4 = c.get('thinkingless_q4') or {}
-        short = q4.get('short_1_client') or {}
-        batch = elapsed(short.get('wall_s')) if short.get('correct') == short.get('cases') == 80 else '—'
-        lines.append(f'| {GPU[c["gpu"]]} | {quality(q4)} | {batch} |')
-    lines += ['', 'This is the separate llama.cpp 8K candidate, not an engine-only or long-context comparison. '
-              'See the [testing queue](rtx-testing-queue.md).', '']
+              'See the [testing queue](rtx-testing-queue.md) for active and withdrawn candidates.', '']
     return '\n'.join(lines)
 
 

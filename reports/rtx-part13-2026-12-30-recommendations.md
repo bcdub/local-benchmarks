@@ -13,8 +13,8 @@ On exact Qwen4 grading, paired disagreement matters: of the 184 matched cases, B
 
 The RTX 5090 Glimmer wide-suite concurrency run independently supports the Basalt default. At 16 offered clients, all 64 unique prompt fixtures matched by hash and design; both configurations produced visible text and 16,384 metered output tokens, with every request reaching the 256-token cap. Basalt took 20.55 s (797.35 output tok/s); Strata took 61.58 s (266.08 output tok/s). This is matched capped generation throughput, not a task-correctness result. The metered input token counts differ by 11 per request despite the identical external prompts.
 
-### Thinkingless Q4_K_M (8K, llama.cpp)
+### Withdrawn candidate: Thinkingless Q4_K_M
 
-On RTX 5090, Thinkingless scored **182/184** on the same verified fixtures as Basalt (180) and Strata (181), with no request errors. It got all 12 tool arguments right but passed 0/12 under strict tool-only output. Its matched single-client short batch went 80/80 in 71.40 s, versus 15.18 s for Basalt and 25.57 s for Strata. Keep Basalt as the default. Do not stage Q5_K_M for quality on this evidence. If a smaller GGUF or more KV headroom is itself useful, IQ4_XS is a focused follow-up on the same engine, but do not expect a smaller file alone to close the measured gap. A same-engine baseline is required before attributing that gap to the Thinkingless edit. RTX PRO 5000 run remains queued.
+Withdrawn at the operator’s request and excluded from recommendations. The completed RTX 5090 run remains in the raw archive for reproducibility. The RTX PRO 5000 job was cancelled before staging; there is no result for that card.
 
 Neither recommendation changes pool routing. If tool-only compliance is mandatory, use the strict score and verify any output adapter separately; do not substitute an argument-only score.
