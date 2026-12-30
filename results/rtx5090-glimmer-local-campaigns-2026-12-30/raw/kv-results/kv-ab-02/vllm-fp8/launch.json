@@ -1,0 +1,22 @@
+[
+  "--shm-size=8g",
+  "-v",
+  "/root/.cache/blackwell-turbo/hf:/root/.cache/huggingface",
+  "vllm/vllm-openai@sha256:e760a86e1dff59a3d62292d82cc288d695aa5841789623a5ceee746b68649385",
+  "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+  "--served-model-name",
+  "muse-glimmer-1.5",
+  "--max-model-len",
+  "262144",
+  "--max-num-seqs",
+  "64",
+  "--gpu-memory-utilization",
+  "0.91",
+  "--limit-mm-per-prompt",
+  "{\"video\":0,\"image\":0}",
+  "--max-num-batched-tokens",
+  "4096",
+  "--enable-prefix-caching",
+  "--kv-cache-dtype",
+  "fp8"
+]

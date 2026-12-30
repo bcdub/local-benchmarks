@@ -321,18 +321,21 @@
       "protocol": "Archive snapshot of local context sweeps, suite derivatives, and KV experiments; phase, limits and success are recorded in raw artifacts. The 5000 run may still be in progress. Not the external Part 13 protocol.",
       "artifacts": {
         "artifact_000": {
-          "path": "raw/5000-results/glimmer-01/vllm-base-1048576/sweep-raw.jsonl",
-          "count": 19
+          "path": "raw/5000-results/glimmer-01/vllm-base-1048576/launch.json"
         },
         "artifact_001": {
-          "path": "raw/5000-results/glimmer-01/vllm-base-1048576/sweep.jsonl",
-          "count": 20
+          "path": "raw/5000-results/glimmer-01/vllm-base-1048576/sweep-raw.jsonl",
+          "count": 29
         },
         "artifact_002": {
+          "path": "raw/5000-results/glimmer-01/vllm-base-1048576/sweep.jsonl",
+          "count": 31
+        },
+        "artifact_003": {
           "path": "raw/suite/gsm.jsonl",
           "count": 1319
         },
-        "artifact_003": {
+        "artifact_004": {
           "path": "raw/suite/ife.jsonl",
           "count": 541
         },
@@ -345,7 +348,7 @@
       "metrics": {
         "snapshot": {
           "snapshot_date": "2026-12-30",
-          "artifact_count": 4,
+          "artifact_count": 5,
           "incomplete_record_notes": [],
           "suite_summaries": {},
           "status_records": {}
@@ -402,137 +405,155 @@
           "count": 18
         },
         "artifact_010": {
+          "path": "raw/kv-results/kv-ab-01/vllm-gpu/launch.json"
+        },
+        "artifact_011": {
           "path": "raw/kv-results/kv-ab-01/vllm-gpu/raw.jsonl",
           "count": 1
         },
-        "artifact_011": {
+        "artifact_012": {
           "path": "raw/kv-results/kv-ab-01/vllm-gpu/status.json"
         },
-        "artifact_012": {
+        "artifact_013": {
           "path": "raw/kv-results/kv-ab-01/vllm-gpu/summary.jsonl",
           "count": 1
         },
-        "artifact_013": {
+        "artifact_014": {
+          "path": "raw/kv-results/kv-ab-02/sgl-gpu/launch.json"
+        },
+        "artifact_015": {
           "path": "raw/kv-results/kv-ab-02/sgl-gpu/raw.jsonl",
           "count": 26
         },
-        "artifact_014": {
+        "artifact_016": {
           "path": "raw/kv-results/kv-ab-02/sgl-gpu/status.json"
         },
-        "artifact_015": {
+        "artifact_017": {
           "path": "raw/kv-results/kv-ab-02/sgl-gpu/summary.jsonl",
           "count": 26
         },
-        "artifact_016": {
+        "artifact_018": {
+          "path": "raw/kv-results/kv-ab-02/sgl-host/launch.json"
+        },
+        "artifact_019": {
           "path": "raw/kv-results/kv-ab-02/sgl-host/raw.jsonl",
           "count": 26
         },
-        "artifact_017": {
+        "artifact_020": {
           "path": "raw/kv-results/kv-ab-02/sgl-host/status.json"
         },
-        "artifact_018": {
+        "artifact_021": {
           "path": "raw/kv-results/kv-ab-02/sgl-host/summary.jsonl",
           "count": 26
         },
-        "artifact_019": {
+        "artifact_022": {
+          "path": "raw/kv-results/kv-ab-02/vllm-fp8/launch.json"
+        },
+        "artifact_023": {
           "path": "raw/kv-results/kv-ab-02/vllm-fp8/raw.jsonl",
           "count": 28
         },
-        "artifact_020": {
+        "artifact_024": {
           "path": "raw/kv-results/kv-ab-02/vllm-fp8/status.json"
         },
-        "artifact_021": {
+        "artifact_025": {
           "path": "raw/kv-results/kv-ab-02/vllm-fp8/summary.jsonl",
           "count": 28
         },
-        "artifact_022": {
+        "artifact_026": {
+          "path": "raw/kv-results/kv-ab-02/vllm-gpu/launch.json"
+        },
+        "artifact_027": {
           "path": "raw/kv-results/kv-ab-02/vllm-gpu/raw.jsonl",
           "count": 28
         },
-        "artifact_023": {
+        "artifact_028": {
           "path": "raw/kv-results/kv-ab-02/vllm-gpu/status.json"
         },
-        "artifact_024": {
+        "artifact_029": {
           "path": "raw/kv-results/kv-ab-02/vllm-gpu/summary.jsonl",
           "count": 28
         },
-        "artifact_025": {
+        "artifact_030": {
+          "path": "raw/kv-results/kv-ab-02/vllm-host/launch.json"
+        },
+        "artifact_031": {
           "path": "raw/kv-results/kv-ab-02/vllm-host/status.json"
         },
-        "artifact_026": {
+        "artifact_032": {
           "path": "raw/suite/gsm.jsonl",
           "count": 1319
         },
-        "artifact_027": {
+        "artifact_033": {
           "path": "raw/suite/ife.jsonl",
           "count": 541
         },
-        "artifact_028": {
+        "artifact_034": {
           "path": "raw/suite-results/bw-capacity/concurrency.jsonl",
           "count": 124
         },
-        "artifact_029": {
+        "artifact_035": {
           "path": "raw/suite-results/bw-capacity/prefill.jsonl",
           "count": 16
         },
-        "artifact_030": {
+        "artifact_036": {
           "path": "raw/suite-results/bw-capacity/quality.jsonl",
           "count": 184
         },
-        "artifact_031": {
+        "artifact_037": {
           "path": "raw/suite-results/bw-capacity/summary.json"
         },
-        "artifact_032": {
+        "artifact_038": {
           "path": "raw/suite-results/bw-speed/concurrency.jsonl",
           "count": 124
         },
-        "artifact_033": {
+        "artifact_039": {
           "path": "raw/suite-results/bw-speed/prefill.jsonl",
           "count": 16
         },
-        "artifact_034": {
+        "artifact_040": {
           "path": "raw/suite-results/bw-speed/quality.jsonl",
           "count": 184
         },
-        "artifact_035": {
+        "artifact_041": {
           "path": "raw/suite-results/bw-speed/summary.json"
         },
-        "artifact_036": {
+        "artifact_042": {
           "path": "raw/suite-results/vllm-k7/concurrency.jsonl",
           "count": 124
         },
-        "artifact_037": {
+        "artifact_043": {
           "path": "raw/suite-results/vllm-k7/prefill.jsonl",
           "count": 16
         },
-        "artifact_038": {
+        "artifact_044": {
           "path": "raw/suite-results/vllm-k7/quality.jsonl",
           "count": 184
         },
-        "artifact_039": {
+        "artifact_045": {
           "path": "raw/suite-results/vllm-k7/summary.json"
         },
-        "artifact_040": {
+        "artifact_046": {
           "path": "raw/text-throughput-raw.jsonl",
           "count": 7
         },
-        "artifact_041": {
+        "artifact_047": {
           "path": "raw/text-throughput.jsonl",
           "count": 14
         },
-        "artifact_042": {
+        "artifact_048": {
           "path": "raw/vllm-base-262144-raw.jsonl",
           "count": 41
         },
-        "artifact_043": {
+        "artifact_049": {
           "path": "raw/vllm-base-262144.jsonl",
           "count": 48
         },
-        "artifact_044": {
+        "artifact_050": {
           "path": "raw/vllm-k7-262144-raw.jsonl",
           "count": 33
         },
-        "artifact_045": {
+        "artifact_051": {
           "path": "raw/vllm-k7-262144.jsonl",
           "count": 40
         },
@@ -545,7 +566,7 @@
       "metrics": {
         "snapshot": {
           "snapshot_date": "2026-12-30",
-          "artifact_count": 46,
+          "artifact_count": 52,
           "incomplete_record_notes": [],
           "suite_summaries": {
             "suite-results/bw-capacity/summary.json": {

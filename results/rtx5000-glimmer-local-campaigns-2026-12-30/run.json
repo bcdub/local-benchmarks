@@ -8,18 +8,21 @@
   "protocol": "Archive snapshot of local context sweeps, suite derivatives, and KV experiments; phase, limits and success are recorded in raw artifacts. The 5000 run may still be in progress. Not the external Part 13 protocol.",
   "artifacts": {
     "artifact_000": {
-      "path": "raw/5000-results/glimmer-01/vllm-base-1048576/sweep-raw.jsonl",
-      "count": 19
+      "path": "raw/5000-results/glimmer-01/vllm-base-1048576/launch.json"
     },
     "artifact_001": {
-      "path": "raw/5000-results/glimmer-01/vllm-base-1048576/sweep.jsonl",
-      "count": 20
+      "path": "raw/5000-results/glimmer-01/vllm-base-1048576/sweep-raw.jsonl",
+      "count": 29
     },
     "artifact_002": {
+      "path": "raw/5000-results/glimmer-01/vllm-base-1048576/sweep.jsonl",
+      "count": 31
+    },
+    "artifact_003": {
       "path": "raw/suite/gsm.jsonl",
       "count": 1319
     },
-    "artifact_003": {
+    "artifact_004": {
       "path": "raw/suite/ife.jsonl",
       "count": 541
     },
