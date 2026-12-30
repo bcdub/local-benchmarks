@@ -867,7 +867,7 @@
         },
         "artifact_019": {
           "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/probe.jsonl",
-          "count": 6
+          "count": 7
         },
         "snapshot": {
           "path": "snapshot.json",
@@ -1304,6 +1304,20 @@
                   "finish": "stop",
                   "visible_answer": true,
                   "reasoning_tokens": 76,
+                  "output_cap": 512
+                },
+                {
+                  "target": 400000,
+                  "prompt_tokens": 400001,
+                  "validated_length": true,
+                  "correct": true,
+                  "strict": true,
+                  "wall_s": 55.861426192999716,
+                  "ttft": 54.780392465998375,
+                  "error": null,
+                  "finish": "stop",
+                  "visible_answer": true,
+                  "reasoning_tokens": 77,
                   "output_cap": 512
                 }
               ]

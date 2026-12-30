@@ -305,6 +305,15 @@
               "finish": "stop",
               "visible_answer": true,
               "reasoning_tokens": 76
+            },
+            "400000": {
+              "correct": true,
+              "prompt_tokens": 400001,
+              "wall_s": 55.861426192999716,
+              "output_cap": 512,
+              "finish": "stop",
+              "visible_answer": true,
+              "reasoning_tokens": 77
             }
           }
         }
@@ -314,6 +323,9 @@
           "basalt"
         ],
         "fastest_correct_retrieval_128000": [
+          "basalt"
+        ],
+        "fastest_correct_retrieval_400000": [
           "basalt"
         ]
       },
