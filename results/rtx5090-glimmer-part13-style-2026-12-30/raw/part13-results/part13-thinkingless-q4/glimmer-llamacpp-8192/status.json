@@ -1,4 +1,4 @@
 {
-  "phase": "launch",
-  "exit": 127
+  "phase": "starting",
+  "exit": null
 }

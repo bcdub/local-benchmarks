@@ -1,0 +1,5 @@
+{
+  "gpu_process_memory_mib": 16718,
+  "minimum_mib": 15000,
+  "model_endpoint_ready": true
+}

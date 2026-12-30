@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-12-30",
-  "artifact_count": 42,
+  "artifact_count": 48,
   "incomplete_record_notes": [],
   "suite_summaries": {
     "part13-results/part13-01/glimmer-basalt-1048576/localsuite/summary.json": {
@@ -272,8 +272,12 @@
       "limit": 65536
     },
     "part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/status.json": {
+      "phase": "starting",
+      "exit": null
+    },
+    "part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-readiness-check/status.json": {
       "phase": "launch",
-      "exit": 127
+      "exit": 1
     },
     "part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-runtime-check/status.json": {
       "phase": "launch",
@@ -789,8 +793,14 @@
     },
     "part13-thinkingless-q4/glimmer-llamacpp-8192": {
       "probe_status": {
+        "phase": "starting",
+        "exit": null
+      }
+    },
+    "part13-thinkingless-q4/glimmer-llamacpp-8192-readiness-check": {
+      "probe_status": {
         "phase": "launch",
-        "exit": 127
+        "exit": 1
       }
     },
     "part13-thinkingless-q4/glimmer-llamacpp-8192-runtime-check": {

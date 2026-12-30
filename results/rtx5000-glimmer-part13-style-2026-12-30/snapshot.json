@@ -400,6 +400,22 @@
           "p95_ttft": 1.6334240720007074,
           "errors": 0
         }
+      ],
+      "retrieval": [
+        {
+          "target": 128000,
+          "prompt_tokens": 128077,
+          "validated_length": true,
+          "correct": false,
+          "strict": false,
+          "wall_s": 259.96459631000107,
+          "ttft": 258.1652549850005,
+          "error": null,
+          "finish": "length",
+          "visible_answer": false,
+          "reasoning_tokens": 509,
+          "output_cap": 512
+        }
       ]
     }
   },

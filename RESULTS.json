@@ -437,7 +437,7 @@
         },
         "artifact_011": {
           "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/probe.jsonl",
-          "count": 5
+          "count": 6
         },
         "snapshot": {
           "path": "snapshot.json",
@@ -847,6 +847,22 @@
                   "aggregate_tps": 318.0772810815892,
                   "p95_ttft": 1.6334240720007074,
                   "errors": 0
+                }
+              ],
+              "retrieval": [
+                {
+                  "target": 128000,
+                  "prompt_tokens": 128077,
+                  "validated_length": true,
+                  "correct": false,
+                  "strict": false,
+                  "wall_s": 259.96459631000107,
+                  "ttft": 258.1652549850005,
+                  "error": null,
+                  "finish": "length",
+                  "visible_answer": false,
+                  "reasoning_tokens": 509,
+                  "output_cap": 512
                 }
               ]
             }
@@ -2385,12 +2401,31 @@
           "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/launch.json"
         },
         "artifact_039": {
-          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/status.json"
+          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/models.json"
         },
         "artifact_040": {
-          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-runtime-check/launch.json"
+          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/probe.jsonl",
+          "count": 1
         },
         "artifact_041": {
+          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/runtime.json"
+        },
+        "artifact_042": {
+          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/status.json"
+        },
+        "artifact_043": {
+          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-readiness-check/launch.json"
+        },
+        "artifact_044": {
+          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-readiness-check/models.json"
+        },
+        "artifact_045": {
+          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-readiness-check/status.json"
+        },
+        "artifact_046": {
+          "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-runtime-check/launch.json"
+        },
+        "artifact_047": {
           "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-runtime-check/status.json"
         },
         "snapshot": {
@@ -2402,7 +2437,7 @@
       "metrics": {
         "snapshot": {
           "snapshot_date": "2026-12-30",
-          "artifact_count": 42,
+          "artifact_count": 48,
           "incomplete_record_notes": [],
           "suite_summaries": {
             "part13-results/part13-01/glimmer-basalt-1048576/localsuite/summary.json": {
@@ -2674,8 +2709,12 @@
               "limit": 65536
             },
             "part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/status.json": {
+              "phase": "starting",
+              "exit": null
+            },
+            "part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-readiness-check/status.json": {
               "phase": "launch",
-              "exit": 127
+              "exit": 1
             },
             "part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-runtime-check/status.json": {
               "phase": "launch",
@@ -3191,8 +3230,14 @@
             },
             "part13-thinkingless-q4/glimmer-llamacpp-8192": {
               "probe_status": {
+                "phase": "starting",
+                "exit": null
+              }
+            },
+            "part13-thinkingless-q4/glimmer-llamacpp-8192-readiness-check": {
+              "probe_status": {
                 "phase": "launch",
-                "exit": 127
+                "exit": 1
               }
             },
             "part13-thinkingless-q4/glimmer-llamacpp-8192-runtime-check": {

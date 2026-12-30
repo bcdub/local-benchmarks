@@ -452,7 +452,17 @@
           "short_20_output_tps": 318.0772810815892,
           "short_20_p95_ttft": 1.6334240720007074,
           "wide_16_work_validation": null,
-          "retrieval": {}
+          "retrieval": {
+            "128000": {
+              "correct": false,
+              "prompt_tokens": 128077,
+              "wall_s": 259.96459631000107,
+              "output_cap": 512,
+              "finish": "length",
+              "visible_answer": false,
+              "reasoning_tokens": 509
+            }
+          }
         }
       },
       "leaders": {
