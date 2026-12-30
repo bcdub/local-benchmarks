@@ -54,13 +54,46 @@ Native rates are per request, not summed across requests. Aggregate windows use 
 
 | Running limit | Offered clients | Correct | Median wave (s) | Correct/s | p95 first answer (s) | Metered output tok/s |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 20 | 8 | 24/24 | 1.153 | 6.968 | 1.008 | 171.57 |
+| 20 | 12 | 36/36 | 1.707 | 7.004 | 1.563 | 200.00 |
+| 20 | 16 | 48/48 | 2.223 | 7.141 | 1.979 | 201.15 |
+| 20 | 20 | 60/60 | 2.830 | 7.035 | 2.494 | 205.42 |
+| 20 | 24 | 72/72 | 3.477 | 6.891 | 3.038 | 198.51 |
+| 20 | 32 | 96/96 | 4.633 | 6.917 | 4.052 | 199.60 |
+| 20 | 40 | 120/120 | 5.735 | 7.012 | 4.928 | 207.26 |
+| 20 | 48 | 144/144 | 7.105 | 6.752 | 6.234 | 196.61 |
+| 20 | 64 | 192/192 | 9.318 | 6.842 | 8.083 | 197.30 |
+| 32 | 8 | 24/24 | 1.203 | 6.557 | 1.056 | 161.47 |
+| 32 | 12 | 36/36 | 1.728 | 6.974 | 1.542 | 199.13 |
+| 32 | 16 | 48/48 | 2.285 | 7.032 | 2.037 | 198.07 |
+| 32 | 20 | 60/60 | 3.009 | 6.691 | 2.590 | 195.36 |
+| 32 | 24 | 72/72 | 3.555 | 6.851 | 3.037 | 197.35 |
+| 32 | 32 | 96/96 | 4.633 | 6.870 | 4.058 | 198.23 |
+| 32 | 40 | 120/120 | 5.801 | 6.894 | 5.043 | 203.77 |
+| 32 | 48 | 144/144 | 7.101 | 6.762 | 6.201 | 196.88 |
+| 32 | 64 | 192/192 | 9.531 | 6.713 | 8.281 | 193.58 |
+| 48 | 8 | 24/24 | 1.225 | 6.622 | 1.082 | 163.08 |
+| 48 | 12 | 36/36 | 1.723 | 6.931 | 1.532 | 197.93 |
+| 48 | 16 | 48/48 | 2.245 | 7.096 | 1.974 | 199.88 |
+| 48 | 20 | 60/60 | 2.832 | 7.017 | 2.510 | 204.90 |
+| 48 | 24 | 72/72 | 3.522 | 6.859 | 3.050 | 197.59 |
+| 48 | 32 | 96/96 | 4.633 | 6.902 | 4.051 | 199.14 |
+| 48 | 40 | 120/120 | 5.679 | 7.042 | 4.933 | 208.14 |
+| 48 | 48 | 144/144 | 7.054 | 6.801 | 6.190 | 198.03 |
+| 48 | 64 | 192/192 | 9.513 | 6.715 | 8.282 | 193.66 |
 
-- Running limit 20: smoke failed.
-- Running limit 32: smoke failed.
-- Running limit 48: smoke failed.
+- **Highest measured goodput:** 16 offered, running limit 20, 7.141 correct requests/s, p95 first answer 1.979 s. Uncached input: 22704.9 tok/s to the last first streamed token; 20487.3 tok/s over the entire wave.
+- **Smallest offered load within 95% of peak:** 8 offered, running limit 20, 6.968 correct requests/s, p95 first answer 1.008 s. Uncached input: 23001.1 tok/s to the last first streamed token; 19741.6 tok/s over the entire wave.
 
-No fully correct point was measured.
+Input rates above use API-metered prompt tokens minus reported cache hits, with median rates across barrier-synchronized waves. The last-first-token boundary includes queueing and overlapping decode; it is not isolated prefill kernel time.
 
 ### Prefill and decode
 
-Phase measurements unavailable. No rates inferred from the main sweep.
+Additional three-wave sample at running limit 20. Medians across waves. Prefill excludes cached prompt tokens; decode includes reasoning where metered.
+
+| Offered clients | Correct | Native prefill/request tok/s | Native decode/request tok/s | Aggregate prefill to last first token | Aggregate decode first-to-last | Aggregate input/output over entire wave |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 3/3 | 29119.8 | 568.4 | 25179.1 | 616.7 | 18939.5 / 171.4 |
+| 16 | 48/48 | — | — | 22285.8 | 204.2 | 20189.3 / 200.8 |
+
+Native rates are per request, not summed across requests. Aggregate windows use measured client timestamps and can overlap: the prefill window includes queueing, and the decode window can include later requests’ prefill. Whole-wave rates include both phases. A dash means native or client telemetry was unavailable.
