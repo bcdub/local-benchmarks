@@ -864,7 +864,7 @@
         },
         "artifact_018": {
           "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/localsuite/quality.jsonl",
-          "count": 145
+          "count": 148
         },
         "artifact_019": {
           "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/models.json"
@@ -1253,9 +1253,9 @@
             "part13-load-gated/qwen-strata-1048576": {},
             "part13-native-strata/qwen-strata-1048576": {
               "quality_phase_verified": false,
-              "quality_rows": 145,
+              "quality_rows": 148,
               "quality_errors": 0,
-              "quality_correct": 59,
+              "quality_correct": 62,
               "tool_exact_arguments": {
                 "n": 0,
                 "correct": 0
@@ -1264,7 +1264,7 @@
                 "n": 0,
                 "correct": 0
               },
-              "quality_with_outer_bold_ignored": 101,
+              "quality_with_outer_bold_ignored": 104,
               "short": [
                 {
                   "clients": 1,
@@ -2007,47 +2007,51 @@
           "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/launch.json"
         },
         "artifact_016": {
-          "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/localsuite/quality.jsonl",
-          "count": 143
+          "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/localsuite/prefill.jsonl",
+          "count": 11
         },
         "artifact_017": {
-          "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/models.json"
+          "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/localsuite/quality.jsonl",
+          "count": 184
         },
         "artifact_018": {
+          "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/models.json"
+        },
+        "artifact_019": {
           "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/probe.jsonl",
           "count": 8
         },
-        "artifact_019": {
+        "artifact_020": {
           "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/runtime.json"
         },
-        "artifact_020": {
+        "artifact_021": {
           "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/status.json"
         },
-        "artifact_021": {
+        "artifact_022": {
           "path": "raw/part13-results/part13-strata-validation/glimmer-strata-1048576/diagnosis.json"
         },
-        "artifact_022": {
+        "artifact_023": {
           "path": "raw/part13-results/part13-strata-validation/glimmer-strata-1048576/launch.json"
         },
-        "artifact_023": {
+        "artifact_024": {
           "path": "raw/part13-results/part13-strata-validation/glimmer-strata-1048576/status.json"
         },
-        "artifact_024": {
+        "artifact_025": {
           "path": "raw/part13-results/part13-strata-validation/glimmer-strata-262144/diagnosis.json"
         },
-        "artifact_025": {
+        "artifact_026": {
           "path": "raw/part13-results/part13-strata-validation/glimmer-strata-262144/launch.json"
         },
-        "artifact_026": {
+        "artifact_027": {
           "path": "raw/part13-results/part13-strata-validation/glimmer-strata-262144/status.json"
         },
-        "artifact_027": {
+        "artifact_028": {
           "path": "raw/part13-results/part13-strata-validation/glimmer-strata-65536/diagnosis.json"
         },
-        "artifact_028": {
+        "artifact_029": {
           "path": "raw/part13-results/part13-strata-validation/glimmer-strata-65536/launch.json"
         },
-        "artifact_029": {
+        "artifact_030": {
           "path": "raw/part13-results/part13-strata-validation/glimmer-strata-65536/status.json"
         },
         "snapshot": {
@@ -2059,7 +2063,7 @@
       "metrics": {
         "snapshot": {
           "snapshot_date": "2026-12-30",
-          "artifact_count": 30,
+          "artifact_count": 31,
           "incomplete_record_notes": [],
           "suite_summaries": {
             "part13-results/part13-01/glimmer-basalt-1048576/localsuite/summary.json": {
@@ -2456,19 +2460,20 @@
               }
             },
             "part13-native-strata/glimmer-strata-1048576": {
-              "quality_phase_verified": false,
-              "quality_rows": 143,
+              "quality_phase_verified": true,
+              "quality_fixture_sha256": "8fc723eedd156e1360c01684d652659c33a993c37e2b2188156847393b355320",
+              "quality_rows": 184,
               "quality_errors": 0,
-              "quality_correct": 140,
+              "quality_correct": 181,
               "tool_exact_arguments": {
-                "n": 0,
-                "correct": 0
+                "n": 12,
+                "correct": 12
               },
               "tool_no_answer_text": {
-                "n": 0,
+                "n": 12,
                 "correct": 0
               },
-              "quality_with_outer_bold_ignored": 140,
+              "quality_with_outer_bold_ignored": 181,
               "short": [
                 {
                   "clients": 1,
