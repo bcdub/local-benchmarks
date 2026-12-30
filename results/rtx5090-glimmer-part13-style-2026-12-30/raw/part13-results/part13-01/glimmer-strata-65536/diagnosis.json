@@ -1,0 +1,6 @@
+{
+  "exit": 3,
+  "configured_context": 65536,
+  "reason": "custom_gguf_not_supported",
+  "missing_tensor": null
+}

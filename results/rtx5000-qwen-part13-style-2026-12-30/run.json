@@ -8,52 +8,55 @@
   "protocol": "Part 13-style reproduction, not exact fixtures or hardware. Fixed local short prompts at concurrency 1/4/8/20; metered current-vs-stale retrieval; selected candidate runs the local wide-suite derivative.",
   "artifacts": {
     "artifact_000": {
-      "path": "raw/part13-results/part13-final/qwen-basalt-1048576/launch.json"
+      "path": "raw/part13-results/part13-final/qwen-basalt-1048576/diagnosis.json"
     },
     "artifact_001": {
-      "path": "raw/part13-results/part13-final/qwen-basalt-1048576/models.json"
+      "path": "raw/part13-results/part13-final/qwen-basalt-1048576/launch.json"
     },
     "artifact_002": {
-      "path": "raw/part13-results/part13-final/qwen-basalt-1048576/status.json"
+      "path": "raw/part13-results/part13-final/qwen-basalt-1048576/models.json"
     },
     "artifact_003": {
-      "path": "raw/part13-results/part13-final/qwen-basalt-262144/launch.json"
+      "path": "raw/part13-results/part13-final/qwen-basalt-1048576/status.json"
     },
     "artifact_004": {
-      "path": "raw/part13-results/part13-final/qwen-basalt-262144/models.json"
+      "path": "raw/part13-results/part13-final/qwen-basalt-262144/launch.json"
     },
     "artifact_005": {
-      "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/launch.json"
+      "path": "raw/part13-results/part13-final/qwen-basalt-262144/models.json"
     },
     "artifact_006": {
+      "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/launch.json"
+    },
+    "artifact_007": {
       "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/localsuite/concurrency.jsonl",
       "count": 124
     },
-    "artifact_007": {
+    "artifact_008": {
       "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/localsuite/prefill.jsonl",
       "count": 16
     },
-    "artifact_008": {
+    "artifact_009": {
       "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/localsuite/quality.jsonl",
       "count": 184
     },
-    "artifact_009": {
+    "artifact_010": {
       "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/localsuite/status.json"
     },
-    "artifact_010": {
+    "artifact_011": {
       "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/localsuite/summary.json"
     },
-    "artifact_011": {
+    "artifact_012": {
       "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/models.json"
     },
-    "artifact_012": {
+    "artifact_013": {
       "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/probe.jsonl",
       "count": 8
     },
-    "artifact_013": {
+    "artifact_014": {
       "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/status.json"
     },
-    "artifact_014": {
+    "artifact_015": {
       "path": "raw/part13-results/part13-load-gated/qwen-strata-1048576/launch.json"
     },
     "snapshot": {

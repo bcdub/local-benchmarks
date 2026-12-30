@@ -1,0 +1,6 @@
+{
+  "exit": 3,
+  "configured_context": 65536,
+  "reason": "missing_canonical_tensor",
+  "missing_tensor": "blk.0.attn_qkv.weight."
+}

@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-12-30",
-  "artifact_count": 27,
+  "artifact_count": 36,
   "incomplete_record_notes": [],
   "suite_summaries": {
     "part13-results/part13-01/qwen-basalt-1048576/localsuite/summary.json": {
@@ -357,6 +357,22 @@
         "start_or_smoke_exit": 3,
         "limit": 65536
       }
+    },
+    "part13-native-strata/qwen-strata-1048576": {
+      "short": [
+        {
+          "clients": 1,
+          "cases": 80,
+          "correct": 80,
+          "strict": 80,
+          "usage_rows": 80,
+          "tokens": 1257,
+          "wall_s": 11.123017649995745,
+          "aggregate_tps": 113.00890096137543,
+          "p95_ttft": 0.11246903800929431,
+          "errors": 0
+        }
+      ]
     },
     "part13-strata-validation/qwen-strata-1048576": {
       "probe_status": {
