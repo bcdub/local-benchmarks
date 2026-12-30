@@ -7,6 +7,13 @@ exec 9>campaign.lock
 flock -w 21600 9
 src=$root/portable-bench-c93455d
 out=$root/portable-basalt-c93455d
+widths=1,2,4,8,16
+caps=(20 1)
+if [[ ${1:-} == high-concurrency ]]; then
+ out=$HOME/basalt-concurrency-sweep-c93455d
+ widths=8,12,16,20,24,32,40,48,64
+ caps=(20 32 48)
+fi
 base=$root/part13
 mkdir -p "$out"
 [[ $(hostname -s) == rtx5090 || $(hostname -s) == rtx5000 ]]
@@ -36,7 +43,7 @@ if [[ $(hostname -s) == rtx5090 ]] && [[ $("${D[@]}" inspect -f '{{.State.Runnin
  restore=1
  "${D[@]}" stop -t 30 glimmer-throughput
 fi
-for count in 20 1; do
+for count in "${caps[@]}"; do
  dir=$out/slots-$count
  mkdir -p "$dir"
  args=(serve --model "$pack" --alias glimmer --gpu 0 --host 0.0.0.0 --port 8080 --max-running "$count" --max-context "$context" --kv int8)
@@ -46,14 +53,27 @@ for count in 20 1; do
  ok=0
  for ((i=0;i<120;i++)); do
   if curl -fsS --max-time 4 "$endpoint/models" > "$dir/models.json" 2>/dev/null && grep -q 'glimmer' "$dir/models.json"; then ok=1; break; fi
+  if ! "${D[@]}" inspect -f '{{.State.Running}}' "$name" | grep -qx true; then break; fi
   sleep 5
  done
- [[ $ok == 1 ]] || { "${D[@]}" logs --tail 35 "$name"; exit 3; }
- timeout 180 "$py" "$root/part13-probe.py" "${endpoint%/v1}" "$dir" "$context" --smoke
- common=(--endpoint "$endpoint" --model glimmer --revision cc9927ff66a17699b784c3840ca2537e61a841d3 --context "$context" --widths 1,2,4,8,16 --timeout 240)
- "$py" bench run "${common[@]}" --suite concurrency --out "$dir/concurrency"
- "$py" bench verify --out "$dir/concurrency"
- if [[ $count == 20 ]]; then
+ if [[ $ok != 1 ]]; then
+  "${D[@]}" logs --tail 35 "$name" > "$dir/startup.log" 2>&1 || :
+  printf '{"outcome":"startup failed"}\n' > "$dir/status.json"
+  cleanup_engine
+  if [[ ${1:-} == high-concurrency ]]; then continue; else exit 3; fi
+ fi
+ if ! timeout 180 "$py" "$root/part13-probe.py" "${endpoint%/v1}" "$dir" "$context" --smoke; then
+  printf '{"outcome":"smoke failed"}\n' > "$dir/status.json"
+  cleanup_engine
+  if [[ ${1:-} == high-concurrency ]]; then continue; else exit 4; fi
+ fi
+ common=(--endpoint "$endpoint" --model glimmer --revision cc9927ff66a17699b784c3840ca2537e61a841d3 --context "$context" --widths "$widths" --timeout 240)
+ run_rc=0; verify_rc=0
+ "$py" bench run "${common[@]}" --suite concurrency --out "$dir/concurrency" || run_rc=$?
+ "$py" bench verify --out "$dir/concurrency" || verify_rc=$?
+ printf '{"run_exit":%s,"verify_exit":%s}\n' "$run_rc" "$verify_rc" > "$dir/status.json"
+ if [[ ${1:-} != high-concurrency ]] && ((run_rc || verify_rc)); then exit 5; fi
+ if [[ $count == 20 && ${1:-} != high-concurrency ]]; then
   "$py" bench run "${common[@]}" --suite battery --out "$dir/battery"
   "$py" bench verify --out "$dir/battery"
  fi
