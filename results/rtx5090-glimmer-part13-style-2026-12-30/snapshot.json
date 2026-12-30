@@ -398,9 +398,9 @@
     },
     "part13-native-strata/glimmer-strata-1048576": {
       "quality_phase_verified": false,
-      "quality_rows": 120,
+      "quality_rows": 143,
       "quality_errors": 0,
-      "quality_correct": 118,
+      "quality_correct": 140,
       "tool_exact_arguments": {
         "n": 0,
         "correct": 0
@@ -409,7 +409,7 @@
         "n": 0,
         "correct": 0
       },
-      "quality_with_outer_bold_ignored": 118,
+      "quality_with_outer_bold_ignored": 140,
       "short": [
         {
           "clients": 1,
