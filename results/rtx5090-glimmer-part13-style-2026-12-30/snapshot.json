@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-12-30",
-  "artifact_count": 49,
+  "artifact_count": 50,
   "incomplete_record_notes": [],
   "suite_summaries": {
     "part13-results/part13-01/glimmer-basalt-1048576/localsuite/summary.json": {
@@ -224,6 +224,49 @@
           "wall_s": 61.58,
           "aggregate_tps": 266.08,
           "errors": 0
+        }
+      }
+    },
+    "part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/localsuite/summary.json": {
+      "model": "thinkingless-q4-k-m",
+      "base": "http://127.0.0.1:8019",
+      "max_context": 8192,
+      "quality": {
+        "total": 184,
+        "correct": 182,
+        "by_group": {
+          "GSM8K": {
+            "n": 50,
+            "correct": 48
+          },
+          "BBH logical deduction": {
+            "n": 25,
+            "correct": 25
+          },
+          "BBH dates": {
+            "n": 25,
+            "correct": 25
+          },
+          "BBH Boolean": {
+            "n": 25,
+            "correct": 25
+          },
+          "IFEval subset custom grader": {
+            "n": 25,
+            "correct": 25
+          },
+          "Python code tracing": {
+            "n": 12,
+            "correct": 12
+          },
+          "Tool selection and arguments": {
+            "n": 12,
+            "correct": 12
+          },
+          "Structured extraction": {
+            "n": 10,
+            "correct": 10
+          }
         }
       }
     }
@@ -792,19 +835,59 @@
       }
     },
     "part13-thinkingless-q4/glimmer-llamacpp-8192": {
-      "quality_phase_verified": false,
-      "quality_rows": 164,
+      "quality_phase_verified": true,
+      "quality_fixture_sha256": "8fc723eedd156e1360c01684d652659c33a993c37e2b2188156847393b355320",
+      "quality_rows": 184,
       "quality_errors": 0,
-      "quality_correct": 162,
+      "quality_correct": 182,
       "tool_exact_arguments": {
-        "n": 2,
-        "correct": 2
+        "n": 12,
+        "correct": 12
       },
       "tool_no_answer_text": {
-        "n": 2,
+        "n": 12,
         "correct": 0
       },
-      "quality_with_outer_bold_ignored": 162,
+      "quality_with_outer_bold_ignored": 182,
+      "wide_suite": {
+        "total": 184,
+        "correct": 182,
+        "by_group": {
+          "GSM8K": {
+            "n": 50,
+            "correct": 48
+          },
+          "BBH logical deduction": {
+            "n": 25,
+            "correct": 25
+          },
+          "BBH dates": {
+            "n": 25,
+            "correct": 25
+          },
+          "BBH Boolean": {
+            "n": 25,
+            "correct": 25
+          },
+          "IFEval subset custom grader": {
+            "n": 25,
+            "correct": 25
+          },
+          "Python code tracing": {
+            "n": 12,
+            "correct": 12
+          },
+          "Tool selection and arguments": {
+            "n": 12,
+            "correct": 12
+          },
+          "Structured extraction": {
+            "n": 10,
+            "correct": 10
+          }
+        }
+      },
+      "wide_concurrency": null,
       "short": [
         {
           "clients": 1,

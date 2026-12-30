@@ -135,34 +135,37 @@
     },
     "artifact_039": {
       "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/localsuite/quality.jsonl",
-      "count": 164
+      "count": 184
     },
     "artifact_040": {
-      "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/models.json"
+      "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/localsuite/summary.json"
     },
     "artifact_041": {
+      "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/models.json"
+    },
+    "artifact_042": {
       "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/probe.jsonl",
       "count": 5
     },
-    "artifact_042": {
+    "artifact_043": {
       "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/runtime.json"
     },
-    "artifact_043": {
+    "artifact_044": {
       "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192/status.json"
     },
-    "artifact_044": {
+    "artifact_045": {
       "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-readiness-check/launch.json"
     },
-    "artifact_045": {
+    "artifact_046": {
       "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-readiness-check/models.json"
     },
-    "artifact_046": {
+    "artifact_047": {
       "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-readiness-check/status.json"
     },
-    "artifact_047": {
+    "artifact_048": {
       "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-runtime-check/launch.json"
     },
-    "artifact_048": {
+    "artifact_049": {
       "path": "raw/part13-results/part13-thinkingless-q4/glimmer-llamacpp-8192-runtime-check/status.json"
     },
     "snapshot": {

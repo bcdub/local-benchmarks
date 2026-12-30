@@ -259,13 +259,22 @@
           "phase": "starting",
           "exit": null
         },
-        "quality_rows_archived": 164,
-        "strict_quality": null,
+        "quality_rows_archived": 184,
+        "strict_quality": 182,
         "quality_request_errors": 0,
-        "quality_fixture_sha256": null,
-        "quality_fixture_matches": [],
-        "tool_exact_arguments": null,
-        "tool_no_answer_text": null,
+        "quality_fixture_sha256": "8fc723eedd156e1360c01684d652659c33a993c37e2b2188156847393b355320",
+        "quality_fixture_matches": [
+          "basalt",
+          "strata"
+        ],
+        "tool_exact_arguments": {
+          "n": 12,
+          "correct": 12
+        },
+        "tool_no_answer_text": {
+          "n": 12,
+          "correct": 0
+        },
         "short_1_client": {
           "clients": 1,
           "cases": 80,

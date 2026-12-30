@@ -1,0 +1,43 @@
+{
+  "model": "thinkingless-q4-k-m",
+  "base": "http://127.0.0.1:8019",
+  "max_context": 8192,
+  "quality": {
+    "total": 184,
+    "correct": 182,
+    "by_group": {
+      "GSM8K": {
+        "n": 50,
+        "correct": 48
+      },
+      "BBH logical deduction": {
+        "n": 25,
+        "correct": 25
+      },
+      "BBH dates": {
+        "n": 25,
+        "correct": 25
+      },
+      "BBH Boolean": {
+        "n": 25,
+        "correct": 25
+      },
+      "IFEval subset custom grader": {
+        "n": 25,
+        "correct": 25
+      },
+      "Python code tracing": {
+        "n": 12,
+        "correct": 12
+      },
+      "Tool selection and arguments": {
+        "n": 12,
+        "correct": 12
+      },
+      "Structured extraction": {
+        "n": 10,
+        "correct": 10
+      }
+    }
+  }
+}
