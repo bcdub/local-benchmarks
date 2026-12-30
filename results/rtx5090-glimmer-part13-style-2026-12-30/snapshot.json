@@ -1,11 +1,40 @@
 {
   "snapshot_date": "2026-12-30",
-  "artifact_count": 2,
+  "artifact_count": 8,
   "incomplete_record_notes": [],
   "suite_summaries": {},
-  "status_records": {},
+  "status_records": {
+    "part13-results/part13-01/glimmer-basalt-1048576/status.json": {
+      "probe_exit": 0,
+      "limit": 1048576
+    },
+    "part13-results/part13-01/glimmer-strata-1048576/status.json": {
+      "start_or_smoke_exit": 3,
+      "limit": 1048576
+    },
+    "part13-results/part13-01/glimmer-strata-262144/status.json": {
+      "start_or_smoke_exit": 3,
+      "limit": 262144
+    },
+    "part13-results/part13-01/glimmer-strata-65536/status.json": {
+      "start_or_smoke_exit": 3,
+      "limit": 65536
+    }
+  },
   "candidate_metrics": {
     "part13-01/glimmer-basalt-1048576": {
+      "quality_rows": 55,
+      "quality_errors": 0,
+      "quality_correct": 53,
+      "tool_exact_arguments": {
+        "n": 0,
+        "correct": 0
+      },
+      "tool_no_answer_text": {
+        "n": 0,
+        "correct": 0
+      },
+      "quality_with_outer_bold_ignored": 53,
       "short": [
         {
           "clients": 1,
@@ -76,8 +105,40 @@
           "wall_s": 103.38725340699602,
           "ttft": 102.33706846399582,
           "error": null
+        },
+        {
+          "target": 800000,
+          "prompt_tokens": 800088,
+          "validated_length": true,
+          "correct": true,
+          "strict": true,
+          "wall_s": 360.2714337250072,
+          "ttft": 358.5330914040096,
+          "error": null
         }
-      ]
+      ],
+      "probe_status": {
+        "probe_exit": 0,
+        "limit": 1048576
+      }
+    },
+    "part13-01/glimmer-strata-1048576": {
+      "probe_status": {
+        "start_or_smoke_exit": 3,
+        "limit": 1048576
+      }
+    },
+    "part13-01/glimmer-strata-262144": {
+      "probe_status": {
+        "start_or_smoke_exit": 3,
+        "limit": 262144
+      }
+    },
+    "part13-01/glimmer-strata-65536": {
+      "probe_status": {
+        "start_or_smoke_exit": 3,
+        "limit": 65536
+      }
     }
   },
   "quality_leaders": null,

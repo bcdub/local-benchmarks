@@ -324,18 +324,21 @@
           "path": "raw/5000-results/glimmer-01/vllm-base-1048576/launch.json"
         },
         "artifact_001": {
+          "path": "raw/5000-results/glimmer-01/vllm-base-1048576/status.json"
+        },
+        "artifact_002": {
           "path": "raw/5000-results/glimmer-01/vllm-base-1048576/sweep-raw.jsonl",
           "count": 31
         },
-        "artifact_002": {
+        "artifact_003": {
           "path": "raw/5000-results/glimmer-01/vllm-base-1048576/sweep.jsonl",
           "count": 33
         },
-        "artifact_003": {
+        "artifact_004": {
           "path": "raw/suite/gsm.jsonl",
           "count": 1319
         },
-        "artifact_004": {
+        "artifact_005": {
           "path": "raw/suite/ife.jsonl",
           "count": 541
         },
@@ -348,10 +351,97 @@
       "metrics": {
         "snapshot": {
           "snapshot_date": "2026-12-30",
+          "artifact_count": 6,
+          "incomplete_record_notes": [],
+          "suite_summaries": {},
+          "status_records": {
+            "5000-results/glimmer-01/vllm-base-1048576/status.json": {
+              "probe_exit": null,
+              "suite_exit": null,
+              "info": {
+                "id": "muse-glimmer-1.5",
+                "object": "model",
+                "created": 1798594995,
+                "owned_by": "vllm",
+                "root": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+                "parent": null,
+                "max_model_len": 1048576,
+                "permission": [
+                  {
+                    "id": "modelperm-bf53e62467aedb97",
+                    "object": "model_permission",
+                    "created": 1798594995,
+                    "allow_create_engine": false,
+                    "allow_sampling": true,
+                    "allow_logprobs": true,
+                    "allow_search_indices": false,
+                    "allow_view": true,
+                    "allow_fine_tuning": false,
+                    "organization": "*",
+                    "group": null,
+                    "is_blocking": false
+                  }
+                ]
+              },
+              "error": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "rtx5000-qwen-part13-style-2026-12-30",
+      "date": "2026-12-30",
+      "model": "Qwen4-35B-A3B",
+      "model_revision": "Basalt e986e975935d96b01f491dd9f9bf4ca9dce112d5; Strata GGUF e1bd2361e113c6445bcacb4f1f9c8b99e46a2dda",
+      "runtime": "Basalt 0.12.0 NVFP4; Strata 0.2.46 with UD-Q4_K_XL",
+      "hardware": "RTX PRO 5000 Blackwell 72 GiB, Ryzen 9 7950X, 30 GiB usable host RAM",
+      "protocol": "Part 13-style reproduction, not exact fixtures or hardware. Fixed local short prompts at concurrency 1/4/8/20; metered current-vs-stale retrieval; selected candidate runs the local wide-suite derivative.",
+      "artifacts": {
+        "artifact_000": {
+          "path": "raw/part13-results/part13-final/qwen-basalt-1048576/launch.json"
+        },
+        "artifact_001": {
+          "path": "raw/part13-results/part13-final/qwen-basalt-1048576/models.json"
+        },
+        "artifact_002": {
+          "path": "raw/part13-results/part13-final/qwen-basalt-1048576/status.json"
+        },
+        "artifact_003": {
+          "path": "raw/part13-results/part13-final/qwen-basalt-262144/launch.json"
+        },
+        "artifact_004": {
+          "path": "raw/part13-results/part13-final/qwen-basalt-262144/models.json"
+        },
+        "snapshot": {
+          "path": "snapshot.json",
+          "index": true
+        }
+      },
+      "directory": "results/rtx5000-qwen-part13-style-2026-12-30",
+      "metrics": {
+        "snapshot": {
+          "snapshot_date": "2026-12-30",
           "artifact_count": 5,
           "incomplete_record_notes": [],
           "suite_summaries": {},
-          "status_records": {}
+          "status_records": {
+            "part13-results/part13-final/qwen-basalt-1048576/status.json": {
+              "start_or_smoke_exit": 124,
+              "limit": 1048576
+            }
+          },
+          "candidate_metrics": {
+            "part13-final/qwen-basalt-1048576": {
+              "probe_status": {
+                "start_or_smoke_exit": 124,
+                "limit": 1048576
+              }
+            },
+            "part13-final/qwen-basalt-262144": {}
+          },
+          "quality_leaders": null,
+          "quality_leader_rule": "Highest total on 184 completed local cases, only when both candidates completed. Equal totals remain tied. See strict tool, retrieval and latency metrics separately."
         }
       }
     },
@@ -939,11 +1029,30 @@
       "protocol": "Part 13-style reproduction, not exact fixtures or hardware. Fixed local short prompts at concurrency 1/4/8/20; metered current-vs-stale retrieval; selected candidate runs the local wide-suite derivative.",
       "artifacts": {
         "artifact_000": {
-          "path": "raw/part13-results/part13-01/glimmer-basalt-1048576/models.json"
+          "path": "raw/part13-results/part13-01/glimmer-basalt-1048576/localsuite/models.json"
         },
         "artifact_001": {
+          "path": "raw/part13-results/part13-01/glimmer-basalt-1048576/localsuite/quality.jsonl",
+          "count": 55
+        },
+        "artifact_002": {
+          "path": "raw/part13-results/part13-01/glimmer-basalt-1048576/models.json"
+        },
+        "artifact_003": {
           "path": "raw/part13-results/part13-01/glimmer-basalt-1048576/probe.jsonl",
-          "count": 7
+          "count": 8
+        },
+        "artifact_004": {
+          "path": "raw/part13-results/part13-01/glimmer-basalt-1048576/status.json"
+        },
+        "artifact_005": {
+          "path": "raw/part13-results/part13-01/glimmer-strata-1048576/status.json"
+        },
+        "artifact_006": {
+          "path": "raw/part13-results/part13-01/glimmer-strata-262144/status.json"
+        },
+        "artifact_007": {
+          "path": "raw/part13-results/part13-01/glimmer-strata-65536/status.json"
         },
         "snapshot": {
           "path": "snapshot.json",
@@ -954,12 +1063,41 @@
       "metrics": {
         "snapshot": {
           "snapshot_date": "2026-12-30",
-          "artifact_count": 2,
+          "artifact_count": 8,
           "incomplete_record_notes": [],
           "suite_summaries": {},
-          "status_records": {},
+          "status_records": {
+            "part13-results/part13-01/glimmer-basalt-1048576/status.json": {
+              "probe_exit": 0,
+              "limit": 1048576
+            },
+            "part13-results/part13-01/glimmer-strata-1048576/status.json": {
+              "start_or_smoke_exit": 3,
+              "limit": 1048576
+            },
+            "part13-results/part13-01/glimmer-strata-262144/status.json": {
+              "start_or_smoke_exit": 3,
+              "limit": 262144
+            },
+            "part13-results/part13-01/glimmer-strata-65536/status.json": {
+              "start_or_smoke_exit": 3,
+              "limit": 65536
+            }
+          },
           "candidate_metrics": {
             "part13-01/glimmer-basalt-1048576": {
+              "quality_rows": 55,
+              "quality_errors": 0,
+              "quality_correct": 53,
+              "tool_exact_arguments": {
+                "n": 0,
+                "correct": 0
+              },
+              "tool_no_answer_text": {
+                "n": 0,
+                "correct": 0
+              },
+              "quality_with_outer_bold_ignored": 53,
               "short": [
                 {
                   "clients": 1,
@@ -1030,8 +1168,40 @@
                   "wall_s": 103.38725340699602,
                   "ttft": 102.33706846399582,
                   "error": null
+                },
+                {
+                  "target": 800000,
+                  "prompt_tokens": 800088,
+                  "validated_length": true,
+                  "correct": true,
+                  "strict": true,
+                  "wall_s": 360.2714337250072,
+                  "ttft": 358.5330914040096,
+                  "error": null
                 }
-              ]
+              ],
+              "probe_status": {
+                "probe_exit": 0,
+                "limit": 1048576
+              }
+            },
+            "part13-01/glimmer-strata-1048576": {
+              "probe_status": {
+                "start_or_smoke_exit": 3,
+                "limit": 1048576
+              }
+            },
+            "part13-01/glimmer-strata-262144": {
+              "probe_status": {
+                "start_or_smoke_exit": 3,
+                "limit": 262144
+              }
+            },
+            "part13-01/glimmer-strata-65536": {
+              "probe_status": {
+                "start_or_smoke_exit": 3,
+                "limit": 65536
+              }
             }
           },
           "quality_leaders": null,

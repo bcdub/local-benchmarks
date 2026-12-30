@@ -11,18 +11,21 @@
       "path": "raw/5000-results/glimmer-01/vllm-base-1048576/launch.json"
     },
     "artifact_001": {
+      "path": "raw/5000-results/glimmer-01/vllm-base-1048576/status.json"
+    },
+    "artifact_002": {
       "path": "raw/5000-results/glimmer-01/vllm-base-1048576/sweep-raw.jsonl",
       "count": 31
     },
-    "artifact_002": {
+    "artifact_003": {
       "path": "raw/5000-results/glimmer-01/vllm-base-1048576/sweep.jsonl",
       "count": 33
     },
-    "artifact_003": {
+    "artifact_004": {
       "path": "raw/suite/gsm.jsonl",
       "count": 1319
     },
-    "artifact_004": {
+    "artifact_005": {
       "path": "raw/suite/ife.jsonl",
       "count": 541
     },

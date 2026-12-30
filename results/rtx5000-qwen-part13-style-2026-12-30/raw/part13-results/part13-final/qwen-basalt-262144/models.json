@@ -1,0 +1,33 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "qwen",
+      "object": "model",
+      "created": 1798597636,
+      "owned_by": "basalt",
+      "status": {
+        "value": "starting"
+      },
+      "meta": {
+        "n_ctx": 262144
+      },
+      "context_length": 262144
+    }
+  ],
+  "models": [
+    {
+      "id": "qwen",
+      "object": "model",
+      "created": 1798597636,
+      "owned_by": "basalt",
+      "status": {
+        "value": "starting"
+      },
+      "meta": {
+        "n_ctx": 262144
+      },
+      "context_length": 262144
+    }
+  ]
+}
