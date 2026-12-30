@@ -296,11 +296,24 @@
           "short_20_output_tps": 119.64028031132852,
           "short_20_p95_ttft": 2.32888857800026,
           "wide_16_work_validation": null,
-          "retrieval": {}
+          "retrieval": {
+            "128000": {
+              "correct": true,
+              "prompt_tokens": 128001,
+              "wall_s": 348.8964594939989,
+              "output_cap": 512,
+              "finish": "stop",
+              "visible_answer": true,
+              "reasoning_tokens": 76
+            }
+          }
         }
       },
       "leaders": {
         "fastest_20_client_short_batch": [
+          "basalt"
+        ],
+        "fastest_correct_retrieval_128000": [
           "basalt"
         ]
       },
