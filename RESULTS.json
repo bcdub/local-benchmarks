@@ -1881,7 +1881,7 @@
         },
         "artifact_017": {
           "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/probe.jsonl",
-          "count": 6
+          "count": 7
         },
         "artifact_018": {
           "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/runtime.json"
@@ -2374,6 +2374,20 @@
                   "strict": false,
                   "wall_s": 133.2305281900044,
                   "ttft": 132.2856314140081,
+                  "error": null,
+                  "finish": "length",
+                  "visible_answer": false,
+                  "reasoning_tokens": 509,
+                  "output_cap": 512
+                },
+                {
+                  "target": 400000,
+                  "prompt_tokens": 400077,
+                  "validated_length": true,
+                  "correct": false,
+                  "strict": false,
+                  "wall_s": 862.8702784160123,
+                  "ttft": 841.60735041101,
                   "error": null,
                   "finish": "length",
                   "visible_answer": false,
