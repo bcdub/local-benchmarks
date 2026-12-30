@@ -60,6 +60,12 @@ stage=launch
 bin=$(find "$base/engine" -type f -name llama-server -print -quit)
 [[ -n $bin ]] && [[ -x $bin ]]
 export LD_LIBRARY_PATH="$(dirname "$bin"):$(find "$base/engine" -type f -name 'libcudart.so*' -printf '%h\n' | sort -u | paste -sd:):${LD_LIBRARY_PATH:-}"
+if ldd "$bin" | grep -F 'libgomp.so.1 => not found'; then
+ stage=runtime
+ mkdir -p "$base/ubuntu-runtime"
+ (cd "$base/ubuntu-runtime"; apt-get -o Acquire::Retries=3 download libgomp1; for pkg in ./libgomp1_*.deb; do dpkg-deb -x "$pkg" .; done)
+ export LD_LIBRARY_PATH="$base/ubuntu-runtime/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH"
+fi
 "$bin" --version
 stage=weights
 fetch "$base/$weights" "$model_sha" "https://huggingface.co/$repo/resolve/$rev/$weights"
