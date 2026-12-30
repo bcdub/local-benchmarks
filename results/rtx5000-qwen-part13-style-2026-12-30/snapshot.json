@@ -375,9 +375,21 @@
           "errors": 0
         },
         "2": {
-          "requests": 2,
-          "visible_answer": 1,
-          "at_256_token_cap": 2,
+          "requests": 8,
+          "visible_answer": 7,
+          "at_256_token_cap": 8,
+          "errors": 0
+        },
+        "4": {
+          "requests": 16,
+          "visible_answer": 11,
+          "at_256_token_cap": 16,
+          "errors": 0
+        },
+        "8": {
+          "requests": 16,
+          "visible_answer": 11,
+          "at_256_token_cap": 16,
           "errors": 0
         }
       },

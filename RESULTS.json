@@ -864,7 +864,7 @@
         },
         "artifact_018": {
           "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/localsuite/concurrency.jsonl",
-          "count": 6
+          "count": 44
         },
         "artifact_019": {
           "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/localsuite/prefill.jsonl",
@@ -1268,9 +1268,21 @@
                   "errors": 0
                 },
                 "2": {
-                  "requests": 2,
-                  "visible_answer": 1,
-                  "at_256_token_cap": 2,
+                  "requests": 8,
+                  "visible_answer": 7,
+                  "at_256_token_cap": 8,
+                  "errors": 0
+                },
+                "4": {
+                  "requests": 16,
+                  "visible_answer": 11,
+                  "at_256_token_cap": 16,
+                  "errors": 0
+                },
+                "8": {
+                  "requests": 16,
+                  "visible_answer": 11,
+                  "at_256_token_cap": 16,
                   "errors": 0
                 }
               },
@@ -2027,58 +2039,67 @@
           "path": "raw/part13-results/part13-01/glimmer-strata-65536/status.json"
         },
         "artifact_015": {
-          "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/launch.json"
+          "path": "raw/part13-results/part13-glimmer-cap-retry/glimmer-strata-1048576/launch.json"
         },
         "artifact_016": {
-          "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/localsuite/concurrency.jsonl",
-          "count": 52
+          "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/launch.json"
         },
         "artifact_017": {
+          "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/localsuite/concurrency.jsonl",
+          "count": 124
+        },
+        "artifact_018": {
           "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/localsuite/prefill.jsonl",
           "count": 16
         },
-        "artifact_018": {
+        "artifact_019": {
           "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/localsuite/quality.jsonl",
           "count": 184
         },
-        "artifact_019": {
+        "artifact_020": {
+          "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/localsuite/status.json"
+        },
+        "artifact_021": {
+          "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/localsuite/summary.json"
+        },
+        "artifact_022": {
           "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/models.json"
         },
-        "artifact_020": {
+        "artifact_023": {
           "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/probe.jsonl",
           "count": 8
         },
-        "artifact_021": {
+        "artifact_024": {
           "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/runtime.json"
         },
-        "artifact_022": {
+        "artifact_025": {
           "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/status.json"
         },
-        "artifact_023": {
+        "artifact_026": {
           "path": "raw/part13-results/part13-strata-validation/glimmer-strata-1048576/diagnosis.json"
         },
-        "artifact_024": {
+        "artifact_027": {
           "path": "raw/part13-results/part13-strata-validation/glimmer-strata-1048576/launch.json"
         },
-        "artifact_025": {
+        "artifact_028": {
           "path": "raw/part13-results/part13-strata-validation/glimmer-strata-1048576/status.json"
         },
-        "artifact_026": {
+        "artifact_029": {
           "path": "raw/part13-results/part13-strata-validation/glimmer-strata-262144/diagnosis.json"
         },
-        "artifact_027": {
+        "artifact_030": {
           "path": "raw/part13-results/part13-strata-validation/glimmer-strata-262144/launch.json"
         },
-        "artifact_028": {
+        "artifact_031": {
           "path": "raw/part13-results/part13-strata-validation/glimmer-strata-262144/status.json"
         },
-        "artifact_029": {
+        "artifact_032": {
           "path": "raw/part13-results/part13-strata-validation/glimmer-strata-65536/diagnosis.json"
         },
-        "artifact_030": {
+        "artifact_033": {
           "path": "raw/part13-results/part13-strata-validation/glimmer-strata-65536/launch.json"
         },
-        "artifact_031": {
+        "artifact_034": {
           "path": "raw/part13-results/part13-strata-validation/glimmer-strata-65536/status.json"
         },
         "snapshot": {
@@ -2090,7 +2111,7 @@
       "metrics": {
         "snapshot": {
           "snapshot_date": "2026-12-30",
-          "artifact_count": 32,
+          "artifact_count": 35,
           "incomplete_record_notes": [],
           "suite_summaries": {
             "part13-results/part13-01/glimmer-basalt-1048576/localsuite/summary.json": {
@@ -2204,6 +2225,118 @@
                   "errors": 0
                 }
               }
+            },
+            "part13-results/part13-native-strata/glimmer-strata-1048576/localsuite/summary.json": {
+              "model": "glimmer-gsq-rco-iq3_s",
+              "base": "http://127.0.0.1:8018",
+              "max_context": 1048576,
+              "quality": {
+                "total": 184,
+                "correct": 181,
+                "by_group": {
+                  "GSM8K": {
+                    "n": 50,
+                    "correct": 48
+                  },
+                  "BBH logical deduction": {
+                    "n": 25,
+                    "correct": 25
+                  },
+                  "BBH dates": {
+                    "n": 25,
+                    "correct": 25
+                  },
+                  "BBH Boolean": {
+                    "n": 25,
+                    "correct": 25
+                  },
+                  "IFEval subset custom grader": {
+                    "n": 25,
+                    "correct": 24
+                  },
+                  "Python code tracing": {
+                    "n": 12,
+                    "correct": 12
+                  },
+                  "Tool selection and arguments": {
+                    "n": 12,
+                    "correct": 12
+                  },
+                  "Structured extraction": {
+                    "n": 10,
+                    "correct": 10
+                  }
+                }
+              },
+              "prefill": {
+                "512": {
+                  "n": 3,
+                  "correct": 0,
+                  "median_ttft": 0.3588733460055664
+                },
+                "2048": {
+                  "n": 3,
+                  "correct": 0,
+                  "median_ttft": 1.2779408200003672
+                },
+                "8192": {
+                  "n": 3,
+                  "correct": 0,
+                  "median_ttft": 4.830038808999234
+                },
+                "32768": {
+                  "n": 3,
+                  "correct": 0,
+                  "median_ttft": 21.83891777700046
+                },
+                "65536": {
+                  "n": 2,
+                  "correct": 0,
+                  "median_ttft": 51.83478817700234
+                },
+                "131072": {
+                  "n": 2,
+                  "correct": 0,
+                  "median_ttft": 137.1565866329911
+                }
+              },
+              "concurrency": {
+                "1": {
+                  "requests": 4,
+                  "output_tokens": 1024,
+                  "wall_s": 17.14,
+                  "aggregate_tps": 59.74,
+                  "errors": 0
+                },
+                "2": {
+                  "requests": 8,
+                  "output_tokens": 2048,
+                  "wall_s": 26.81,
+                  "aggregate_tps": 76.4,
+                  "errors": 0
+                },
+                "4": {
+                  "requests": 16,
+                  "output_tokens": 4096,
+                  "wall_s": 31.83,
+                  "aggregate_tps": 128.67,
+                  "errors": 0
+                },
+                "8": {
+                  "requests": 32,
+                  "output_tokens": 8192,
+                  "wall_s": 41.16,
+                  "aggregate_tps": 199.01,
+                  "errors": 0
+                },
+                "16": {
+                  "requests": 64,
+                  "output_tokens": 16384,
+                  "wall_s": 61.58,
+                  "aggregate_tps": 266.08,
+                  "errors": 0
+                }
+              }
             }
           },
           "status_records": {
@@ -2225,6 +2358,9 @@
             "part13-results/part13-01/glimmer-strata-65536/status.json": {
               "start_or_smoke_exit": 3,
               "limit": 65536
+            },
+            "part13-results/part13-native-strata/glimmer-strata-1048576/localsuite/status.json": {
+              "suite_exit": 0
             },
             "part13-results/part13-native-strata/glimmer-strata-1048576/status.json": {
               "probe_exit": 0,
@@ -2486,6 +2622,7 @@
                 "limit": 65536
               }
             },
+            "part13-glimmer-cap-retry/glimmer-strata-1048576": {},
             "part13-native-strata/glimmer-strata-1048576": {
               "wide_concurrency_validation": {
                 "1": {
@@ -2507,9 +2644,15 @@
                   "errors": 0
                 },
                 "8": {
-                  "requests": 24,
-                  "visible_answer": 24,
-                  "at_256_token_cap": 24,
+                  "requests": 32,
+                  "visible_answer": 32,
+                  "at_256_token_cap": 32,
+                  "errors": 0
+                },
+                "16": {
+                  "requests": 64,
+                  "visible_answer": 64,
+                  "at_256_token_cap": 64,
                   "errors": 0
                 }
               },
@@ -2527,6 +2670,84 @@
                 "correct": 0
               },
               "quality_with_outer_bold_ignored": 181,
+              "suite_status": {
+                "suite_exit": 0
+              },
+              "wide_suite": {
+                "total": 184,
+                "correct": 181,
+                "by_group": {
+                  "GSM8K": {
+                    "n": 50,
+                    "correct": 48
+                  },
+                  "BBH logical deduction": {
+                    "n": 25,
+                    "correct": 25
+                  },
+                  "BBH dates": {
+                    "n": 25,
+                    "correct": 25
+                  },
+                  "BBH Boolean": {
+                    "n": 25,
+                    "correct": 25
+                  },
+                  "IFEval subset custom grader": {
+                    "n": 25,
+                    "correct": 24
+                  },
+                  "Python code tracing": {
+                    "n": 12,
+                    "correct": 12
+                  },
+                  "Tool selection and arguments": {
+                    "n": 12,
+                    "correct": 12
+                  },
+                  "Structured extraction": {
+                    "n": 10,
+                    "correct": 10
+                  }
+                }
+              },
+              "wide_concurrency": {
+                "1": {
+                  "requests": 4,
+                  "output_tokens": 1024,
+                  "wall_s": 17.14,
+                  "aggregate_tps": 59.74,
+                  "errors": 0
+                },
+                "2": {
+                  "requests": 8,
+                  "output_tokens": 2048,
+                  "wall_s": 26.81,
+                  "aggregate_tps": 76.4,
+                  "errors": 0
+                },
+                "4": {
+                  "requests": 16,
+                  "output_tokens": 4096,
+                  "wall_s": 31.83,
+                  "aggregate_tps": 128.67,
+                  "errors": 0
+                },
+                "8": {
+                  "requests": 32,
+                  "output_tokens": 8192,
+                  "wall_s": 41.16,
+                  "aggregate_tps": 199.01,
+                  "errors": 0
+                },
+                "16": {
+                  "requests": 64,
+                  "output_tokens": 16384,
+                  "wall_s": 61.58,
+                  "aggregate_tps": 266.08,
+                  "errors": 0
+                }
+              },
               "short": [
                 {
                   "clients": 1,
@@ -2646,7 +2867,9 @@
             }
           },
           "qwen_placement_controls": {},
-          "quality_leaders": null,
+          "quality_leaders": [
+            "part13-native-strata/glimmer-strata-1048576"
+          ],
           "quality_leader_rule": "Highest total on 184 completed local cases, only when both candidates completed. Equal totals remain tied. See strict tool, retrieval and latency metrics separately."
         }
       }

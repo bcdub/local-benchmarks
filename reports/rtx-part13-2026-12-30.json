@@ -189,7 +189,7 @@
         },
         "strata": {
           "run": "part13-native-strata/glimmer-strata-1048576",
-          "state": "quality phase complete",
+          "state": "complete",
           "quality_rows_archived": 184,
           "strict_quality": 181,
           "quality_fixture_sha256": "8fc723eedd156e1360c01684d652659c33a993c37e2b2188156847393b355320",
@@ -201,7 +201,12 @@
           "short_20_wall_s": 13.727884694992099,
           "short_20_output_tps": 464.38327110407516,
           "short_20_p95_ttft": 1.0443926870066207,
-          "wide_16_work_validation": null,
+          "wide_16_work_validation": {
+            "requests": 64,
+            "visible_answer": 64,
+            "at_256_token_cap": 64,
+            "errors": 0
+          },
           "retrieval": {
             "128000": {
               "correct": false,
