@@ -12,7 +12,7 @@
     },
     "artifact_001": {
       "path": "raw/part13-results/part13-01/glimmer-basalt-1048576/localsuite/quality.jsonl",
-      "count": 55
+      "count": 88
     },
     "artifact_002": {
       "path": "raw/part13-results/part13-01/glimmer-basalt-1048576/models.json"

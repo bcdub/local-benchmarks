@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-12-30",
-  "artifact_count": 5,
+  "artifact_count": 6,
   "incomplete_record_notes": [],
   "suite_summaries": {},
   "status_records": {
@@ -16,7 +16,8 @@
         "limit": 1048576
       }
     },
-    "part13-final/qwen-basalt-262144": {}
+    "part13-final/qwen-basalt-262144": {},
+    "part13-load-gated/qwen-basalt-1048576": {}
   },
   "quality_leaders": null,
   "quality_leader_rule": "Highest total on 184 completed local cases, only when both candidates completed. Equal totals remain tied. See strict tool, retrieval and latency metrics separately."

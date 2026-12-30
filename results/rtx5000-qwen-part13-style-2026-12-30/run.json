@@ -22,6 +22,9 @@
     "artifact_004": {
       "path": "raw/part13-results/part13-final/qwen-basalt-262144/models.json"
     },
+    "artifact_005": {
+      "path": "raw/part13-results/part13-load-gated/qwen-basalt-1048576/launch.json"
+    },
     "snapshot": {
       "path": "snapshot.json",
       "index": true
