@@ -1,0 +1,110 @@
+[
+  {
+    "answer": "97.2",
+    "usage": {
+      "completion_tokens": 5,
+      "prompt_tokens": 49,
+      "total_tokens": 54,
+      "prompt_tokens_details": {
+        "cached_tokens": 8
+      }
+    },
+    "finish": "stop",
+    "elapsed": 0.5129551670106594,
+    "first": 0.3602090830099769,
+    "tps": 26.187250731626797,
+    "prompt": "A store discounts $120 by 25%, then adds 8% tax. Return only the final number, without units.",
+    "expected": "97.2",
+    "passed": true
+  },
+  {
+    "answer": "3",
+    "usage": {
+      "completion_tokens": 2,
+      "prompt_tokens": 52,
+      "total_tokens": 54,
+      "prompt_tokens_details": {
+        "cached_tokens": 8
+      }
+    },
+    "finish": "stop",
+    "elapsed": 0.4013358749798499,
+    "first": 0.36410174999036826,
+    "tps": 26.857083395473705,
+    "prompt": "What does Python print? x=[1,2,3]; y=x; x=x+[4]; print(len(y)) Return only the integer.",
+    "expected": "3",
+    "passed": true
+  },
+  {
+    "answer": "Max",
+    "usage": {
+      "completion_tokens": 2,
+      "prompt_tokens": 42,
+      "total_tokens": 44,
+      "prompt_tokens_details": {
+        "cached_tokens": 8
+      }
+    },
+    "finish": "stop",
+    "elapsed": 0.39725533401360735,
+    "first": 0.360120958997868,
+    "tps": 26.929226614858912,
+    "prompt": "Mia arrived before Max, and Jo arrived after Max. Return only the middle name in arrival order.",
+    "expected": "Max",
+    "passed": true
+  },
+  {
+    "answer": "W",
+    "usage": {
+      "completion_tokens": 2,
+      "prompt_tokens": 36,
+      "total_tokens": 38,
+      "prompt_tokens_details": {
+        "cached_tokens": 8
+      }
+    },
+    "finish": "stop",
+    "elapsed": 0.37502150001819246,
+    "first": 0.3385493330133613,
+    "tps": 27.418167937965933,
+    "prompt": "Which element has atomic number 74? Return only its chemical symbol.",
+    "expected": "W",
+    "passed": true
+  },
+  {
+    "answer": "Wednesday",
+    "usage": {
+      "completion_tokens": 2,
+      "prompt_tokens": 36,
+      "total_tokens": 38,
+      "prompt_tokens_details": {
+        "cached_tokens": 8
+      }
+    },
+    "finish": "stop",
+    "elapsed": 0.37398604198824614,
+    "first": 0.33698637498309836,
+    "tps": 27.02727026869916,
+    "prompt": "Translate the French word mercredi into English. Return only the word.",
+    "expected": "Wednesday",
+    "passed": true
+  },
+  {
+    "answer": "2,5,8,11",
+    "usage": {
+      "completion_tokens": 9,
+      "prompt_tokens": 54,
+      "total_tokens": 63,
+      "prompt_tokens_details": {
+        "cached_tokens": 8
+      }
+    },
+    "finish": "stop",
+    "elapsed": 0.6408044589916244,
+    "first": 0.37394741698517464,
+    "tps": 29.978598053285193,
+    "prompt": "Return only the sorted, unique integers from 8, 2, 5, 2, 11, 8, separated by commas without spaces.",
+    "expected": "2,5,8,11",
+    "passed": true
+  }
+]

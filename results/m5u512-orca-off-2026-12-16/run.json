@@ -1,0 +1,30 @@
+{
+  "id": "m5u512-orca-off-2026-12-16",
+  "date": "2026-12-16",
+  "model": "orcarouter/Ling-3.2-flash-abliterated-GGUF",
+  "model_revision": "0e4c26732573ef3fae7c19e04e7ced9efce9f5d7",
+  "runtime": "llama.cpp e80a04cbb",
+  "hardware": "Apple M5 Ultra, 512 GiB, macOS 27.2",
+  "protocol": "local-smoke-v1: HTTP SSE, one request at a time, greedy, warmup then 3 weather reports capped at 128 tokens; decode (completion tokens - 1) / seconds from first visible text to stream end; six trimmed case-insensitive exact answers capped at 512. Not a general quality evaluation.",
+  "mode": "off",
+  "artifacts": {
+    "speed": {
+      "path": "speed.json",
+      "count": 3
+    },
+    "checks": {
+      "path": "checks.json",
+      "count": 6
+    },
+    "summary": {
+      "path": "summary.json",
+      "index": true
+    }
+  },
+  "settings": {
+    "context": 8192,
+    "parallel": 1,
+    "flash_attention": "off",
+    "reasoning": "off"
+  }
+}
