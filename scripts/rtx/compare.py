@@ -31,6 +31,7 @@ def summarize(root, date):
                 needles = {x['target']: x for x in data.get('retrieval', []) if x.get('validated_length') is True}
                 parsed = {'run': run, 'state': 'complete' if complete else ('quality phase complete' if quality_complete else 'in progress or incomplete'),
                           'strict_quality': data.get('quality_correct') if quality_complete else None,
+                          'quality_fixture_sha256': data.get('quality_fixture_sha256') if quality_complete else None,
                           'outer_bold_ignored': data.get('quality_with_outer_bold_ignored') if quality_complete else None,
                           'quality_request_errors': data.get('quality_errors') if quality_complete else None,
                           'tool_only_correct': (data.get('tool_no_answer_text') or {}).get('correct') if quality_complete else None,
@@ -45,8 +46,11 @@ def summarize(root, date):
                 if len(values) == len(ENGINES) and all(v is not None for v in values.values()):
                     target = (min if minimize else max)(values.values())
                     c['leaders'][label] = sorted(k for k, v in values.items() if v == target)
-            leaders('strict_wide_quality', {e: v['strict_quality'] for e, v in scores.items()})
-            leaders('tool_calls_without_extra_answer', {e: v['tool_only_correct'] for e, v in scores.items()})
+            fixture_hashes = {v['quality_fixture_sha256'] for v in scores.values()}
+            c['quality_fixtures_match'] = len(scores) == len(ENGINES) and len(fixture_hashes) == 1 and None not in fixture_hashes
+            if c['quality_fixtures_match']:
+                leaders('strict_wide_quality', {e: v['strict_quality'] for e, v in scores.items()})
+                leaders('tool_calls_without_extra_answer', {e: v['tool_only_correct'] for e, v in scores.items()})
             if all(v['short_20_correct'] == 80 for v in scores.values()):
                 leaders('fastest_20_client_short_batch', {e: v['short_20_wall_s'] for e, v in scores.items()}, True)
             for depth in (128000, 400000, 800000):
