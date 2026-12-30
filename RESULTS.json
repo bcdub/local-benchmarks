@@ -862,6 +862,13 @@
         "artifact_017": {
           "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/launch.json"
         },
+        "artifact_018": {
+          "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/models.json"
+        },
+        "artifact_019": {
+          "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/probe.jsonl",
+          "count": 1
+        },
         "snapshot": {
           "path": "snapshot.json",
           "index": true
@@ -871,7 +878,7 @@
       "metrics": {
         "snapshot": {
           "snapshot_date": "2026-12-30",
-          "artifact_count": 18,
+          "artifact_count": 20,
           "incomplete_record_notes": [],
           "suite_summaries": {
             "part13-results/part13-load-gated/qwen-basalt-1048576/localsuite/summary.json": {

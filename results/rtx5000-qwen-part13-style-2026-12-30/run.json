@@ -65,6 +65,13 @@
     "artifact_017": {
       "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/launch.json"
     },
+    "artifact_018": {
+      "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/models.json"
+    },
+    "artifact_019": {
+      "path": "raw/part13-results/part13-native-strata/qwen-strata-1048576/probe.jsonl",
+      "count": 1
+    },
     "snapshot": {
       "path": "snapshot.json",
       "index": true
