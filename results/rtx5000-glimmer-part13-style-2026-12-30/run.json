@@ -42,11 +42,18 @@
       "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/launch.json"
     },
     "artifact_010": {
-      "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/models.json"
+      "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/localsuite/quality.jsonl",
+      "count": 37
     },
     "artifact_011": {
+      "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/models.json"
+    },
+    "artifact_012": {
       "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/probe.jsonl",
-      "count": 7
+      "count": 8
+    },
+    "artifact_013": {
+      "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/status.json"
     },
     "snapshot": {
       "path": "snapshot.json",

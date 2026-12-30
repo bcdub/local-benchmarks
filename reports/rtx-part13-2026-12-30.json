@@ -440,7 +440,7 @@
         "strata": {
           "run": "part13-native-strata/glimmer-strata-1048576",
           "state": "in progress or incomplete",
-          "quality_rows_archived": 0,
+          "quality_rows_archived": 37,
           "strict_quality": null,
           "quality_fixture_sha256": null,
           "outer_bold_ignored": null,
@@ -466,6 +466,15 @@
               "correct": false,
               "prompt_tokens": 400077,
               "wall_s": 1704.827422602999,
+              "output_cap": 512,
+              "finish": "length",
+              "visible_answer": false,
+              "reasoning_tokens": 509
+            },
+            "800000": {
+              "correct": false,
+              "prompt_tokens": 800077,
+              "wall_s": 5967.535387630001,
               "output_cap": 512,
               "finish": "length",
               "visible_answer": false,
