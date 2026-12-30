@@ -6,17 +6,23 @@ cd "$root"
 exec 9>campaign.lock
 flock -w 21600 9
 src=$root/portable-bench-c93455d
+model=${2:-glimmer}
+case $model in
+ glimmer) prefix=basalt; revision=cc9927ff66a17699b784c3840ca2537e61a841d3; extra=();;
+ qwen) prefix=basalt-qwen; revision=e986e975935d96b01f491dd9f9bf4ca9dce112d5; extra=(--ple-io ram);;
+ *) exit 2;;
+esac
 out=$root/portable-basalt-c93455d
 widths=1,2,4,8,16
 caps=(20 1)
 if [[ ${1:-} == high-concurrency ]]; then
- out=$HOME/basalt-concurrency-sweep-c93455d
+ out=$HOME/$prefix-concurrency-sweep-c93455d
  widths=8,12,16,20,24,32,40,48,64
  caps=(20 32 48)
 elif [[ ${1:-} == phase-rates ]]; then
- while systemctl is-active --quiet basalt-concurrency-sweep; do sleep 15; done
- out=$HOME/basalt-phase-rates-c93455d
- read -r peak_cap peak_width < <(python3 "$root/basalt-phase.py" select "$HOME/basalt-concurrency-sweep-c93455d")
+ if [[ $model == glimmer ]]; then while systemctl is-active --quiet basalt-concurrency-sweep; do sleep 15; done; fi
+ out=$HOME/$prefix-phase-rates-c93455d
+ read -r peak_cap peak_width < <(python3 "$root/basalt-phase.py" select "$HOME/$prefix-concurrency-sweep-c93455d")
  caps=("$peak_cap")
 fi
 base=$root/part13
@@ -24,7 +30,7 @@ mkdir -p "$out"
 [[ $(hostname -s) == rtx5090 || $(hostname -s) == rtx5000 ]]
 b=$(<"$base/basalt-bin.path")
 project=$(dirname "$(dirname "$b")")
-pack=$base/models/basalt-glimmer/Muse-Glimmer-1.5-30B-NVFP4.basalt
+if [[ $model == qwen ]]; then pack=$base/models/basalt-qwen/Qwen4-35B-A3B-NVFP4.basalt; else pack=$base/models/basalt-glimmer/Muse-Glimmer-1.5-30B-NVFP4.basalt; fi
 [[ -s $pack && -x $b ]]
 D=(sudo -kn docker)
 image='vllm/vllm-openai@sha256:e760a86e1dff59a3d62292d82cc288d695aa5841789623a5ceee746b68649385'
@@ -51,13 +57,13 @@ fi
 for count in "${caps[@]}"; do
  dir=$out/slots-$count
  mkdir -p "$dir"
- args=(serve --model "$pack" --alias glimmer --gpu 0 --host 0.0.0.0 --port 8080 --max-running "$count" --max-context "$context" --kv int8)
+ args=(serve --model "$pack" --alias "$model" --gpu 0 --host 0.0.0.0 --port 8080 --max-running "$count" --max-context "$context" --kv int8 "${extra[@]}")
  "$py" -c 'import json,sys; print(json.dumps(sys.argv[1:]))' "$b" "${args[@]}" > "$dir/runtime.json"
  "${D[@]}" run -d --pull never --name "$name" --gpus device=0 --shm-size=4g --ulimit memlock=-1:-1 --user "$(id -u):$(id -g)" -e "HOME=$base/basalt-home" -v "$base:$base" -w "$project" -p "127.0.0.1:$port:8080" --entrypoint "$b" "$image" "${args[@]}"
  owned=1
  ok=0
  for ((i=0;i<120;i++)); do
-  if curl -fsS --max-time 4 "$endpoint/models" > "$dir/models.json" 2>/dev/null && grep -q 'glimmer' "$dir/models.json"; then ok=1; break; fi
+  if curl -fsS --max-time 4 "$endpoint/models" > "$dir/models.json" 2>/dev/null && grep -q "$model" "$dir/models.json"; then ok=1; break; fi
   if ! "${D[@]}" inspect -f '{{.State.Running}}' "$name" | grep -qx true; then break; fi
   sleep 5
  done
@@ -73,11 +79,11 @@ for count in "${caps[@]}"; do
   if [[ ${1:-} == high-concurrency ]]; then continue; else exit 4; fi
  fi
  if [[ ${1:-} == phase-rates ]]; then
-  PYTHONPATH="$src" "$py" "$root/basalt-phase.py" measure "$endpoint" "$count" "$peak_width" "$out/phase-rates.json"
+  PYTHONPATH="$src" "$py" "$root/basalt-phase.py" measure "$endpoint" "$count" "$peak_width" "$out/phase-rates.json" "$model"
   cleanup_engine
   break
  fi
- common=(--endpoint "$endpoint" --model glimmer --revision cc9927ff66a17699b784c3840ca2537e61a841d3 --context "$context" --widths "$widths" --timeout 240)
+ common=(--endpoint "$endpoint" --model "$model" --revision "$revision" --context "$context" --widths "$widths" --timeout 240)
  run_rc=0; verify_rc=0
  "$py" bench run "${common[@]}" --suite concurrency --out "$dir/concurrency" || run_rc=$?
  "$py" bench verify --out "$dir/concurrency" || verify_rc=$?

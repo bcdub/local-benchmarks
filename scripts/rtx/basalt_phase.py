@@ -27,10 +27,10 @@ def select(root):
     print(-c, -w)
 
 
-def measure(url, cap, peak_width, out):
+def measure(url, cap, peak_width, out, model='glimmer'):
     from localbench import runner
     from localbench.context import concurrency
-    cfg = SimpleNamespace(endpoint=url, model='glimmer', effort='default', timeout=240)
+    cfg = SimpleNamespace(endpoint=url, model=model, effort='default', timeout=240)
     def metrics():
         with urllib.request.urlopen(url.removesuffix('/v1')+'/metrics', timeout=5) as f:
             return json.load(f)
@@ -72,4 +72,4 @@ def measure(url, cap, peak_width, out):
 
 if __name__=='__main__':
     if sys.argv[1]=='select': select(Path(sys.argv[2]))
-    else: measure(sys.argv[2],int(sys.argv[3]),int(sys.argv[4]),Path(sys.argv[5]))
+    else: measure(sys.argv[2],int(sys.argv[3]),int(sys.argv[4]),Path(sys.argv[5]),*sys.argv[6:])

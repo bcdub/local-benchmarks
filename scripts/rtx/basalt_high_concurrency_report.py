@@ -23,8 +23,10 @@ def rows(report, width):
     return dict(n=len(requests), ok=len(good), wall=stats.median(times), rate=len(good)/sum(times), p95=visible[math.ceil(.95*len(visible))-1] if visible else math.inf, tps=sum(counts)/sum(times) if all(isinstance(x, int) for x in counts) else None, sig=sorted((w['repeat'], tuple(q['key'] for q in w['requests'])) for w in waves))
 
 
-def render(root):
-    lines = ['# Basalt Glimmer: high-concurrency sweep', '', 'Portable repository revision `c93455d3a554cdb1dbbdfcb47e7e62cfb4a26723`. Glimmer NVFP4, int8 KV, 65,536 configured context; short record-ID requests with a 512-token max output. Three waves per point. These are offered client counts on a short-prompt fixture, not long-context or actual scheduler occupancy. Raw responses are not published.', '']
+def render(root, model='glimmer'):
+    label = {'glimmer': 'Glimmer', 'qwen': 'Qwen4'}[model]
+    settings = 'NVFP4, int8 KV, 65,536 configured context' + (', RAM-backed PLE' if model == 'qwen' else '')
+    lines = [f'# Basalt {label}: high-concurrency sweep', '', f'Portable repository revision `c93455d3a554cdb1dbbdfcb47e7e62cfb4a26723`. {label} {settings}; short record-ID requests with a 512-token max output. Three waves per point. These are offered client counts on a short-prompt fixture, not long-context or actual scheduler occupancy. Raw responses are not published.', '']
     for host in ('rtx5090', 'rtx5000'):
         lines.extend([f'## {host}', '', '| Running limit | Offered clients | Correct | Median wave (s) | Correct/s | p95 first answer (s) | Metered output tok/s |', '| ---: | ---: | ---: | ---: | ---: | ---: | ---: |'])
         options, notes, signatures = [], [], {}
@@ -80,4 +82,4 @@ def render(root):
 
 
 if __name__ == '__main__':
-    Path(sys.argv[2]).write_text(render(Path(sys.argv[1])), encoding='utf-8')
+    Path(sys.argv[2]).write_text(render(Path(sys.argv[1]), *sys.argv[3:]), encoding='utf-8')
