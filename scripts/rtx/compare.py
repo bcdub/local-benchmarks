@@ -25,14 +25,15 @@ def summarize(root, date):
                     continue
                 run, data = max(current, key=lambda x: ((x[1].get('suite_status') or {}).get('suite_exit') == 0, x[1].get('quality_rows') or 0, len(x[1].get('short', [])), len(x[1].get('retrieval', []))))
                 quality = data.get('wide_suite') or {}
-                complete = quality.get('total') == 184 and data.get('quality_rows') == 184 and (data.get('suite_status') or {}).get('suite_exit') == 0
+                quality_complete = data.get('quality_phase_verified') is True and data.get('quality_rows') == 184
+                complete = quality_complete and quality.get('total') == 184 and (data.get('suite_status') or {}).get('suite_exit') == 0
                 sample = next((x for x in data.get('short', []) if x.get('clients') == 20 and x.get('cases') == 80), {})
                 needles = {x['target']: x for x in data.get('retrieval', []) if x.get('validated_length') is True}
-                parsed = {'run': run, 'state': 'complete' if complete else 'in progress or incomplete',
-                          'strict_quality': quality.get('correct') if complete else None,
-                          'outer_bold_ignored': data.get('quality_with_outer_bold_ignored') if complete else None,
-                          'quality_request_errors': data.get('quality_errors') if complete else None,
-                          'tool_only_correct': (data.get('tool_no_answer_text') or {}).get('correct') if complete else None,
+                parsed = {'run': run, 'state': 'complete' if complete else ('quality phase complete' if quality_complete else 'in progress or incomplete'),
+                          'strict_quality': data.get('quality_correct') if quality_complete else None,
+                          'outer_bold_ignored': data.get('quality_with_outer_bold_ignored') if quality_complete else None,
+                          'quality_request_errors': data.get('quality_errors') if quality_complete else None,
+                          'tool_only_correct': (data.get('tool_no_answer_text') or {}).get('correct') if quality_complete else None,
                           'short_20_correct': sample.get('correct'), 'short_20_cases': sample.get('cases'),
                           'short_20_wall_s': sample.get('wall_s'), 'short_20_output_tps': sample.get('aggregate_tps'),
                           'short_20_p95_ttft': sample.get('p95_ttft'),
