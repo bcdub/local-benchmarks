@@ -20,7 +20,15 @@ def rows(report, width):
     visible = sorted(q['visible'] for q in good)
     times = [w['elapsed_s'] for w in waves]
     counts = [q.get('usage', {}).get('completion_tokens') for q in requests]
-    return dict(n=len(requests), ok=len(good), wall=stats.median(times), rate=len(good)/sum(times), p95=visible[math.ceil(.95*len(visible))-1] if visible else math.inf, tps=sum(counts)/sum(times) if all(isinstance(x, int) for x in counts) else None, sig=sorted((w['repeat'], tuple(q['key'] for q in w['requests'])) for w in waves))
+    prefill = []
+    for w in waves:
+        usage = [q.get('usage', {}) for q in w['requests']]
+        pairs = [(u.get('prompt_tokens'), (u.get('prompt_tokens_details') or {}).get('cached_tokens')) for u in usage]
+        first = [q.get('first') for q in w['requests']]
+        if all(isinstance(n,int) and isinstance(c,int) and 0 <= c <= n for n,c in pairs) and all(isinstance(t,(int,float)) and t>0 for t in first):
+            n = sum(x-y for x,y in pairs)
+            prefill.append((n/max(first), n/w['elapsed_s']))
+    return dict(n=len(requests), ok=len(good), wall=stats.median(times), rate=len(good)/sum(times), p95=visible[math.ceil(.95*len(visible))-1] if visible else math.inf, tps=sum(counts)/sum(times) if all(isinstance(x, int) for x in counts) else None, prefill=tuple(stats.median(x) for x in zip(*prefill)) if len(prefill)==3 else None, sig=sorted((w['repeat'], tuple(q['key'] for q in w['requests'])) for w in waves))
 
 
 def render(root, model='glimmer'):
@@ -55,7 +63,11 @@ def render(root, model='glimmer'):
             peak = max(options, key=lambda x:x[2]['rate'])
             near = min((x for x in options if x[2]['rate'] >= .95*peak[2]['rate']), key=lambda x:(x[1], x[2]['p95'], x[0]))
             for label,(cap,width,r) in [('Highest measured goodput',peak),('Smallest offered load within 95% of peak',near)]:
-                lines.append(f'- **{label}:** {width} offered, running limit {cap}, {r["rate"]:.3f} correct requests/s, p95 first answer {r["p95"]:.3f} s.')
+                p_rate = r['prefill']
+                suffix = f' Uncached input: {p_rate[0]:.1f} tok/s to the last first streamed token; {p_rate[1]:.1f} tok/s over the entire wave.' if p_rate else ''
+                lines.append(f'- **{label}:** {width} offered, running limit {cap}, {r["rate"]:.3f} correct requests/s, p95 first answer {r["p95"]:.3f} s.{suffix}')
+            lines.append('')
+            lines.append('Input rates above use API-metered prompt tokens minus reported cache hits, with median rates across barrier-synchronized waves. The last-first-token boundary includes queueing and overlapping decode; it is not isolated prefill kernel time.')
             lines.append('')
         else:
             lines.extend(['No fully correct point was measured.', ''])

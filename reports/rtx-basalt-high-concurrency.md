@@ -34,8 +34,10 @@ Portable repository revision `c93455d3a554cdb1dbbdfcb47e7e62cfb4a26723`. Glimmer
 | 48 | 48 | 144/144 | 18.787 | 2.555 | 18.160 | 669.93 |
 | 48 | 64 | 192/192 | 24.465 | 2.616 | 23.578 | 685.87 |
 
-- **Highest measured goodput:** 64 offered, running limit 48, 2.616 correct requests/s, p95 first answer 23.578 s.
-- **Smallest offered load within 95% of peak:** 40 offered, running limit 48, 2.511 correct requests/s, p95 first answer 15.351 s.
+- **Highest measured goodput:** 64 offered, running limit 48, 2.616 correct requests/s, p95 first answer 23.578 s. Uncached input: 9900.9 tok/s to the last first streamed token; 7772.2 tok/s over the entire wave.
+- **Smallest offered load within 95% of peak:** 40 offered, running limit 48, 2.511 correct requests/s, p95 first answer 15.351 s. Uncached input: 10256.2 tok/s to the last first streamed token; 7454.4 tok/s over the entire wave.
+
+Input rates above use API-metered prompt tokens minus reported cache hits, with median rates across barrier-synchronized waves. The last-first-token boundary includes queueing and overlapping decode; it is not isolated prefill kernel time.
 
 ### Prefill and decode
 
@@ -80,8 +82,10 @@ Native rates are per request, not summed across requests. Aggregate windows use 
 | 48 | 48 | 144/144 | 27.771 | 1.727 | 27.131 | 452.72 |
 | 48 | 64 | 192/192 | 35.922 | 1.777 | 35.024 | 466.10 |
 
-- **Highest measured goodput:** 64 offered, running limit 48, 1.777 correct requests/s, p95 first answer 35.024 s.
-- **Smallest offered load within 95% of peak:** 40 offered, running limit 48, 1.689 correct requests/s, p95 first answer 23.135 s.
+- **Highest measured goodput:** 64 offered, running limit 48, 1.777 correct requests/s, p95 first answer 35.024 s. Uncached input: 6279.0 tok/s to the last first streamed token; 5293.2 tok/s over the entire wave.
+- **Smallest offered load within 95% of peak:** 40 offered, running limit 48, 1.689 correct requests/s, p95 first answer 23.135 s. Uncached input: 6389.7 tok/s to the last first streamed token; 5021.1 tok/s over the entire wave.
+
+Input rates above use API-metered prompt tokens minus reported cache hits, with median rates across barrier-synchronized waves. The last-first-token boundary includes queueing and overlapping decode; it is not isolated prefill kernel time.
 
 ### Prefill and decode
 
