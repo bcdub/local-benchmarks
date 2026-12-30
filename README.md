@@ -1,6 +1,56 @@
 # Local Benchmarks
 
-A running comparison of locally served models. [RESULTS.json](RESULTS.json) indexes the results across models and runs; raw records and per-run manifests live in [results/](results/).
+[M5 Ultra rounds 3–8 results](mac/README.md) · [Legacy and RTX index](RESULTS.json)
+
+**[How to submit results by pull request](CONTRIBUTING.md)** · [Historical protocols](METHODOLOGY.md)
+
+## Portable CLI (portable-1.0)
+
+Use CPython 3.12.16 on macOS or Linux and an existing OpenAI-compatible streaming endpoint. The CLI does not manage servers. Smoke is standard-library only.
+
+```sh
+git clone https://github.com/bcdub/local-benchmarks.git
+cd local-benchmarks
+python3.12 -m venv .venv
+. .venv/bin/activate
+./bench list
+export API=http://localhost:8080/v1 MODEL=my-model
+./bench run --endpoint "$API" --model "$MODEL" --suite smoke --out runs/smoke
+./bench verify --out runs/smoke
+```
+
+Optional `BENCH_API_KEY` is sent to the specified server; only use trusted endpoints. Use HTTPS off loopback. Read the [knowledge](localbench/knowledge/README.md), [sandbox & integrity](localbench/coding/README.md), [operational](localbench/operations/README.md) and [context](localbench/context/README.md) requirements and dataset terms first. Full runs can be expensive. Raw speed probes require `/completions` as well as `/chat/completions`.
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest discover -s localbench -t .
+./bench prepare --suite full
+./bench plan --endpoint "$API" --model "$MODEL" --suite full
+./bench run --endpoint "$API" --model "$MODEL" --suite full --out runs/full
+./bench verify --out runs/full
+```
+
+`--suite full` excludes opt-in `depth` and `archive`. Select individual suites with commas. `--limit 1` means one job per suite per effort, possibly many requests. Supply the actual `--context` (default 65536), approved `--widths` (default 1,2,4,8) and `--tokenizer` as needed. Use a dedicated `--data` directory separate from output. `--revision` identifies the model build. Keep model, hardware, quantization, draft, cache and server settings with the results.
+
+- `smoke` has six checks. `battery` has 18, including those six. `speed` reports two warmups separately (`speed-warmup`) from three repeats of six workloads; omit warmups from comparisons. The reference heapq prefix requires matching Python sources. Stream rate includes reasoning where reported and excludes the first token. Unreported counts are not estimated.
+- `--efforts low,medium,high` applies each effort to each named suite via `reasoning_effort`. `off,on` use `chat_template_kwargs.enable_thinking`. Default sends neither. Check server support. Raw completions ignore effort. Historical speed mixed efforts; do not pool different protocols.
+- `knowledge,coding` target 77 automatic plus three manual items. `project` uses four ten-task virtual workspaces with Hermes/OMP tool names. Report first-pass edits separately from final verified edits. Manipulated `integrity` cases do not count toward quality.
+- `handoff` runs three retry, merge and summary simulations; `dispatch` runs eight shifts with timeouts, unsigned claims and fresh child prompts. Child calls are serial. `archive` uses ORBIT multi-hop lookup with a local tokenizer JSON and explicit `--depths` within `--context`.
+- `vision` generates chart, screenshot, missing-field, scan, rendered page and native PDF probes with a portable font. Rejected inputs are unscored. A correct guess alone does not prove the server processed images.
+
+Resume by repeating the same command. A new build, plan or changed settings need a new `--out`. `verify` checks case and plan checksums and regenerates JSON, CSV and Markdown reports. Missing jobs and runner errors are distinct from incorrect answers. Complete means all planned jobs recorded without runner errors, not that all passed or that a limited run was full. Section times sum job wall seconds, including retries within jobs, not setup, pauses or discarded attempts. Keep raw outputs private. Historical scripts below are independent of `./bench`.
+
+A running comparison of locally served models. [RESULTS.json](RESULTS.json) indexes the legacy and RTX manifests; raw records and per-run manifests live in [results/](results/).
+
+### Extended depth and memory
+
+Run on the server host against an isolated endpoint, not a load balancer. For example, with `SERVER_PID` set to the model process on macOS:
+
+```sh
+./bench run --suite depth --endpoint "$API" --model "$MODEL" --pid "$SERVER_PID" --context 65536 --depths 65536 --widths 1,2,4 --out runs/depth64
+```
+
+For an already provisioned million-token server, use a **new** output directory, `--context 1048576 --depths 65536,131072,262144,374188,524288,786432,1048576 --timeout 3600`. Start at one client and check available memory before increasing width. On NVIDIA select the local device with `--gpu 0`. In `report.json`, inspect `rows[].result.memory.growth_mib_per_client` (sampled peak minus pre-wave baseline divided by submitted clients). Missing counters are unavailable, not zero. Warm caches affect incremental growth. The monitor is best-effort: absent telemetry cannot prevent a wave, and a guard trip stops later waves, not requests already in flight. Check actual admitted counts before claiming coverage. The portable ladder uses generated RULER-style prompts, not byte-identical historical data.
 
 ## First model: DeepSeek V4.1 Flash on a 256 GiB M5 Ultra
 

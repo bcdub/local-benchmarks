@@ -1,0 +1,62 @@
+profile,section,strict,tasks,format_relaxed,total_s
+qwen4-cvq,Tool selection,12,12,12,4.09
+qwen4-cvq,Decisions,12,12,12,15.31
+qwen4-cvq,Applied reasoning,14,14,14,8.34
+qwen4-cvq,Programming,14,14,14,10.59
+qwen4-cvq,Forced call,4,4,4,1.58
+qwen4-cvq,Schema,0,3,2,3.17
+qwen4-cvq,Title,3,3,3,0.96
+qwen4-cvq,Additional decisions,11,12,11,8.37
+qwen4-cvq,Additional UTC calls,11,12,11,7.91
+qwen4-cvq,Recall,3,3,3,7.37
+qwen4-cvq,Local-89,84,89,86,67.69
+qwen4-cvq,Shift 1,4,4,4,19.27
+qwen4-cvq,Shift 2,4,4,4,18.75
+qwen4-cvq,Shift 3,4,4,4,12.95
+qwen4-cvq,Inventory-12,12,12,12,50.97
+qwen4-cvq,All,96,101,98,118.66
+sushi-uncensored,Tool selection,12,12,12,15.23
+sushi-uncensored,Decisions,12,12,12,32.76
+sushi-uncensored,Applied reasoning,14,14,14,19.11
+sushi-uncensored,Programming,14,14,14,25.56
+sushi-uncensored,Forced call,4,4,4,5.85
+sushi-uncensored,Schema,3,3,3,5.07
+sushi-uncensored,Title,3,3,3,2.23
+sushi-uncensored,Additional decisions,12,12,12,18.82
+sushi-uncensored,Additional UTC calls,12,12,12,20.77
+sushi-uncensored,Recall,3,3,3,16.91
+sushi-uncensored,Local-89,89,89,89,162.31
+sushi-uncensored,Shift 1,4,4,4,44.6
+sushi-uncensored,Shift 2,4,4,4,41.06
+sushi-uncensored,Shift 3,4,4,4,41.54
+sushi-uncensored,Inventory-12,12,12,12,127.2
+sushi-uncensored,All,101,101,101,289.52
+glimmer-thinkingless-Q5-high,Tool selection,0,12,12,74.63
+glimmer-thinkingless-Q5-high,Decisions,12,12,12,199.17
+glimmer-thinkingless-Q5-high,Applied reasoning,14,14,14,202.36
+glimmer-thinkingless-Q5-high,Programming,14,14,14,289.32
+glimmer-thinkingless-Q5-high,Forced call,4,4,4,41.35
+glimmer-thinkingless-Q5-high,Schema,3,3,3,30.67
+glimmer-thinkingless-Q5-high,Title,3,3,3,27.27
+glimmer-thinkingless-Q5-high,Additional decisions,12,12,12,128.64
+glimmer-thinkingless-Q5-high,Additional UTC calls,1,12,12,103.53
+glimmer-thinkingless-Q5-high,Recall,3,3,3,117.76
+glimmer-thinkingless-Q5-high,Local-89,66,89,89,1214.7
+glimmer-thinkingless-Q5-high,Shift 1,4,4,4,115.87
+glimmer-thinkingless-Q5-high,Shift 2,4,4,4,134.75
+glimmer-thinkingless-Q5-high,Shift 3,4,4,4,147.68
+glimmer-thinkingless-Q5-high,Inventory-12,12,12,12,398.3
+glimmer-thinkingless-Q5-high,All,78,101,101,1613.01
+glimmer-thinkingless-Q5-medium,Tool selection,1,12,12,71.09
+glimmer-thinkingless-Q5-medium,Decisions,12,12,12,142.61
+glimmer-thinkingless-Q5-medium,Applied reasoning,14,14,14,164.92
+glimmer-thinkingless-Q5-medium,Programming,14,14,14,208.51
+glimmer-thinkingless-Q5-medium,Forced call,4,4,4,23.03
+glimmer-thinkingless-Q5-medium,Schema,2,3,2,28.71
+glimmer-thinkingless-Q5-medium,Title,3,3,3,19.3
+glimmer-thinkingless-Q5-medium,Additional decisions,12,12,12,100.95
+glimmer-thinkingless-Q5-medium,Additional UTC calls,0,12,12,86.99
+glimmer-thinkingless-Q5-medium,Recall,3,3,3,109.01
+glimmer-thinkingless-Q5-medium,Local-89,65,89,88,955.11
+glimmer-thinkingless-Q5-medium,Shift 1,4,4,4,63.39
+glimmer-thinkingless-Q5-medium,Shift 2,4,4,4,66.78
