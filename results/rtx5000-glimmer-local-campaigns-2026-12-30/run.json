@@ -22,10 +22,16 @@
       "count": 33
     },
     "artifact_004": {
+      "path": "raw/portable-basalt-c93455d/slots-20/models.json"
+    },
+    "artifact_005": {
+      "path": "raw/portable-basalt-c93455d/slots-20/runtime.json"
+    },
+    "artifact_006": {
       "path": "raw/suite/gsm.jsonl",
       "count": 1319
     },
-    "artifact_005": {
+    "artifact_007": {
       "path": "raw/suite/ife.jsonl",
       "count": 541
     },

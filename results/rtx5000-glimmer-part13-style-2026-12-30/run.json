@@ -43,7 +43,7 @@
     },
     "artifact_010": {
       "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/localsuite/quality.jsonl",
-      "count": 37
+      "count": 51
     },
     "artifact_011": {
       "path": "raw/part13-results/part13-native-strata/glimmer-strata-1048576/models.json"

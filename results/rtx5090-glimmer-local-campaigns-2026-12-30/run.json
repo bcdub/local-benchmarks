@@ -124,79 +124,89 @@
       "path": "raw/kv-results/kv-ab-02/vllm-host/status.json"
     },
     "artifact_032": {
+      "path": "raw/portable-basalt-c93455d/slots-20/models.json"
+    },
+    "artifact_033": {
+      "path": "raw/portable-basalt-c93455d/slots-20/probe.jsonl",
+      "count": 1
+    },
+    "artifact_034": {
+      "path": "raw/portable-basalt-c93455d/slots-20/runtime.json"
+    },
+    "artifact_035": {
       "path": "raw/suite/gsm.jsonl",
       "count": 1319
     },
-    "artifact_033": {
+    "artifact_036": {
       "path": "raw/suite/ife.jsonl",
       "count": 541
     },
-    "artifact_034": {
+    "artifact_037": {
       "path": "raw/suite-results/bw-capacity/concurrency.jsonl",
       "count": 124
     },
-    "artifact_035": {
+    "artifact_038": {
       "path": "raw/suite-results/bw-capacity/prefill.jsonl",
       "count": 16
     },
-    "artifact_036": {
+    "artifact_039": {
       "path": "raw/suite-results/bw-capacity/quality.jsonl",
       "count": 184
     },
-    "artifact_037": {
+    "artifact_040": {
       "path": "raw/suite-results/bw-capacity/summary.json"
     },
-    "artifact_038": {
+    "artifact_041": {
       "path": "raw/suite-results/bw-speed/concurrency.jsonl",
       "count": 124
     },
-    "artifact_039": {
+    "artifact_042": {
       "path": "raw/suite-results/bw-speed/prefill.jsonl",
       "count": 16
     },
-    "artifact_040": {
+    "artifact_043": {
       "path": "raw/suite-results/bw-speed/quality.jsonl",
       "count": 184
     },
-    "artifact_041": {
+    "artifact_044": {
       "path": "raw/suite-results/bw-speed/summary.json"
     },
-    "artifact_042": {
+    "artifact_045": {
       "path": "raw/suite-results/vllm-k7/concurrency.jsonl",
       "count": 124
     },
-    "artifact_043": {
+    "artifact_046": {
       "path": "raw/suite-results/vllm-k7/prefill.jsonl",
       "count": 16
     },
-    "artifact_044": {
+    "artifact_047": {
       "path": "raw/suite-results/vllm-k7/quality.jsonl",
       "count": 184
     },
-    "artifact_045": {
+    "artifact_048": {
       "path": "raw/suite-results/vllm-k7/summary.json"
     },
-    "artifact_046": {
+    "artifact_049": {
       "path": "raw/text-throughput-raw.jsonl",
       "count": 7
     },
-    "artifact_047": {
+    "artifact_050": {
       "path": "raw/text-throughput.jsonl",
       "count": 14
     },
-    "artifact_048": {
+    "artifact_051": {
       "path": "raw/vllm-base-262144-raw.jsonl",
       "count": 41
     },
-    "artifact_049": {
+    "artifact_052": {
       "path": "raw/vllm-base-262144.jsonl",
       "count": 48
     },
-    "artifact_050": {
+    "artifact_053": {
       "path": "raw/vllm-k7-262144-raw.jsonl",
       "count": 33
     },
-    "artifact_051": {
+    "artifact_054": {
       "path": "raw/vllm-k7-262144.jsonl",
       "count": 40
     },

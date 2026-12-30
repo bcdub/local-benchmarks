@@ -1,0 +1,33 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "glimmer",
+      "object": "model",
+      "created": 1798614158,
+      "owned_by": "basalt",
+      "status": {
+        "value": "starting"
+      },
+      "meta": {
+        "n_ctx": 65536
+      },
+      "context_length": 65536
+    }
+  ],
+  "models": [
+    {
+      "id": "glimmer",
+      "object": "model",
+      "created": 1798614158,
+      "owned_by": "basalt",
+      "status": {
+        "value": "starting"
+      },
+      "meta": {
+        "n_ctx": 65536
+      },
+      "context_length": 65536
+    }
+  ]
+}

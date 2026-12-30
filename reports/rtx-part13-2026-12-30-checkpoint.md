@@ -9,7 +9,7 @@ See [deployment recommendations](rtx-part13-2026-12-30-recommendations.md) and [
 | RTX 5090 | Qwen4 | 109/184 strict | 100/184 strict | 1.14 s | 10.16 s |
 | RTX 5090 | Glimmer 1.5 | 180/184 strict | 181/184 strict | 6.47 s | 13.73 s |
 | RTX PRO 5000 | Qwen4 | 103/184 strict | 97/184 strict | 1.43 s | 10.65 s |
-| RTX PRO 5000 | Glimmer 1.5 | 179/184 strict | 37/184 recorded; not ranked | 8.44 s | 18.65 s |
+| RTX PRO 5000 | Glimmer 1.5 | 179/184 strict | 51/184 recorded; not ranked | 8.44 s | 18.65 s |
 
 Short-batch wall times count all 80 completed answers at 20 offered clients, including queueing. Scores rank only complete matching fixtures.
 
